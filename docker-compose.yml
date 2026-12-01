@@ -1,7 +1,9 @@
+name: mdad-cms
+
 services:
   db:
     image: postgres:15
-    container_name: flask_mdad_db
+    container_name: mdad_cms_db
     environment:
       POSTGRES_DB: flaskdb
       POSTGRES_USER: flaskuser
@@ -10,9 +12,9 @@ services:
       - ./data/postgres:/var/lib/postgresql/data
 
   web:
-    container_name: flask_mdad_web
+    container_name: mdad_cms_web
     build: .
-    image: flask-mdad:latest
+    image: mdad-cms:latest
     depends_on:
       - db
     environment:

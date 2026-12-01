@@ -1,4 +1,4 @@
-# MENSCH DENK AN DICH® – Playful Future (flask-mdad)
+# MENSCH DENK AN DICH® – Playful Future (mdad-cms)
 
 Flask-Website für MENSCH DENK AN DICH® mit Administration zur Pflege von Beiträgen, Terminen und Sektionen. Die Inhalte der öffentlichen Seiten sind teils fest in den Templates, teils werden sie über die Administration aus der Datenbank gespeist.
 
@@ -9,7 +9,7 @@ PostgreSQL-Container (`db`, Postgres 15) und App-Container (`web`). Die App ist 
 ```bash
 
 ## debug mode, uses docker-compose.yml and docker-compose.override.yml
-$ docker build -t flask-mdad:latest .
+$ docker build -t mdad-cms:latest .
 $ docker compose up -d
 
 ## production mode (gunicorn)

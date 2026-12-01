@@ -412,7 +412,7 @@ h1, h2, h3 {
 /* dvh statt vh: auf iPhone/iPad ist 100vh hoeher als der sichtbare Bereich,
    der untere Teil des Modals laege sonst unter der Safari-Leiste. Die
    vh-Zeile davor bleibt als Rueckfall fuer Browser ohne dvh.
-   (uebernommen aus flask-mdad static/css/custom.css) */
+   (uebernommen aus mdad-cms static/css/custom.css) */
 .modal-dialog-scrollable .modal-content {
     max-height: calc(100vh - 2rem);
     max-height: calc(100dvh - 2rem);
@@ -1298,7 +1298,7 @@ main li a:not(.btn) {
 }
 
 /* ---------------------------------------------------------
-   Uebernommen aus flask-mdad static/css/custom.css
+   Uebernommen aus mdad-cms static/css/custom.css
    --------------------------------------------------------- */
 
 /* Linkfarbe etwas dunkler als Bootstraps #0d6efd: erreicht so auch auf
@@ -1354,7 +1354,7 @@ main li a:not(.btn) {
    Hochziehen zurück. Ältere Browser ohne dvh nutzen die 100%-Zeile davor.
    Zusätzlicher Abstand am Textende hält die letzte Zeile über der
    schwebenden Safari-Leiste bzw. dem Home-Balken.
-   (übernommen aus flask-mdad static/css/custom.css) */
+   (übernommen aus mdad-cms static/css/custom.css) */
 @media (max-width: 575.98px) {
     .modal:has(.modal-fullscreen-sm-down) {
         height: 100%;

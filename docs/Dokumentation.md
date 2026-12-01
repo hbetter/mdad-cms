@@ -1,17 +1,17 @@
-# CMS flask-mdad – Funktionsweise und Dokumentation
+# CMS mdad-cms – Funktionsweise und Dokumentation
 
 Oct 26, 2026 · @Irene
 
 ## Überblick
 
-Das CMS von playfulfuture.de ist eine Flask-Anwendung (Repository `flask-mdad`), mit der Admins Beiträge, Termine und Sektionen der öffentlichen Seiten pflegen und Mitglieder ihr eigenes Profil im Community-Bereich verwalten. Die Seiten sind teils fest in Templates geschrieben, teils werden sie aus der Datenbank befüllt.
+Das CMS von playfulfuture.de ist eine Flask-Anwendung (Repository `mdad-cms`), mit der Admins Beiträge, Termine und Sektionen der öffentlichen Seiten pflegen und Mitglieder ihr eigenes Profil im Community-Bereich verwalten. Die Seiten sind teils fest in Templates geschrieben, teils werden sie aus der Datenbank befüllt.
 
 Diese Dokumentation hat zwei Teile:
 
 - **Teil A – Anwender:** Bedienung der Administration und des Nutzerbereichs, ohne Programmierkenntnisse.
 - **Teil B – Entwickler:** Architektur, Datenmodell, Routen, Templates und Arbeitsregeln.
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `flask-mdad-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ Regeln beim Import:
 
 Die App ist eine einzelne Flask-Anwendung mit zwei Blueprints, PostgreSQL 15 als Datenbank und Nginx als vorgeschaltetem Webserver; alles läuft per Docker Compose.
 
-&#91;embedded content: Architektur von flask-mdad · Nginx, Flask-App mit drei Modulen, Datenablagen\]
+&#91;embedded content: Architektur von mdad-cms · Nginx, Flask-App mit drei Modulen, Datenablagen\]
 
 Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt Mails über SMTP und liest das Lexikon aus einer Markdown-Datei.
 
@@ -318,7 +318,7 @@ Flask, Flask-SQLAlchemy, Flask-Login, Flask-Bcrypt, Flask-Migrate, Flask-WTF (CS
 
 ```bash
 # Entwicklung (docker-compose.yml + docker-compose.override.yml, FLASK_DEBUG=1)
-docker build -t flask-mdad:latest .
+docker build -t mdad-cms:latest .
 docker compose up -d
 
 # Produktion (gunicorn, ein Worker)
@@ -327,6 +327,8 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
 # Einmalig bei leerer Datenbank: Tabellen + Nutzer admin/pw
 docker compose exec web python init_db.py
 ```
+
+**Projektname:** Seit 01.12.2026 heißt das Projekt `mdad-cms` (vorher `flask-mdad`): GitHub-Repository `hbetter/mdad-cms`, Image `mdad-cms:latest`, Container `mdad_cms_db` und `mdad_cms_web`. Der Compose-Projektname ist mit `name: mdad-cms` in `docker-compose.yml` fest eingetragen und hängt damit nicht mehr vom Ordnernamen ab. Die Nginx-Konfigurationen in `nginx/` erwarten das Projekt auf dem Server unter `/home/henrik/Docker/mdad-cms`.
 
 - Die App läuft unter http://127.0.0.1:5001 (Host 5001 → Container 5000). In Produktion ist der Port nur lokal offen; erreichbar ist sie nur über Nginx (`nginx/playfulfuture.de.conf`). `ProxyFix` übernimmt die `X-Forwarded-*`-Header, damit externe URLs mit `https://` erzeugt werden.
 - Im Debug-Modus ist der Projektordner eingebunden (`.:/app`); Code- und Template-Änderungen wirken ohne Neubau.
@@ -496,7 +498,7 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 
 - **Namen:** Template-Dateien, View-Funktionen, URL-Routen und Modellfelder englisch (`/consulting`, `academy.html`, `on_stories`). Seitentexte, UI-Labels und Code-Kommentare deutsch. Neue Seiten und Felder gleich englisch anlegen.
 - **Umbenennen** von Template-Dateien nur mit `git mv`, damit die Historie erhalten bleibt.
-- **Commits** nur nach ausdrücklicher Freigabe der Nutzerin, für jede einzelne Änderung. Commit-Messages deutsch, mit kurzer Begründung im Text. Veröffentlichen (`git push` nach `git@github.com:hbetter/flask-mdad.git`, Branch `main`) erfolgt vom eigenen Terminal.
+- **Commits** nur nach ausdrücklicher Freigabe der Nutzerin, für jede einzelne Änderung. Commit-Messages deutsch, mit kurzer Begründung im Text. Veröffentlichen (`git push` nach `git@github.com:hbetter/mdad-cms.git`, Branch `main`) erfolgt vom eigenen Terminal.
 - **Sicher bearbeiten:** Datei vor jeder Änderung frisch einlesen (sie wird oft zwischendurch von Hand geändert), Ersetzungen nur an eindeutigen Textstellen.
 - **Neue POST-Formulare** brauchen das CSRF-Feld; neue Admin-Routen den Decorator `@admin_required`, neue Mitglieder-Routen `@login_required`.
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
