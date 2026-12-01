@@ -261,5 +261,62 @@
               </div>
   {% endcall %}
 
+  <!-- WARUM PLAY2CHANGE: PLAYFULNESS STATT GAMIFICATION + VERGLEICHSTABELLE
+       (bisher auf der Akademie-Seite unter den Auszeichnungen) -->
+  {% call m.section_card("Warum play2change©", "Playfulness statt Gamification", id="archiv-vergleich") %}
+          <div class="row gy-4 mb-5">
+            <div class="col-lg-6">
+              <div class="card-sm h-auto">
+                <p class="fs-5 mb-0">{{ m.lexicon_link("gamification", "Gamification") }} fragt: „Wie motiviere ich Menschen, das zu tun, was ich will?“</p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card-sm h-auto highlight-card">
+                <p class="fs-5 mb-0">{{ m.lexicon_link("playfulness", "Playfulness") }} fragt: „Wie schaffe ich einen Raum, in dem Menschen ihre Potenziale selbst entdecken und entfalten können?“</p>
+              </div>
+            </div>
+          </div>
+          <h3 class="h4 mb-3">play2change© im Vergleich</h3>
+          <p class="mb-3">{{ m.todo("Tabelle nur mit belegbaren, fairen Fakten füllen – keine unbelegten Superlative. Angaben zu klassischen Serious-Play-Methoden mit Quelle belegen.") }}</p>
+          <div class="table-responsive">
+            <table class="table compare-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Merkmal</span></th>
+                  <th scope="col">play2change© (MENSCH DENK AN DICH®)</th>
+                  <th scope="col">Klassische Serious-Play-Methoden</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Fokus</th>
+                  <td>Resilienz, Lösungsorientierung, psychologische Sicherheit</td>
+                  <td>Strategie- &amp; Innovationsmodellierung mit Bausteinen</td>
+                </tr>
+                <tr>
+                  <th scope="row">Dauer der Qualifizierung</th>
+                  <td>{{ m.todo("X Tage") }}</td>
+                  <td>meist 2–4 Tage {{ m.todo("Quelle") }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Wissenschaftliche Evaluation</th>
+                  <td>FU Berlin, Masterarbeit Stück (2022)</td>
+                  <td>{{ m.todo("falls Vergleich gewünscht, bitte mit Quelle") }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Einsatzdauer pro Session</th>
+                  <td>90 Minuten bis mehrstündig skalierbar</td>
+                  <td>meist mehrstündig {{ m.todo("Quelle") }}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Community</th>
+                  <td>~140 Spiele Coaches im deutschsprachigen Raum</td>
+                  <td>international, mehrsprachig</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+  {% endcall %}
+
 </div>
 {% endblock %}

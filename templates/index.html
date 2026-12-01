@@ -33,7 +33,7 @@
 {# Termine einer Kategorie fuer die Angebotskacheln (Sektionen "Kostenfreies
    Angebot" und "Kostenpflichtiges Angebot"): die naechsten drei noch nicht
    beendeten Termine aus der Administration (upcoming_by_category in views.py
-   index()) als kleines Fenster (Popover wie bei den Awards), damit alle
+   index()) als kleines Fenster (Popover wie bei den Auszeichnungen), damit alle
    Kacheln etwa gleich hoch bleiben. Ohne Termin: "Neue Termine folgen in Kürze". #}
 {% macro offer_dates(category) %}
   {% set dates = upcoming_by_category.get(category, []) %}
@@ -147,13 +147,13 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- AWARDS: Logos der Auszeichnungen; der Text zu jeder Auszeichnung
+  <!-- AUSZEICHNUNGEN: Logos der Auszeichnungen; der Text zu jeder Auszeichnung
        erscheint als kleines Fenster (Bootstrap-Popover), wenn man mit der
        Maus darueberfaehrt, sie per Tab-Taste fokussiert oder antippt
        (Initialisierung in base.html, Aussehen .info-popover in custom.css).
        Fuer Screenreader steht der Text zusaetzlich unsichtbar beim Logo.
        Alle Logos stehen gemeinsam auf einer Sektionskarte. -->
-  {% call m.section_card("Awards") %}
+  {% call m.section_card("Auszeichnungen") %}
           {# Logos ohne eigene Kachel direkt auf dem Hintergrund der
              Sektionskarte, wie die "Bekannt aus"-Logos #}
           <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 g-lg-4 align-items-center mt-3">
@@ -404,6 +404,69 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
+  <!-- PROJEKTPARTNER: Logos der Projekte mit MENSCH DENK AN DICH
+       (Praesentation "Spiele Event", Okt. 2026), unter den Kundenstimmen;
+       von der Beratungsseite hierher verschoben -->
+  {% call m.section_card("Projektpartner", id="referenzen") %}
+          {# Projektpartner-Logos: alle in einer Reihe, bricht responsiv um,
+             ohne Untertitel. w/h = Anzeigegroesse fuer gleich wirkende
+             Logo-Flaeche, Dateien in static/img/referenzen/ #}
+          {% set references = [
+            {"file": "johannesstift-diakonie", "name": "Johannesstift Diakonie", "w": 128, "h": 29},
+            {"file": "sana", "name": "Sana Paulinenkrankenhaus", "w": 128, "h": 26},
+            {"file": "takeda", "name": "Takeda Pharma", "w": 122, "h": 41},
+            {"file": "bkh-landshut", "name": "BKH Landshut", "w": 128, "h": 39},
+            {"file": "bg-kliniken", "name": "BG Kliniken", "w": 128, "h": 19},
+            {"file": "barmer", "name": "BARMER", "w": 125, "h": 40},
+            {"file": "mensch-pflege", "name": "MENSCH PFLEGE!", "w": 66, "h": 66},
+            {"file": "diakonie-muenchen", "name": "Diakonie München und Oberbayern", "w": 128, "h": 22},
+            {"file": "vdek", "name": "vdek", "w": 123, "h": 41},
+            {"file": "mkk", "name": "mkk – meine krankenkasse", "w": 97, "h": 51},
+            {"file": "sparkasse", "name": "Sparkasse", "w": 45, "h": 58},
+            {"file": "potsdam", "name": "Landeshauptstadt Potsdam", "w": 114, "h": 58},
+            {"file": "stromnetz-berlin", "name": "Stromnetz Berlin", "w": 128, "h": 38},
+            {"file": "bgw", "name": "BGW", "w": 108, "h": 46},
+            {"file": "bsr", "name": "BSR", "w": 58, "h": 58},
+            {"file": "viadrina", "name": "Europa-Universität Viadrina", "w": 105, "h": 48},
+            {"file": "mdc", "name": "Max Delbrück Center", "w": 93, "h": 54},
+            {"file": "tu-berlin", "name": "TU Berlin", "w": 78, "h": 58},
+            {"file": "autostadt", "name": "Autostadt", "w": 128, "h": 15},
+            {"file": "bvg", "name": "BVG", "w": 64, "h": 58},
+            {"file": "aok-plus", "name": "AOK PLUS", "w": 128, "h": 22},
+            {"file": "whz-gpw", "name": "WHZ Fakultät Gesundheits- und Pflegewissenschaften", "w": 128, "h": 34},
+            {"file": "stiftung-nagelschneider", "name": "Stiftung Nagelschneider", "w": 111, "h": 45},
+            {"file": "tuev-rheinland", "name": "TÜV Rheinland", "w": 128, "h": 32},
+            {"file": "agaplesion", "name": "Agaplesion Diakonieklinikum Hamburg", "w": 128, "h": 23},
+            {"file": "nado", "name": "nado", "w": 108, "h": 46},
+            {"file": "netfonds", "name": "Netfonds", "w": 128, "h": 32},
+            {"file": "oberhavel-kliniken", "name": "Oberhavel Kliniken", "w": 80, "h": 58},
+            {"file": "aruna", "name": "aruna Versicherungsservice", "w": 128, "h": 36},
+            {"file": "mecklenburgische", "name": "Mecklenburgische Versicherungsgruppe", "w": 128, "h": 31},
+            {"file": "tk", "name": "Techniker Krankenkasse", "w": 58, "h": 58},
+            {"file": "hafenapotheke-foehr", "name": "Hafen Apotheke Föhr", "w": 66, "h": 66},
+            {"file": "vb-select", "name": "vb select", "w": 115, "h": 43},
+            {"file": "vivantes", "name": "Vivantes", "w": 120, "h": 42},
+            {"file": "vetter", "name": "Vetter", "w": 66, "h": 58},
+            {"file": "haus-hoheneck", "name": "Haus Hoheneck", "w": 65, "h": 58},
+            {"file": "waldburg-zeil-kliniken", "name": "Waldburg-Zeil Kliniken", "w": 128, "h": 30},
+            {"file": "atb", "name": "ATB Chemnitz", "w": 111, "h": 45},
+            {"file": "k-plus-s", "name": "K+S", "w": 121, "h": 41},
+            {"file": "tom-mutters-schule", "name": "Tom-Mutters-Schule", "w": 50, "h": 70}
+          ] %}
+          <ul class="ref-wall">
+            {% for r in references %}
+            <li class="ref-item">
+              <div class="ref-logo-frame">
+                <img src="{{ url_for('static', filename='img/referenzen/' ~ r.file ~ '.webp') }}" alt="{{ r.name }}" width="{{ r.w }}" height="{{ r.h }}" class="ref-logo" loading="lazy">
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+  {% endcall %}
+  {% with sections=sections_in_slot[8] %}
+  {% include "_sections_list.html" %}
+  {% endwith %}
+
   <!-- EINBLICKE: drei Videos nebeneinander (unter 992 px untereinander),
        alle als eigene Videodateien in static/video/ -->
   {% call m.section_card("Einblicke", "Spielend vorankommen") %}
@@ -452,7 +515,7 @@
             </div>
           </div>
   {% endcall %}
-  {% with sections=sections_in_slot[8] %}
+  {% with sections=sections_in_slot[9] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 

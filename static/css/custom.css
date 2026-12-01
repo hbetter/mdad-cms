@@ -1681,19 +1681,56 @@ body.hide-dev-labels .dev-label {
     color: var(--sm-maroon);
 }
 
-/* Themen-Chips (Akademie, Einsatzmoeglichkeiten) */
-.topic-chip {
-    display: inline-block;
-    padding: .45rem .9rem;
-    border-radius: 2rem;
-    background: #fff;
-    border: 1px solid var(--sm-line);
-    color: var(--sm-dark);
-    font-weight: 600;
-    font-size: .9rem;
+/* Typische Themen (academy.html, "Einsatzmöglichkeiten"): kleine Kennzeile
+   und kompakte Chips mit zartem Hintergrund und rotem Punkt, alles in
+   einer umbrechenden Zeile. */
+.topic-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .75rem;
 }
 
-/* Dauer/Umfang ueber den Formatkacheln */
+.topic-label {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--sm-muted);
+}
+
+.topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.topic-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .2rem .65rem;
+    border-radius: 2rem;
+    background: var(--sm-bg);
+    color: var(--sm-dark);
+    font-weight: 600;
+    font-size: .8rem;
+    line-height: 1.4;
+}
+
+.topic-chip::before {
+    content: "";
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: var(--sm-maroon-bright);
+    flex: none;
+}
+
+/* Dauer/Umfang in der Formatliste (.format-list) */
 .format-duration {
     text-transform: uppercase;
     letter-spacing: .06em;
@@ -1857,7 +1894,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--sm-maroon);
 }
 
-/* Referenz-Logos (consulting.html, #referenzen): eine Reihe, bricht um */
+/* Projektpartner-Logos (index.html, #referenzen): eine Reihe, bricht um */
 .ref-wall {
     list-style: none;
     margin: 1.5rem 0 0;
@@ -1897,3 +1934,95 @@ h1, h2, h3, h4, h5, h6,
     .ref-wall { gap: 1.25rem .75rem; }
     .ref-item { width: calc(33.333% - .5rem); }
 }
+
+/* Kompakte Zielgruppen-Liste (academy.html, "Für wen ist das?"): Symbol
+   links, daneben fettes Stichwort und ein Satz; ersetzt die frueheren
+   Kacheln, damit die Sektion weniger Hoehe braucht. */
+.audience-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+}
+
+.audience-list li {
+    display: flex;
+    gap: .75rem;
+    align-items: flex-start;
+    padding: .6rem 0;
+    border-top: 1px solid var(--sm-line);
+}
+
+.audience-list li:last-child {
+    border-bottom: 1px solid var(--sm-line);
+}
+
+.audience-list .bi {
+    flex: 0 0 auto;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--sm-purple);
+}
+
+/* Kompakte Formatliste (academy.html, "Einsatzmöglichkeiten"): Dauer links
+   (.format-duration), daneben fettes Stichwort und ein Satz; ab 992 px
+   zwei Spalten. Ersetzt die frueheren sechs Kacheln. */
+.format-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: 2.5rem;
+}
+
+@media (min-width: 992px) {
+    .format-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.format-list li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: .75rem;
+    align-items: baseline;
+    padding: .6rem 0;
+    border-top: 1px solid var(--sm-line);
+}
+
+@media (max-width: 575.98px) {
+    .format-list li {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+    }
+}
+
+/* Kompakte Kennzahlen-Liste (academy.html, "Wissenschaftlich fundiert"):
+   Zahl links in Markenrot, daneben der Satz, mit feinen Linien wie
+   .audience-list. Ersetzt die frueheren vier Kennzahl-Kacheln. */
+.stat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.stat-list li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: .75rem;
+    align-items: baseline;
+    padding: .45rem 0;
+    border-top: 1px solid var(--sm-line);
+}
+
+.stat-list li:last-child {
+    border-bottom: 1px solid var(--sm-line);
+}
+
+.stat-list .stat-value {
+    font-weight: 800;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--sm-maroon);
+}
+

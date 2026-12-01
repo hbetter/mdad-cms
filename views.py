@@ -370,9 +370,9 @@ def eventdaterange(item):
 # und (i+1). Element auf der Seite, unabhaengig davon, was dort steht.
 # Bewusst simpel gehalten, damit das auf andere Projekte uebertragbar bleibt.
 PAGE_SLOT_COUNT = {
-    "index": 8,
-    "consulting": 6,
-    "academy": 11,
+    "index": 9,
+    "consulting": 5,
+    "academy": 8,
 }
 
 PAGE_LABELS = {"index": "Indexseite", "consulting": "Beratung", "academy": "Akademie"}

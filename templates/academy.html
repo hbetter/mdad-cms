@@ -12,9 +12,8 @@
   {"q": "Was kostet die Qualifizierung?", "answer": None},
   {"q": "Ist play2change© offiziell zertifiziert – und von wem?", "answer": None,
    "note": "Ehrlich beantworten, keine vage „anerkannt“-Formulierung."},
-  {"q": "Was unterscheidet play2change© von Lego Serious Play?",
-   "answer": "Eine sachliche Gegenüberstellung findest du oben im Abschnitt „Warum play2change©“: Fokus, Dauer, wissenschaftliche Evaluation, Einsatzdauer pro Session und Community im direkten Vergleich.",
-   "link": "#vergleich"},
+  {"q": "Was unterscheidet play2change© von Lego Serious Play?", "answer": None,
+   "note": "Bisher Verweis auf den Abschnitt „Warum play2change©“ mit Vergleichstabelle – der liegt jetzt im Archiv (/archive#archiv-vergleich). Antwort hier direkt formulieren."},
   {"q": "Kann ich danach direkt eigene Workshops anbieten?", "answer": None},
   {"q": "Was ist in der Qualifizierung enthalten (Spielebox, Material, Zertifikat)?", "answer": None},
   {"q": "Gibt es Rabatte für NGOs, Bildungseinrichtungen oder Gruppen?", "answer": None,
@@ -79,7 +78,10 @@
      Kapitel-Anker und Reihenfolge auch in base.html (academy_chapters) pflegen. -->
 <div class="page-main">
 
-  <!-- HERO: WERDE ZERTIFIZIERTER SPIELE COACH -->
+  <!-- HERO: WERDE ZERTIFIZIERTER SPIELE COACH - mit den Inhalten der
+       frueheren Sektion "Spiele Coach Qualifizierung": links Einleitung und
+       Beschreibung der Qualifizierung, rechts der Ablauf in Schritten. Die
+       Sprungmarke #qualifizierung zeigt auf den Ablauf. -->
   {% call m.section_card("Akademie", "Werde zertifizierter Spiele Coach", heading_tag='h1', heading_class='display-3 mb-3') %}
           <p class="fs-4 mb-4">Dein Methodenkoffer für wirksame Veränderung – mit play2change©, der evidenzbasierten Methode für Teams, Führung und Organisationen.</p>
           <div class="row gy-5">
@@ -90,32 +92,42 @@
                 Hand – mit play2change© eine Methode, die Teams in 90 Minuten in einen konstruktiven, lösungsorientierten
                 Modus bringt.
               </p>
+              <p class="fs-5 mb-3">
+                In der Qualifizierung erlebst du das Spiel selbst, lernst die Methode play2change© kennen und bereitest
+                deinen ersten eigenen Spiele-Workshop vor – vom Fokusgespräch über die Kartenauswahl bis zum Transfer.
+              </p>
+              <p class="mb-4">
+                Danach gehörst du zu einer Community von Spiele Coaches im deutschsprachigen Raum, die das Spiel in
+                vielen Branchen einsetzt.
+              </p>
               <div class="d-flex flex-wrap gap-2">
                 <a href="#termine" class="btn btn-maroon btn-lg">Jetzt Spiele Coach werden</a>
               </div>
             </div>
-            <div class="col-lg-6 d-flex justify-content-center align-items-center">
-              <figure class="content-figure mb-0" id="spielebox">
-                <img src="{{ url_for('static', filename='img/spielebox.webp') }}" alt="Die geöffnete Spielebox MENSCH DENK AN DICH® mit Spielfiguren, Spielkarten, Spielfeld und Spielanleitung" width="1000" height="778">
-                <figcaption>Die Spielebox: Spielfeld, Spielfiguren mit den sieben Resilienz-Symbolen, zwei Kartensets und Twiggy, der Resilienz-Joker.</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="row row-cols-1 row-cols-md-3 g-3 mt-4">
-            <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">Seit<span class="stat-inline">9 Jahren</span> erfolgreich im Einsatz</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">Mehr als<span class="stat-inline">5000</span> zufriedene Teilnehmende</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0"><span class="stat-inline">140</span> begeisterte Spiele Coaches in DACH</p>
-              </div>
+            <div class="col-lg-6" id="qualifizierung">
+              <h2 class="h4 mb-3">Ablauf in Schritten</h2>
+              <ol class="step-list mb-0">
+                <li>
+                  <h3 class="h6 mb-1">Spiel selbst erleben</h3>
+                  <p class="small mb-0">Du lernst play2change© zunächst als Teilnehmende:r kennen.</p>
+                </li>
+                <li>
+                  <h3 class="h6 mb-1">Methode verstehen</h3>
+                  <p class="small mb-0">Hintergrund, Haltung und Aufbau der Methode: Fokusgespräch, Kartenauswahl, Ernte, Transfer.</p>
+                </li>
+                <li>
+                  <h3 class="h6 mb-1">Ersten Workshop vorbereiten</h3>
+                  <p class="small mb-0">Du planst deinen eigenen ersten Einsatz.</p>
+                </li>
+                <li>
+                  <h3 class="h6 mb-1">Zertifizierung</h3>
+                  <p class="small mb-0">{{ m.todo("Kriterien/Nachweis für die Zertifizierung ergänzen") }}</p>
+                </li>
+                <li>
+                  <h3 class="h6 mb-1">Community-Anschluss</h3>
+                  <p class="small mb-0">Aufnahme in die Spiele-Coach-Community: Austausch, Weiterbildung, neue Materialien.</p>
+                </li>
+              </ol>
             </div>
           </div>
   {% endcall %}
@@ -123,101 +135,65 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- WARUM PLAY2CHANGE: PLAYFULNESS STATT GAMIFICATION + VERGLEICHSTABELLE -->
-  {% call m.section_card("Warum play2change©", "Playfulness statt Gamification", id="vergleich") %}
-          <div class="row gy-4 mb-5">
-            <div class="col-lg-6">
-              <div class="card-sm h-auto">
-                <p class="fs-5 mb-0">{{ m.lexicon_link("gamification", "Gamification") }} fragt: „Wie motiviere ich Menschen, das zu tun, was ich will?“</p>
+  <!-- FUER WEN IST DAS: FUER UNTERNEHMEN + FUER BERATUNG UND TRAINING, kompakt
+       in zwei Spalten (unter 992 px untereinander): je Zielgruppe ein Satz,
+       eine Liste mit Symbol, fettem Stichwort und einem Satz (.audience-list
+       in custom.css) und ein Button. Die Anker #fuer-unternehmen und
+       #fuer-beratung-und-training stehen an den beiden Spalten. -->
+  {% call m.section_card("Für wen ist das?", "Für alle, die Veränderung professionell begleiten", id="zielgruppen") %}
+          <div class="row g-4 g-lg-5">
+            <div class="col-lg-6 d-flex flex-column" id="fuer-unternehmen">
+              <h3 class="h4 mb-2">Für Unternehmen</h3>
+              <p class="mb-3">Für Unternehmen, die Spiele Coaches im eigenen Haus ausbilden wollen.</p>
+              <ul class="audience-list">
+                <li>
+                  <i class="bi bi-people" aria-hidden="true"></i>
+                  <div><strong>Personal und Personalentwicklung:</strong> Team- und Führungskräfteentwicklung, Onboarding, Personalbindung und Gesundheitstage – direkt im eigenen Haus.</div>
+                </li>
+                <li>
+                  <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
+                  <div><strong>Change Management:</strong> ein Hebel, der Widerstände von innen auflöst und Mitarbeitende zu Mitgestaltenden des Wandels macht.</div>
+                </li>
+                <li>
+                  <i class="bi bi-signpost-split" aria-hidden="true"></i>
+                  <div><strong>Transformationscoaches:</strong> ein skalierbares Setting, mit dem du viele Menschen hierarchieübergreifend in kurzer Zeit erreichst.</div>
+                </li>
+                <li>
+                  <i class="bi bi-heart-pulse" aria-hidden="true"></i>
+                  <div><strong>Mentale Gesundheit und BGM:</strong> Resilienz stärken, Belastungen reduzieren, psychische Gesundheit fördern – wissenschaftlich evaluiert, ideal für Gesundheitstage und BGM-Programme.</div>
+                </li>
+              </ul>
+              <div class="mt-auto pt-2">
+                <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spielraumModal">Probespielraum anfragen</button>
               </div>
             </div>
-            <div class="col-lg-6">
-              <div class="card-sm h-auto highlight-card">
-                <p class="fs-5 mb-0">{{ m.lexicon_link("playfulness", "Playfulness") }} fragt: „Wie schaffe ich einen Raum, in dem Menschen ihre Potenziale selbst entdecken und entfalten können?“</p>
+            <div class="col-lg-6 d-flex flex-column" id="fuer-beratung-und-training">
+              <h3 class="h4 mb-2">Für Beratung und Training</h3>
+              <p class="mb-3">
+                Als Trainer:in, Berater:in oder Coach bringst du {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} zu deinen
+                Kund:innen – als eigenen Workshop oder als Baustein in bestehenden Trainings und Beratungsmandaten.
+              </p>
+              <ul class="audience-list">
+                <li>
+                  <i class="bi bi-puzzle" aria-hidden="true"></i>
+                  <div><strong>In bestehende Formate integrieren:</strong> überall dort, wo es um Verhaltensänderung geht – etwa in Trainings zu resilienter Führung oder Selbstmanagement.</div>
+                </li>
+                <li>
+                  <i class="bi bi-calendar2-check" aria-hidden="true"></i>
+                  <div><strong>Eigene Workshops anbieten:</strong> vom Spielen als Geschenk am Team- oder Gesundheitstag bis zum begleiteten Workshop mit Ernte und Transfer.</div>
+                </li>
+                <li>
+                  <i class="bi bi-people-fill" aria-hidden="true"></i>
+                  <div><strong>Teil einer Community:</strong> Austausch mit rund 140 Spiele Coaches im deutschsprachigen Raum, die das Spiel in vielen Branchen einsetzen.</div>
+                </li>
+              </ul>
+              <div class="mt-auto pt-2">
+                <a href="#termine" class="btn btn-maroon">Jetzt Spiele Coach werden</a>
               </div>
             </div>
-          </div>
-          <h3 class="h4 mb-3">play2change© im Vergleich</h3>
-          <p class="mb-3">{{ m.todo("Tabelle nur mit belegbaren, fairen Fakten füllen – keine unbelegten Superlative. Angaben zu klassischen Serious-Play-Methoden mit Quelle belegen.") }}</p>
-          <div class="table-responsive">
-            <table class="table compare-table align-middle mb-0">
-              <thead>
-                <tr>
-                  <th scope="col"><span class="visually-hidden">Merkmal</span></th>
-                  <th scope="col">play2change© (MENSCH DENK AN DICH®)</th>
-                  <th scope="col">Klassische Serious-Play-Methoden</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Fokus</th>
-                  <td>Resilienz, Lösungsorientierung, psychologische Sicherheit</td>
-                  <td>Strategie- &amp; Innovationsmodellierung mit Bausteinen</td>
-                </tr>
-                <tr>
-                  <th scope="row">Dauer der Qualifizierung</th>
-                  <td>{{ m.todo("X Tage") }}</td>
-                  <td>meist 2–4 Tage {{ m.todo("Quelle") }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Wissenschaftliche Evaluation</th>
-                  <td>FU Berlin, Masterarbeit Stück (2022)</td>
-                  <td>{{ m.todo("falls Vergleich gewünscht, bitte mit Quelle") }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Einsatzdauer pro Session</th>
-                  <td>90 Minuten bis mehrstündig skalierbar</td>
-                  <td>meist mehrstündig {{ m.todo("Quelle") }}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Community</th>
-                  <td>~140 Spiele Coaches im deutschsprachigen Raum</td>
-                  <td>international, mehrsprachig</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[2] %}
-  {% include "_sections_list.html" %}
-  {% endwith %}
-
-  <!-- SPIELE COACH QUALIFIZIERUNG: WERDE TEIL DER SPIELE COACH COMMUNITY + ABLAUF IN SCHRITTEN -->
-  {% call m.section_card("Spiele Coach Qualifizierung", "Werde Teil der Spiele Coach Community", id="qualifizierung") %}
-          <p class="fs-5 mb-3">
-            In der Qualifizierung erlebst du das Spiel selbst, lernst die Methode play2change© kennen und bereitest
-            deinen ersten eigenen Spiele-Workshop vor – vom Fokusgespräch über die Kartenauswahl bis zum Transfer.
-          </p>
-          <p class="mb-5">
-            Danach gehörst du zu einer Community von Spiele Coaches im deutschsprachigen Raum, die das Spiel in
-            vielen Branchen einsetzt.
-          </p>
-          <h3 class="h4 mb-3">Ablauf in Schritten</h3>
-          <ol class="step-list mb-4">
-            <li>
-              <h4 class="h6 mb-1">Spiel selbst erleben</h4>
-              <p class="small mb-0">Du lernst play2change© zunächst als Teilnehmende:r kennen.</p>
-            </li>
-            <li>
-              <h4 class="h6 mb-1">Methode verstehen</h4>
-              <p class="small mb-0">Hintergrund, Haltung und Aufbau der Methode: Fokusgespräch, Kartenauswahl, Ernte, Transfer.</p>
-            </li>
-            <li>
-              <h4 class="h6 mb-1">Ersten Workshop vorbereiten</h4>
-              <p class="small mb-0">Du planst deinen eigenen ersten Einsatz.</p>
-            </li>
-            <li>
-              <h4 class="h6 mb-1">Zertifizierung</h4>
-              <p class="small mb-0">{{ m.todo("Kriterien/Nachweis für die Zertifizierung ergänzen") }}</p>
-            </li>
-            <li>
-              <h4 class="h6 mb-1">Community-Anschluss</h4>
-              <p class="small mb-0">Aufnahme in die Spiele-Coach-Community: Austausch, Weiterbildung, neue Materialien.</p>
-            </li>
-          </ol>
-          <a href="#termine" class="btn btn-maroon btn-lg">Jetzt Spiele Coach werden</a>
-  {% endcall %}
-  {% with sections=sections_in_slot[3] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
@@ -251,7 +227,7 @@
           <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleCoachModal">Interesse anmelden</button>
           {% endif %}
   {% endcall %}
-  {% with sections=sections_in_slot[4] %}
+  {% with sections=sections_in_slot[3] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
@@ -274,173 +250,90 @@
             </div>
           </div>
   {% endcall %}
+  {% with sections=sections_in_slot[4] %}
+  {% include "_sections_list.html" %}
+  {% endwith %}
+
+  <!-- EINSATZMOEGLICHKEITEN: FUER JEDES THEMA - VOM TEAM BIS ZUR GANZEN ORGANISATION.
+       Kompakt: Themen als kleine Chips in einer Zeile, die sechs Formate als zweispaltige Liste
+       (unter 992 px einspaltig) mit Dauer links, Stichwort und einem Satz
+       rechts (.format-list in custom.css) statt Kacheln. -->
+  {% call m.section_card("Einsatzmöglichkeiten", "Für jedes Thema – vom Team bis zur ganzen Organisation", id="einsatz") %}
+          {# Typische Themen: Bezeichnung und Chips in einer umbrechenden Zeile #}
+          <div class="topic-row mb-4">
+            <span class="topic-label">Typische Themen</span>
+            <ul class="topic-chips" aria-label="Typische Themen, für die Spiele Coaches MENSCH DENK AN DICH® einsetzen">
+              <li class="topic-chip">Teamentwicklung und Stärken stärken</li>
+              <li class="topic-chip">Personalpflege und Personalbindung</li>
+              <li class="topic-chip">Gesundheit fördern, Belastung reduzieren</li>
+              <li class="topic-chip">Führungskräfte-Training und -Entwicklung</li>
+              <li class="topic-chip">Kulturveränderung und Transformation</li>
+            </ul>
+          </div>
+          <h3 class="h5 mb-2">Formate</h3>
+          <ul class="format-list">
+            <li>
+              <p class="format-duration mb-0">2 – 2,5 Stunden</p>
+              <div><strong>Lockeres Zusammenkommen:</strong> Spielen als Geschenk, zum Beispiel an einem Team- oder Gesundheitstag – ohne lange Auswertung.</div>
+            </li>
+            <li>
+              <p class="format-duration mb-0">3,5 – 4 Stunden</p>
+              <div><strong>Begleiteter Workshop:</strong> Mit ausführlicher Ernte und Transfer für einen spürbaren Wachstumsschub im Team oder in der Führung.</div>
+            </li>
+            <li>
+              <p class="format-duration mb-0">Baustein</p>
+              <div><strong>Integriert in Trainings:</strong> Überall dort, wo es um Verhaltensänderung geht – etwa in Trainings zu resilienter Führung oder Selbstmanagement.</div>
+            </li>
+            <li>
+              <p class="format-duration mb-0">6 Termine</p>
+              <div><strong>Führungskräfte-Reihe:</strong> Workshops von drei bis vier Stunden im Abstand von zwei bis drei Wochen, kombinierbar mit weiteren Führungsmethoden.</div>
+            </li>
+            <li>
+              <p class="format-duration mb-0">4 – 5 Stunden</p>
+              <div><strong>Spielesalon für große Gruppen:</strong> Mehrere Spieltische gleichzeitig, danach gemeinsame Ernte – ideal für Klausurtagungen und Großgruppen.</div>
+            </li>
+            <li>
+              <p class="format-duration mb-0">Prozess</p>
+              <div><strong>Ganze Organisation:</strong> Von Kickoff über Spielrunden mit Mitarbeitenden und Führung bis zu Transfer und Best Practices – Resilienz auf allen Ebenen.</div>
+            </li>
+          </ul>
+  {% endcall %}
   {% with sections=sections_in_slot[5] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- FUER WEN IST DAS: FUER UNTERNEHMEN + FUER BERATUNG UND TRAINING (zusammengelegt).
-       Die bisherigen Anker #fuer-unternehmen und #fuer-beratung-und-training
-       bleiben an den beiden Bloecken erhalten. -->
-  {% call m.section_card("Für wen ist das?", "Für alle, die Veränderung professionell begleiten", id="zielgruppen") %}
-          <div id="fuer-unternehmen" class="mb-5">
-            <h3 class="h4 mb-2">Für Unternehmen</h3>
-            <p class="fs-5 mb-4">Für Unternehmen, die Spiele Coaches im eigenen Haus ausbilden wollen.</p>
-            <div class="row row-cols-1 row-cols-md-2 g-3">
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-people fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">Personal und Personalentwicklung</h4>
-                  <p class="small mb-0">Für Team- und Führungskräfteentwicklung, Onboarding, Personalbindung und Gesundheitstage – direkt im eigenen Haus.</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-arrow-left-right fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">Change Management</h4>
-                  <p class="small mb-0">Ein Hebel, der Widerstände von innen auflöst und Mitarbeitende zu Mitgestaltenden des Wandels macht.</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-signpost-split fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">Transformationscoaches</h4>
-                  <p class="small mb-0">Ein skalierbares Setting, mit dem du viele Menschen hierarchieübergreifend in kurzer Zeit erreichst.</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-heart-pulse fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">Mentale Gesundheit und Betriebliches Gesundheitsmanagement</h4>
-                  <p class="small mb-0">Resilienz stärken, Belastungen reduzieren, psychische Gesundheit fördern – wissenschaftlich evaluiert und ideal für Gesundheitstage und BGM-Programme.</p>
-                </div>
-              </div>
-            </div>
-            <button type="button" class="btn btn-maroon btn-lg mt-4" data-bs-toggle="modal" data-bs-target="#spielraumModal">Probespielraum anfragen</button>
-          </div>
-          <div id="fuer-beratung-und-training">
-            <h3 class="h4 mb-2">Für Beratung und Training</h3>
-            <p class="fs-5 mb-4">
-              Als Trainer:in, Berater:in oder Coach bringst du {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} zu deinen
-              Kund:innen – als eigenen Workshop oder als Baustein in bestehenden Trainings und Beratungsmandaten.
-            </p>
-            <div class="row row-cols-1 row-cols-md-3 g-3">
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-puzzle fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">In bestehende Formate integrieren</h4>
-                  <p class="small mb-0">Überall dort, wo es um Verhaltensänderung geht – etwa in Trainings zu resilienter Führung oder Selbstmanagement.</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-calendar2-check fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">Eigene Workshops anbieten</h4>
-                  <p class="small mb-0">Vom Spielen als Geschenk am Team- oder Gesundheitstag bis zum begleiteten Workshop mit Ernte und Transfer.</p>
-                </div>
-              </div>
-              <div class="col">
-                <div class="card-sm h-100">
-                  <i class="bi bi-people-fill fs-2 text-purple"></i>
-                  <h4 class="h5 mt-2 mb-2">Teil einer Community</h4>
-                  <p class="small mb-0">Austausch mit rund 140 Spiele Coaches im deutschsprachigen Raum, die das Spiel in vielen Branchen einsetzen.</p>
-                </div>
-              </div>
-            </div>
-            <a href="#termine" class="btn btn-maroon btn-lg mt-4">Jetzt Spiele Coach werden</a>
-          </div>
-  {% endcall %}
-  {% with sections=sections_in_slot[6] %}
-  {% include "_sections_list.html" %}
-  {% endwith %}
-
-  <!-- EINSATZMOEGLICHKEITEN: FUER JEDES THEMA - VOM TEAM BIS ZUR GANZEN ORGANISATION -->
-  {% call m.section_card("Einsatzmöglichkeiten", "Für jedes Thema – vom Team bis zur ganzen Organisation", id="einsatz") %}
-          <p class="fs-5 mb-3">Typische Themen, für die Spiele Coaches MENSCH DENK AN DICH® einsetzen:</p>
-          <div class="d-flex flex-wrap gap-2 mb-5">
-            <span class="topic-chip">Teamentwicklung und Stärken stärken</span>
-            <span class="topic-chip">Personalpflege und Personalbindung</span>
-            <span class="topic-chip">Gesundheit fördern, Belastung reduzieren</span>
-            <span class="topic-chip">Führungskräfte-Training und -Entwicklung</span>
-            <span class="topic-chip">Kulturveränderung und Transformation</span>
-          </div>
-          <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-            <div class="col">
-              <div class="card-sm h-100">
-                <p class="format-duration mb-1">2 – 2,5 Stunden</p>
-                <h3 class="h5 mb-2">Lockeres Zusammenkommen</h3>
-                <p class="small mb-0">Spielen als Geschenk, zum Beispiel an einem Team- oder Gesundheitstag – ohne lange Auswertung.</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm h-100">
-                <p class="format-duration mb-1">3,5 – 4 Stunden</p>
-                <h3 class="h5 mb-2">Begleiteter Workshop</h3>
-                <p class="small mb-0">Mit ausführlicher Ernte und Transfer für einen spürbaren Wachstumsschub im Team oder in der Führung.</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm h-100">
-                <p class="format-duration mb-1">Baustein</p>
-                <h3 class="h5 mb-2">Integriert in Trainings</h3>
-                <p class="small mb-0">Überall dort, wo es um Verhaltensänderung geht – etwa in Trainings zu resilienter Führung oder Selbstmanagement.</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm h-100">
-                <p class="format-duration mb-1">6 Termine</p>
-                <h3 class="h5 mb-2">Führungskräfte-Reihe</h3>
-                <p class="small mb-0">Workshops von drei bis vier Stunden im Abstand von zwei bis drei Wochen, kombinierbar mit weiteren Führungsmethoden.</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm h-100">
-                <p class="format-duration mb-1">4 – 5 Stunden</p>
-                <h3 class="h5 mb-2">Spielesalon für große Gruppen</h3>
-                <p class="small mb-0">Mehrere Spieltische gleichzeitig, danach gemeinsame Ernte – ideal für Klausurtagungen und Großgruppen.</p>
-              </div>
-            </div>
-            <div class="col">
-              <div class="card-sm h-100">
-                <p class="format-duration mb-1">Prozess</p>
-                <h3 class="h5 mb-2">Ganze Organisation</h3>
-                <p class="small mb-0">Von Kickoff über Spielrunden mit Mitarbeitenden und Führung bis zu Transfer und Best Practices – Resilienz auf allen Ebenen.</p>
-              </div>
-            </div>
-          </div>
-  {% endcall %}
-  {% with sections=sections_in_slot[7] %}
-  {% include "_sections_list.html" %}
-  {% endwith %}
-
   <!-- WISSENSCHAFTLICH FUNDIERT: EVIDENZBASIERT, EFFIZIENT UND RESILIENT
-       (Anker #wirksamkeit laut Anleitung, vorher #wissenschaft) -->
+       (Anker #wirksamkeit laut Anleitung, vorher #wissenschaft). Kompakt:
+       links Studie und Kennzahlen als Liste (.stat-list in custom.css) statt
+       Kacheln, rechts die Wirkfaktoren als Liste (.audience-list wie bei
+       "Für wen ist das?"). -->
   {% call m.section_card("Wissenschaftlich fundiert", "Evidenzbasiert, effizient und resilient", id="wirksamkeit") %}
-          <div class="row gy-5">
+          <div class="row g-4 g-lg-5">
             <div class="col-lg-6">
-              <p class="fs-5 mb-4">
+              <p class="mb-3">
                 Eine Evaluationsstudie an der Freien Universität Berlin hat die Wirkung des Spiels mit einer Kontrollgruppe untersucht:
                 Das emotionale Wohlbefinden der Spielenden verbesserte sich signifikant, auch Resilienz und Stresswahrnehmung entwickelten sich positiv.
               </p>
-              <div class="row row-cols-2 g-3">
-                <div class="col"><div class="card-sm h-100 text-center"><span class="stat-inline">95&nbsp;%</span><p class="small mb-0">finden das Spiel leicht verständlich und zugänglich</p></div></div>
-                <div class="col"><div class="card-sm h-100 text-center"><span class="stat-inline">80&nbsp;%</span><p class="small mb-0">bewerten die Themenvielfalt positiv</p></div></div>
-                <div class="col"><div class="card-sm h-100 text-center"><span class="stat-inline">70&nbsp;%</span><p class="small mb-0">empfinden 90 Minuten als genau richtig</p></div></div>
-                <div class="col"><div class="card-sm h-100 text-center"><span class="stat-inline">50&nbsp;%</span><p class="small mb-0">berichten von mehr Widerstandskraft gegenüber Stress</p></div></div>
-              </div>
-              <p class="stat-source mt-3 mb-0">Quelle: Stück, J. (2022): Evaluation der Wirksamkeit einer Intervention zur Resilienzförderung. Masterarbeit, FU Berlin.</p>
+              <ul class="stat-list">
+                <li><span class="stat-value">95&nbsp;%</span><span>finden das Spiel leicht verständlich und zugänglich</span></li>
+                <li><span class="stat-value">80&nbsp;%</span><span>bewerten die Themenvielfalt positiv</span></li>
+                <li><span class="stat-value">70&nbsp;%</span><span>empfinden 90 Minuten als genau richtig</span></li>
+                <li><span class="stat-value">50&nbsp;%</span><span>berichten von mehr Widerstandskraft gegenüber Stress</span></li>
+              </ul>
+              <p class="stat-source mt-2 mb-0">Quelle: Stück, J. (2022): Evaluation der Wirksamkeit einer Intervention zur Resilienzförderung. Masterarbeit, FU Berlin.</p>
             </div>
             <div class="col-lg-6">
-              <h3 class="h5 mb-3">Warum das Spiel wirkt</h3>
-              <ul class="icon-list mb-0">
-                <li><i class="bi bi-brightness-high"></i><span><strong>{{ m.lexicon_link("positive-psychologie", "Positive Psychologie") }}:</strong> Positive Emotionen erweitern Denken und Handeln und bauen langfristig Ressourcen auf (Broaden-and-Build).</span></li>
-                <li><i class="bi bi-graph-up-arrow"></i><span><strong>{{ m.lexicon_link("selbstwirksamkeit", "Selbstwirksamkeit") }}:</strong> Probehandeln im geschützten Rahmen, Zuspruch und Erfolgserlebnisse stärken die Zuversicht, etwas zu bewirken.</span></li>
-                <li><i class="bi bi-shield-check"></i><span><strong>Psychologische Sicherheit:</strong> Ein Klima, in dem Kritik, ungewöhnliche Ideen und Fragen ohne Angst möglich sind – die Basis für Innovation.</span></li>
-                <li><i class="bi bi-link-45deg"></i><span><strong>Soziale Verbundenheit:</strong> Selbst Fremde kommen in kurzer Zeit in einen wertschätzenden Austausch auf Augenhöhe.</span></li>
+              <h3 class="h5 mb-2">Warum das Spiel wirkt</h3>
+              <ul class="audience-list mb-0">
+                <li><i class="bi bi-brightness-high" aria-hidden="true"></i><div><strong>{{ m.lexicon_link("positive-psychologie", "Positive Psychologie") }}:</strong> Positive Emotionen erweitern Denken und Handeln und bauen langfristig Ressourcen auf (Broaden-and-Build).</div></li>
+                <li><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><div><strong>{{ m.lexicon_link("selbstwirksamkeit", "Selbstwirksamkeit") }}:</strong> Probehandeln im geschützten Rahmen, Zuspruch und Erfolgserlebnisse stärken die Zuversicht, etwas zu bewirken.</div></li>
+                <li><i class="bi bi-shield-check" aria-hidden="true"></i><div><strong>Psychologische Sicherheit:</strong> Ein Klima, in dem Kritik, ungewöhnliche Ideen und Fragen ohne Angst möglich sind – die Basis für Innovation.</div></li>
+                <li><i class="bi bi-link-45deg" aria-hidden="true"></i><div><strong>Soziale Verbundenheit:</strong> Selbst Fremde kommen in kurzer Zeit in einen wertschätzenden Austausch auf Augenhöhe.</div></li>
               </ul>
             </div>
           </div>
   {% endcall %}
-  {% with sections=sections_in_slot[8] %}
+  {% with sections=sections_in_slot[6] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
@@ -460,7 +353,7 @@
             {% endfor %}
           </div>
   {% endcall %}
-  {% with sections=sections_in_slot[9] %}
+  {% with sections=sections_in_slot[7] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
@@ -482,19 +375,7 @@
             {% endfor %}
           </div>
   {% endcall %}
-  {% with sections=sections_in_slot[10] %}
-  {% include "_sections_list.html" %}
-  {% endwith %}
-
-  <!-- ABSCHLUSS-CTA -->
-  {% call m.section_card("Spiele Coach werden", "Bereit, Spielfreude professionell einzusetzen?", id="anmelden") %}
-          <p class="fs-5 mb-4">Sichere dir deinen Platz in der nächsten Qualifizierung und werde Teil der Spiele Coach Community.</p>
-          <div class="d-flex flex-wrap align-items-center gap-3">
-            <a href="#termine" class="btn btn-maroon btn-lg">Jetzt Spiele Coach werden</a>
-            <a href="#contact" class="fw-semibold">Fragen? Schreib uns</a>
-          </div>
-  {% endcall %}
-  {% with sections=sections_in_slot[11] %}
+  {% with sections=sections_in_slot[8] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
