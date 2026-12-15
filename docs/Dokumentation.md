@@ -11,6 +11,8 @@ Diese Dokumentation hat zwei Teile:
 - **Teil A – Anwender:** Bedienung der Administration und des Nutzerbereichs, ohne Programmierkenntnisse.
 - **Teil B – Entwickler:** Architektur, Datenmodell, Routen, Templates und Arbeitsregeln.
 
+Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`.
+
 Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
@@ -488,7 +490,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 
 **Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, `.termin-title`, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare, inkl. Ausblenden der doppelten AC-Titel im Modal; Formular 11 braucht eine eigene Regel) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
 
-**Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
+**Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`), die Bedienungsanleitung für Mitarbeiterinnen (`Bedienungsanleitung.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
 
 **Nicht Teil des CMS:** `equipe-pq/` und `mensch-pflege/` sind eigenständige statische Seiten im selben Repository, die Nginx direkt ausliefert (`nginx/*.conf`).
 
@@ -502,6 +504,7 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 - **Sicher bearbeiten:** Datei vor jeder Änderung frisch einlesen (sie wird oft zwischendurch von Hand geändert), Ersetzungen nur an eindeutigen Textstellen.
 - **Neue POST-Formulare** brauchen das CSRF-Feld; neue Admin-Routen den Decorator `@admin_required`, neue Mitglieder-Routen `@login_required`.
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
+- **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren.
 
 ### Prüfen nach Änderungen
 

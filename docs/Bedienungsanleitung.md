@@ -1,0 +1,481 @@
+# Bedienungsanleitung: Website playfulfuture.de pflegen
+
+Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.de änderst, Termine einträgst und dein Profil pflegst. Du brauchst dafür keine Programmierkenntnisse.
+
+Stand: 15.12.2026
+
+---
+
+## Inhalt
+
+1. [Das Wichtigste in Kürze](#1-das-wichtigste-in-kürze)
+2. [Anmelden und abmelden](#2-anmelden-und-abmelden)
+3. [Die Administration im Überblick](#3-die-administration-im-überblick)
+4. [Beiträge (Kacheln)](#4-beiträge-kacheln)
+5. [Termine](#5-termine)
+6. [Sektionen (Abschnitte)](#6-sektionen-abschnitte)
+7. [Mitglieder und Community](#7-mitglieder-und-community)
+8. [Dein eigenes Profil](#8-dein-eigenes-profil)
+9. [Sichern und Einspielen (Export/Import)](#9-sichern-und-einspielen-exportimport)
+10. [Was du im CMS nicht ändern kannst](#10-was-du-im-cms-nicht-ändern-kannst)
+11. [Häufige Fragen und Probleme](#11-häufige-fragen-und-probleme)
+
+---
+
+## 1. Das Wichtigste in Kürze
+
+- **Anmelden:** ganz unten auf jeder Seite auf **„Anmelden“** klicken.
+- **Inhalte pflegen:** nach dem Anmelden landest du in der **Administration**. Dort gibt es drei Bereiche: **Beiträge**, **Termine** und **Sektionen**.
+- **Änderungen sind sofort sichtbar.** Sobald du auf **„Speichern“** klickst, steht die Änderung auf der öffentlichen Website. Es gibt keinen Entwurf und keine Vorschau. Prüfe deshalb Texte vorher gut.
+- **Löschen ist endgültig.** Es gibt keinen Papierkorb.
+- **Wenn du unsicher bist:** lieber erst fragen als ausprobieren.
+
+### Begriffe
+
+| Begriff | Was das ist |
+| --- | --- |
+| **Beitrag** | Eine Kachel mit Titel, Text und eventuell Bild, z. B. eine Erfolgsgeschichte. Mehrere Beiträge stehen nebeneinander im Raster. |
+| **Termin** | Eine Veranstaltung mit Datum und Ort, z. B. ein Spiele Event oder eine Spiele Coach Zertifizierung. |
+| **Sektion** | Ein breiter Abschnitt über die ganze Seitenbreite, den du zwischen die festen Abschnitte einer Seite einschieben kannst. |
+| **Slot** | Ein nummerierter Platz auf einer Seite, an dem eine Sektion eingeschoben werden kann. |
+| **Kicker** | Die kleine Zeile über einer Überschrift (z. B. „Auszeichnungen“). |
+| **Banner** | Ein Laufband mit einem kurzen Hinweis ganz oben auf jeder Seite. |
+| **Administration** | Dein Arbeitsbereich zum Pflegen der Website (früher „Bedienfeld“). |
+
+---
+
+## 2. Anmelden und abmelden
+
+### Anmelden
+
+1. Auf playfulfuture.de ganz nach unten scrollen und im Fußbereich auf **„Anmelden“** klicken.
+2. Bei **„E-Mail-Adresse oder Nutzername“** deine E-Mail-Adresse eintragen.
+3. Dein **Passwort** eingeben und auf **„Anmelden“** klicken.
+
+Danach öffnet sich die **Administration** (wenn du Inhalte pflegst) oder **„Mein Profil“** (wenn du Mitglied bist).
+
+> **Gesperrt nach zu vielen Versuchen?** Wer sich mehrmals hintereinander vertippt, wird für eine Weile gesperrt. Warte ein paar Minuten und versuche es dann erneut.
+
+### Passwort vergessen
+
+1. Auf der Anmeldeseite auf **„Passwort vergessen?“** klicken.
+2. Deine E-Mail-Adresse eingeben und absenden.
+3. Du bekommst eine E-Mail mit einem Link. Der Link gilt **2 Stunden**.
+4. Link öffnen, neues Passwort zweimal eingeben, fertig.
+
+Kommt keine E-Mail an: Spam-Ordner prüfen. Hilft das nicht, bitte bei der Administratorin melden.
+
+### Abmelden
+
+Oben rechts auf dein **Profilbild** bzw. deine **Initialen** klicken und **„Abmelden“** wählen. Bitte melde dich ab, wenn du an einem fremden oder gemeinsam genutzten Rechner arbeitest.
+
+### Das Nutzermenü
+
+Wenn du angemeldet bist, siehst du oben rechts dein Profilbild oder deine Initialen. Ein Klick darauf öffnet das Menü:
+
+| Eintrag | Wofür |
+| --- | --- |
+| Mein Profil | Eigene Angaben und Foto ändern |
+| Öffentliche Ansicht | Dein Profil so sehen, wie andere es in der Community sehen |
+| Passwort ändern | Neues Passwort festlegen |
+| Administration | Inhalte der Website pflegen (nur für Administratorinnen) |
+| Abmelden | Sitzung beenden |
+
+---
+
+## 3. Die Administration im Überblick
+
+Oben findest du eine Leiste mit vier Bereichen:
+
+- **Inhalte** – Beiträge, Termine und Sektionen der Website
+- **Nutzer** – alle Konten (siehe Kapitel 7)
+- **Einladungen** – neue Mitglieder einladen (siehe Kapitel 7)
+- **Portalkonfiguration** – technische Einstellungen wie E-Mail-Versand. **Bitte nur nach Absprache ändern.**
+
+Unter **Inhalte** gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Daneben stehen die Buttons **Export** und **Import** (siehe Kapitel 9).
+
+Gut zu wissen:
+
+- Die Administration merkt sich, welchen Reiter du zuletzt geöffnet hattest.
+- Du siehst in der Administration nur die Einträge, **die du selbst angelegt hast**. Einträge von Kolleginnen siehst du nicht, sie stehen aber trotzdem auf der Website.
+- Jeder Reiter hat oben einen eigenen Button zum Hinzufügen.
+- Jede Kachel hat unten die Knöpfe **„Bearbeiten“** und **„Löschen“**.
+- Ein **Klick auf die Kachel selbst** öffnet ein kleines Fenster, in dem du schnell festlegst, **wo** der Eintrag erscheint (ohne den Text zu ändern).
+
+---
+
+## 4. Beiträge (Kacheln)
+
+Ein Beitrag ist eine Kachel mit Titel, Text und optional einem Bild. Ein Beitrag kann auf mehreren Seiten gleichzeitig erscheinen.
+
+### Neuen Beitrag anlegen
+
+1. **Administration → Inhalte → Reiter „Beiträge“ → „Beitrag hinzufügen“.**
+2. Die Felder ausfüllen (Erklärung siehe Tabelle unten).
+3. Auf **„Speichern“** klicken. Der Beitrag ist sofort online.
+
+| Feld | Was du hier einträgst |
+| --- | --- |
+| **Anzeigen auf** | Häkchen bei den Seiten, auf denen der Beitrag erscheinen soll: **Indexseite** (Startseite), **Beratung**, **Akademie**, **Erfolgsgeschichten**. Mehrere Häkchen sind möglich. Ohne Häkchen ist der Beitrag nirgends zu sehen. |
+| **Banner auf der Startseite** | Macht aus dem Beitrag das Laufband ganz oben auf der Website. Dort erscheint die **Kurzbeschreibung**. Es kann immer nur **ein** Banner geben. |
+| **Reihenfolge** | Eine Zahl. **Kleinere Zahlen stehen weiter vorne.** Tipp: in 10er-Schritten nummerieren (10, 20, 30 …), dann kannst du später leicht einen Beitrag dazwischenschieben (z. B. 15). |
+| **Breite des Beitrags** | **Normale Breite** (ein Drittel der Zeile), **Doppelte Breite** (zwei Drittel) oder **Volle Breite**. |
+| **Titel** | Überschrift der Kachel. Pflichtfeld. |
+| **Kurzbeschreibung** | Ein kurzer Satz, höchstens 300 Zeichen. Wird beim Banner als Laufbandtext benutzt. |
+| **Inhalt** | Der eigentliche Text. Pflichtfeld. Siehe „Text kürzen mit ##“ unten. |
+| **Bild hochladen** | Optional. Erlaubt sind PNG, JPG, GIF und WebP bis 16 MB. |
+| **Bilddarstellung** | Wie das Bild in die Kachel gesetzt wird (siehe unten). Im Zweifel **„Automatisch (empfohlen)“** lassen. |
+
+### Text kürzen mit `##` („Weiterlesen“)
+
+Lange Texte machen die Kacheln unübersichtlich. Deshalb kannst du den Text teilen:
+
+- Schreibe **`##`** an die Stelle, an der die Kachel aufhören soll.
+- Auf der Kachel steht dann nur der Text **vor** `##`, darunter ein Link **„Weiterlesen“**.
+- Wer auf „Weiterlesen“ klickt, sieht den **ganzen** Text in einem Fenster.
+
+Beispiel:
+
+```
+Das Team hat in drei Monaten die Krankheitstage halbiert. ##
+Ausführlich: Ausgangslage war …
+```
+
+Tipp: `##` nach ein bis drei Sätzen setzen.
+
+### Text gestalten
+
+- **Zeilenumbrüche** bleiben so, wie du sie tippst.
+- **Fett:** `<strong>wichtig</strong>`
+- **Kursiv:** `<em>betont</em>`
+- **Link:** `<a href="https://www.beispiel.de">Linktext</a>`
+
+Mehr Gestaltung ist nicht vorgesehen. Bitte nichts anderes in spitzen Klammern eintippen.
+
+### Bilddarstellung
+
+| Auswahl | Wann nehmen |
+| --- | --- |
+| **Automatisch (empfohlen)** | Fast immer. Die Website erkennt selbst, ob es ein Foto oder ein Logo ist. |
+| **Füllend** | Für normale Querformat-Fotos. Das Foto füllt die Kachel ganz aus, Ränder werden abgeschnitten. |
+| **Vollständig – für Logos und Grafiken** | Für Logos, Urkunden, Grafiken. Nichts wird abgeschnitten. |
+| **Vollständig vor unscharfem Hintergrund** | Für Hochkant- oder quadratische Fotos. Das Foto ist ganz zu sehen, der Rest der Kachel wird mit einer unscharfen Fassung des Fotos gefüllt. |
+
+Die Bilder werden beim Hochladen automatisch verkleinert. Du musst sie vorher nicht bearbeiten. Wenn dir das Ergebnis nicht gefällt, kannst du die Bilddarstellung jederzeit beim Bearbeiten ändern, ohne das Bild neu hochzuladen.
+
+### Beitrag bearbeiten
+
+- **Nur die Platzierung ändern** (Seiten, Reihenfolge, Breite, Banner): auf die **Kachel** klicken. Im Fenster siehst du unter **„Vergebene Ordnungsnummern“** auch, welche Reihenfolge-Zahlen schon vergeben sind. Mit **„Speichern“** übernehmen.
+- **Alles ändern** (Text, Bild …): unten an der Kachel auf **„Bearbeiten“** klicken, oder im Fenster auf **„Beitrag vollständig bearbeiten“**.
+- Ein vorhandenes Bild ersetzt du über **„Neues Bild hochladen“**, entfernen kannst du es mit **„Aktuelles Bild löschen“**.
+
+> „Reihenfolge“ im Formular und „Ordnungsnummer“ im Schnellfenster meinen dasselbe.
+
+### Beitrag löschen
+
+Unten an der Kachel auf **„Löschen“** klicken und die Rückfrage bestätigen. Beitrag und Bild sind danach **endgültig weg**.
+
+Tipp: Wenn ein Beitrag nur vorübergehend nicht zu sehen sein soll, lösche ihn nicht, sondern **entferne alle Häkchen** bei „Anzeigen auf“. Die Kachel zeigt dann „Ohne Zuordnung“ und du kannst sie später wieder einblenden.
+
+---
+
+## 5. Termine
+
+Termine erscheinen automatisch an den passenden Stellen der Website. Du trägst sie nur einmal in der Administration ein.
+
+### Wo erscheinen Termine?
+
+| Kategorie | Wo sie auf der Website erscheinen |
+| --- | --- |
+| **Spiele Event** | Startseite, Angebotskachel „Kostenfreie Teilnahme an einem Spiele Event“ (Link „Nächste Termine“) |
+| **Spiele Coach Zertifizierung** | Startseite, Angebotskachel „Werde Spiele Coach“ **und** Akademie-Seite im Abschnitt „Termine & Preise“ |
+| **Webinar** | derzeit nur in der Administration |
+| **Probe Spielraum** | derzeit nur in der Administration |
+
+Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Startseite die nächsten drei, auf der Akademie-Seite die nächsten sechs. Gibt es keinen, steht dort „Neue Termine folgen in Kürze“.
+
+### Neuen Termin anlegen
+
+1. **Administration → Inhalte → Reiter „Termine“ → „Termin hinzufügen“.**
+2. Zuerst die **Eventkategorie** wählen. Der Titel wird dann automatisch mit dem Namen der Kategorie vorausgefüllt (das kannst du überschreiben).
+3. Felder ausfüllen:
+
+| Feld | Was du hier einträgst |
+| --- | --- |
+| **Titel** | z. B. „Spiele Coach Zertifizierung“ |
+| **Eventkategorie** | Webinar, Probe Spielraum, Spiele Coach Zertifizierung oder Spiele Event – bestimmt, wo der Termin erscheint (siehe oben) |
+| **Untertitel** | Kurze Ergänzung, z. B. „Online, Teil 1 von 3“ oder „in Berlin“. Erscheint in der Terminliste auf der Startseite. |
+| **Ganztägig** | Häkchen setzen, wenn es keine Uhrzeiten gibt. Die Uhrzeitfelder verschwinden dann. |
+| **Startdatum / Startzeit** | Beginn |
+| **Enddatum / Endzeit** | Ende. Bei eintägigen Terminen dasselbe Datum wie der Start. |
+| **Ort** | Pflichtfeld, z. B. „Berlin“ oder „Online“ |
+
+4. **„Speichern“** klicken.
+
+Alle Zeiten sind **deutsche Uhrzeit**.
+
+### Termin ändern oder löschen
+
+An der Terminkachel auf **„Bearbeiten“** bzw. **„Löschen“** klicken.
+
+### Vergangene Termine aufräumen
+
+Abgelaufene Termine verschwinden von selbst von der Website. In der Administration bleiben sie aber stehen. Zum Aufräumen im Reiter „Termine“ auf **„Vergangene Termine löschen“** klicken; der Button zeigt, wie viele es sind. Alle abgelaufenen Termine werden auf einmal gelöscht.
+
+---
+
+## 6. Sektionen (Abschnitte)
+
+Eine Sektion ist ein breiter Abschnitt mit Kicker, Überschrift, Text und optional einem Bild. Du kannst Sektionen auf drei Seiten einschieben: **Indexseite (Startseite)**, **Beratung** und **Akademie**.
+
+### Was ist ein Slot?
+
+Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Abschnitten gibt es nummerierte Plätze – die **Slots**. Slot 1 liegt direkt nach dem ersten festen Abschnitt, Slot 2 nach dem zweiten und so weiter.
+
+**Startseite (Indexseite)** – 9 Slots:
+
+| Fester Abschnitt | danach |
+| --- | --- |
+| Kopfbereich mit Twiggy-Animation | Slot 1 |
+| Auszeichnungen | Slot 2 |
+| Kostenpflichtiges Angebot – Durchstarten | Slot 3 |
+| Echter Mehrwert | Slot 4 |
+| Kostenfreies Angebot – Risikofrei starten | Slot 5 |
+| Bekannt aus | Slot 6 |
+| Referenzen – Kundenstimmen | Slot 7 |
+| Projektpartner | Slot 8 |
+| Einblicke | Slot 9 |
+
+**Beratung** – 5 Slots:
+
+| Fester Abschnitt | danach |
+| --- | --- |
+| Kopfbereich | Slot 1 |
+| Wirksamer Hebel durch Spiel | Slot 2 |
+| Für Geschäftsführung und Führungskräfte | Slot 3 |
+| Für Personal- und Gesundheitsverantwortliche | Slot 4 |
+| Kostenfreie Angebote | Slot 5 |
+
+**Akademie** – 8 Slots:
+
+| Fester Abschnitt | danach |
+| --- | --- |
+| Kopfbereich „Werde zertifizierter Spiele Coach“ | Slot 1 |
+| Für wen ist das? | Slot 2 |
+| Termine & Preise | Slot 3 |
+| Trainerin | Slot 4 |
+| Einsatzmöglichkeiten | Slot 5 |
+| Wissenschaftlich fundiert | Slot 6 |
+| FAQ | Slot 7 |
+| Stimmen aus der Praxis | Slot 8 |
+
+> Werden feste Abschnitte einer Seite umgebaut, können sich diese Nummern verschieben. Bereits eingeschobene Sektionen stehen dann eventuell an einer anderen Stelle. Nach einem Umbau bitte die eigenen Sektionen auf der Website kontrollieren.
+
+### Mehrere Sektionen im selben Slot
+
+Ist ein Slot leer, heißt er in der Auswahl einfach **„Slot 3“**. Steht dort schon eine Sektion, kannst du wählen:
+
+- **„Slot 3a“** – deine Sektion kommt **vor** die vorhandene,
+- **„Slot 3b“** – deine Sektion kommt **dahinter**.
+
+Bei mehr Sektionen gibt es entsprechend 3c, 3d usw.
+
+### Neue Sektion anlegen
+
+1. **Administration → Inhalte → Reiter „Sektionen“ → „Sektion hinzufügen“.**
+2. Bei **„Anzeigen auf“** die Seite(n) ankreuzen und darunter den **Slot** für jede angekreuzte Seite wählen.
+3. Felder ausfüllen:
+
+| Feld | Was du hier einträgst |
+| --- | --- |
+| **Kicker** | Kleine Zeile über der Überschrift, z. B. „Neu“ oder „Aus der Praxis“ |
+| **Titel** | Überschrift. Pflichtfeld. |
+| **Kurzbeschreibung** | Kurzer Einleitungssatz |
+| **Inhalt** | Der Text. Pflichtfeld. Gestaltung wie bei Beiträgen (fett, kursiv, Links). |
+| **Bild hochladen** | Optional |
+| **Bildformat** | **Waagerecht** oder **Hochkant**. Das Bild wird auf dieses Format zugeschnitten. |
+| **Bildposition** | **Bild rechts** oder **Bild links** vom Text |
+
+4. **„Speichern“** klicken.
+
+### Sektion verschieben, ändern, löschen
+
+- In der Administration steht auf jeder Sektionskachel, wo sie gerade steht, z. B. **„Indexseite: Slot 2b“**.
+- **Nur verschieben:** auf die Kachel klicken, im Fenster Seite und Slot ändern, speichern.
+- **Text oder Bild ändern:** **„Bearbeiten“**.
+- **Löschen:** **„Löschen“** und Rückfrage bestätigen (endgültig).
+
+---
+
+## 7. Mitglieder und Community
+
+Dieser Teil ist für Administratorinnen.
+
+### Die Community
+
+Im öffentlichen Community-Bereich (Menüpunkt **„Über uns“** in der Navigation) erscheinen alle Mitglieder als Kacheln, **sobald sie ein Profilfoto hochgeladen haben**. Ohne Foto oder bei gesperrtem Konto ist ein Profil nicht zu sehen.
+
+### Rollen
+
+| Rolle | Darf |
+| --- | --- |
+| **Admin** | Website pflegen, Nutzer verwalten, Einladungen verschicken, alle Profile bearbeiten |
+| **Mitglied** | Nur das eigene Profil, Foto und Passwort ändern und das eigene Konto löschen |
+
+### Jemanden einladen (empfohlen)
+
+1. **Administration → Einladungen.**
+2. Unter **„Neues Mitglied einladen“** die **E-Mail-Adresse** eintragen, optional eine **persönliche Nachricht**.
+3. **„Einladung senden“** klicken.
+
+Die Person bekommt eine E-Mail mit einem Link. Der Link ist **14 Tage** gültig und funktioniert nur **einmal**. Die Person füllt ihr Profil dann selbst aus und legt ihr Passwort fest.
+
+Unter **„Verschickte Einladungen“** siehst du den Stand. Noch offene Einladungen kannst du **widerrufen**, abgelaufene **entfernen**. Schickst du eine neue Einladung an dieselbe Adresse, ersetzt sie die alte.
+
+### Jemanden direkt anlegen
+
+1. **Administration → Nutzer → „Nutzer anlegen“.**
+2. **E-Mail-Adresse (Login)** eintragen, **Rolle** wählen, Profilangaben ausfüllen (Vorname, Nachname und Ort sind Pflicht).
+3. Wählen, wie das Passwort entsteht:
+   - **„Link zum Passwortsetzen per Mail schicken“** (empfohlen, 14 Tage gültig), oder
+   - **„Passwort selbst festlegen“** – dann das Passwort **persönlich oder telefonisch** weitergeben, nie per gewöhnlicher E-Mail.
+4. **„Nutzer anlegen“** klicken.
+
+### Nutzer finden und bearbeiten
+
+Unter **Administration → Nutzer** stehen alle Konten in einer Tabelle.
+
+- **Suchen:** ins Suchfeld über der Tabelle tippen. Jedes Wort muss irgendwo in der Zeile vorkommen, z. B. „anna berlin“ oder „gesperrt“.
+- **Sortieren:** auf eine Spaltenüberschrift klicken; ein zweiter Klick dreht die Reihenfolge um.
+- **Bearbeiten:** auf eine Zeile klicken. In der Community gibt es für Admins außerdem einen kleinen **Stift** unten rechts im Profilfenster, der direkt hierher führt.
+
+Auf der Bearbeiten-Seite kannst du:
+
+| Bereich | Was du tun kannst |
+| --- | --- |
+| **Profilfoto** | Foto hochladen, ersetzen oder entfernen |
+| **Konto** | Login-E-Mail und Rolle ändern; mit dem Häkchen **„Konto aktiv“** sperren oder entsperren |
+| **Passwort** | **„Link zum Passwortsetzen senden“** oder ein neues Passwort selbst setzen |
+| **Profil** | Alle Profilangaben ändern, dann **„Profil speichern“** |
+| **Konto löschen** | Konto, Profil und Foto endgültig löschen |
+
+Grenzen:
+
+- Dein **eigenes** Konto kannst du hier nicht sperren, herabstufen oder löschen – damit sich niemand versehentlich selbst aussperrt.
+- Konten, die Beiträge, Sektionen oder Termine angelegt haben, lassen sich nicht löschen, nur **sperren**.
+- Ein **gesperrtes** Konto kann sich nicht anmelden und verschwindet aus der Community.
+
+### Portalkonfiguration
+
+Hier stehen die Einstellungen für den **E-Mail-Versand** und die **Passwort-Richtlinie** (Mindestlänge, Pflicht-Zeichen). Ohne funktionierenden E-Mail-Versand gibt es keine Einladungen und kein „Passwort vergessen“. Mit **„Testmail senden“** lässt sich prüfen, ob der Versand klappt.
+
+**Bitte hier nur nach Absprache etwas ändern.**
+
+---
+
+## 8. Dein eigenes Profil
+
+Nutzermenü (oben rechts) → **„Mein Profil“**.
+
+### Angaben
+
+| Feld | Pflicht | Hinweis |
+| --- | --- | --- |
+| Vorname, Nachname | ja | |
+| Anzeigename | nein | Wenn ausgefüllt, steht dieser Name öffentlich statt „Vorname Nachname“ |
+| Ort | ja | |
+| Organisation, Position | nein | erscheinen als Untertitel auf deiner Kachel |
+| Funktion | nein | „Spiele Coach“ und/oder „MitarbeiterIn SMEO GmbH“ |
+| E-Mail-Adresse | ja | ist gleichzeitig dein Anmeldename |
+| Telefon, Bio, Website | nein | Bei der Website wird `https://` ergänzt, falls es fehlt |
+
+Mit **„Profil speichern“** übernehmen.
+
+### Wer sieht was?
+
+Für **E-Mail-Adresse**, **Telefon** und **Bio** legst du selbst fest, wer sie sehen darf:
+
+- **„Für alle Portalbesucher“** – jeder, der die Website besucht
+- **„Nur für eingeloggte Mitglieder“** (Voreinstellung) – nur angemeldete Mitglieder
+
+Alle anderen Angaben (Name, Ort, Organisation, Position, Funktion, Website, Foto) sind in der Community **immer öffentlich**.
+
+Über Nutzermenü → **„Öffentliche Ansicht“** siehst du, wie dein Profil für andere aussieht.
+
+### Profilfoto
+
+- **„Foto hochladen“** bzw. **„Foto ersetzen“**. Das Foto wird automatisch quadratisch zugeschnitten.
+- **Erst mit Foto** erscheinst du in der Community.
+- **„Foto entfernen und Profil ausblenden“** nimmt dich wieder aus der Community heraus.
+
+### Passwort ändern
+
+Nutzermenü → **„Passwort ändern“**: aktuelles Passwort eingeben, dann das neue Passwort zweimal. Unter den Feldern steht, welche Regeln das Passwort erfüllen muss.
+
+### Konto löschen
+
+Ganz unten auf „Mein Profil“ unter **„Konto löschen“**, mit deinem Passwort bestätigen. Konto, Profil und Foto sind dann **endgültig** gelöscht.
+
+---
+
+## 9. Sichern und Einspielen (Export/Import)
+
+Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur nach Absprache benutzen.**
+
+- **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter.
+  **Achtung:** Die Datei enthält persönliche Daten aller Mitglieder. Sie darf nicht per E-Mail verschickt oder in gemeinsamen Ordnern abgelegt werden.
+- **Import** spielt eine solche Sicherung wieder ein. Jeder Import legt Beiträge, Termine und Sektionen **neu** an – zweimal importieren bedeutet also alles doppelt.
+
+---
+
+## 10. Was du im CMS nicht ändern kannst
+
+Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
+
+- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Für wen ist das?“, FAQ) und ihre Texte
+- die **Navigation** und den **Fußbereich**
+- die **Twiggy-Animation** und die **Videos** auf der Startseite
+- die Seite **„Begriffe verständlich erklärt“** (Lexikon)
+- **Impressum** und **Datenschutz**
+- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt
+- die **Terminbuchung** für das Beratungsgespräch – sie läuft über **Microsoft Bookings**
+
+---
+
+## 11. Häufige Fragen und Probleme
+
+**Ich habe gespeichert, sehe die Änderung aber nicht.**
+Seite im Browser neu laden (Mac: `Cmd + Shift + R`, Windows: `Strg + F5`). Prüfe außerdem, ob bei „Anzeigen auf“ die richtige Seite angekreuzt ist.
+
+**Mein Beitrag steht an der falschen Stelle.**
+Die Zahl bei **Reihenfolge** prüfen: kleinere Zahlen stehen weiter vorne. Im Schnellfenster (Klick auf die Kachel) siehst du alle vergebenen Nummern.
+
+**Ich kann keinen Banner setzen.**
+Es gibt schon einen. Erst beim alten Banner das Häkchen entfernen, dann beim neuen setzen.
+
+**Mein Termin erscheint nicht auf der Website.**
+- Ist die **Kategorie** richtig? Nur „Spiele Event“ und „Spiele Coach Zertifizierung“ erscheinen öffentlich.
+- Liegt das **Enddatum** in der Vergangenheit?
+- Auf der Startseite stehen nur die **nächsten drei** Termine einer Kategorie.
+
+**Ich sehe in der Administration die Einträge meiner Kollegin nicht.**
+Das ist so gewollt: Jede sieht nur ihre eigenen Einträge.
+
+**Das Bild sieht in der Kachel komisch aus (abgeschnitten oder zu klein).**
+Beitrag bearbeiten und eine andere **Bilddarstellung** wählen (siehe Kapitel 4). Ein neues Hochladen ist nicht nötig.
+
+**Ich bekomme die Meldung „Zu viele Versuche“.**
+Ein paar Minuten warten und erneut versuchen.
+
+**Ein Mitglied erscheint nicht in der Community.**
+Hat es ein **Profilfoto**? Ist das Konto **aktiv** (nicht gesperrt)?
+
+**Die Einladung ist abgelaufen.**
+Unter **Einladungen** einfach eine neue an dieselbe Adresse schicken.
+
+**Ich habe aus Versehen etwas gelöscht.**
+Gelöschte Einträge lassen sich nicht selbst wiederherstellen. Bitte sofort Bescheid geben – eventuell gibt es eine Sicherung.
+
+---
+
+*Diese Anleitung wird bei jeder Änderung an der Bedienung des CMS mit angepasst. Technische Details stehen für Entwickler in `docs/Dokumentation.md`.*
