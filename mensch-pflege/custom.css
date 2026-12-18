@@ -945,9 +945,9 @@ body.hide-dev-labels .dev-label {
     border-left: 1px solid rgba(0, 0, 0, .12);
 }
 
-/* BARMER-Logo (gruene Pille) */
+/* MENSCH DENK AN DICH-Logo rechts in der Navbar */
 .navbar-partner-logo {
-    height: 52px;
+    height: 64px;
 }
 
 /* Navbar-Aufteilung Mensch Pflege: SMEO links, MP-Logo mittig,
@@ -999,7 +999,7 @@ body.hide-dev-labels .dev-label {
         height: 40px;
     }
     .navbar .navbar-partner-logo {
-        height: 34px;
+        height: 42px;
     }
     .navbar-center {
         width: 104px;
@@ -1291,10 +1291,83 @@ main li a:not(.btn) {
     color: var(--sm-dark);
 }
 
-/* Footer: Herz-Symbol mit den Händen rechts in der oberen Zeile */
-.footer-symbol {
-    width: 88px;
+/* Footer: MP-Logo links, Spalten mittig, BARMER-Förderhinweis
+   rechts. MP-Logo und BARMER-Logo liegen auf einer Mittellinie. */
+.footer-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+}
+
+.footer-columns {
+    gap: 1.5rem 2rem;
+}
+
+.footer-columns > div > :last-child {
+    margin-bottom: 0;
+}
+
+.footer-funding-title,
+.footer-funding-more {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.footer-funding-title {
+    font-weight: 800;
+    color: var(--sm-dark);
+    margin-bottom: .5rem;
+}
+
+.footer-funding-more {
+    margin-top: .5rem;
+}
+
+.footer-funding-logo {
+    display: block;
+    width: 200px;
+    max-width: 100%;
     height: auto;
+}
+
+.footer-funding-link {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-funding-link::before {
+    content: "› ";
+}
+
+.footer-funding-link:hover,
+.footer-funding-link:focus {
+    text-decoration: underline;
+}
+
+@media (min-width: 992px) {
+    .footer-top {
+        /* Aussenspalten gleich breit, damit die Spalten exakt mittig stehen */
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        column-gap: 3rem;
+    }
+    .footer-columns {
+        justify-self: center;
+        flex-wrap: nowrap !important;
+    }
+    .footer-funding {
+        justify-self: end;
+    }
+}
+
+@media (min-width: 1400px) {
+    .footer-funding-logo {
+        width: 240px;
+    }
+    .footer-columns {
+        gap: 1.5rem 3rem;
+    }
 }
 
 /* ---------------------------------------------------------
