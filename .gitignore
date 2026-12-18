@@ -3,3 +3,6 @@ data/
 logos_download/
 .DS_Store
 .env
+htmlcov/
+.coverage
+.pytest_cache/

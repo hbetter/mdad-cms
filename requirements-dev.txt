@@ -1,0 +1,5 @@
+# Nur fuer die Entwicklung (Tests); wird ueber INSTALL_DEV=1 in
+# docker-compose.override.yml installiert, nicht im Produktions-Image.
+-r requirements.txt
+pytest>=8
+pytest-cov>=6

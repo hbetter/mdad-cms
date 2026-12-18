@@ -1,5 +1,9 @@
 services:
   web:
+    # Entwicklungs-Image mit pytest (siehe Dockerfile)
+    build:
+      args:
+        INSTALL_DEV: "1"
     environment:
       FLASK_APP: app.py
       FLASK_DEBUG: "1"

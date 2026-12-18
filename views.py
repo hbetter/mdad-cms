@@ -831,7 +831,7 @@ def add_event():
 @app.route("/edit-event/<int:event_id>", methods=["GET", "POST"])
 @admin_required
 def edit_event(event_id):
-    item = Event.query.get_or_404(event_id)
+    item = db.get_or_404(Event, event_id)
 
     if item.author != current_user:
         return redirect(url_for("dashboard"))
@@ -886,7 +886,7 @@ def edit_event(event_id):
 @app.route("/delete-event/<int:event_id>", methods=["POST"])
 @admin_required
 def delete_event(event_id):
-    item = Event.query.get_or_404(event_id)
+    item = db.get_or_404(Event, event_id)
 
     if item.author == current_user:
         db.session.delete(item)
@@ -998,7 +998,7 @@ def add_section():
 @app.route("/edit-section/<int:section_id>", methods=["GET", "POST"])
 @admin_required
 def edit_section(section_id):
-    item = Section.query.get_or_404(section_id)
+    item = db.get_or_404(Section, section_id)
 
     if item.author != current_user:
         return redirect(url_for("dashboard"))
@@ -1112,7 +1112,7 @@ def edit_section(section_id):
 @app.route("/delete-section/<int:section_id>", methods=["POST"])
 @admin_required
 def delete_section(section_id):
-    item = Section.query.get_or_404(section_id)
+    item = db.get_or_404(Section, section_id)
 
     if item.author == current_user:
         delete_uploaded_image(item.image_filename)
@@ -1126,7 +1126,7 @@ def delete_section(section_id):
 @app.route("/edit-article/<int:article_id>", methods=["GET", "POST"])
 @admin_required
 def edit_article(article_id):
-    item = Article.query.get_or_404(article_id)
+    item = db.get_or_404(Article, article_id)
 
     if item.author != current_user:
         return redirect(url_for("dashboard"))
@@ -1218,7 +1218,7 @@ def edit_article(article_id):
 @app.route("/delete-article/<int:article_id>", methods=["POST"])
 @admin_required
 def delete_article(article_id):
-    item = Article.query.get_or_404(article_id)
+    item = db.get_or_404(Article, article_id)
 
     if item.author == current_user:
         delete_uploaded_image(item.image_filename)

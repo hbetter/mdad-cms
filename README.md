@@ -9,8 +9,8 @@ PostgreSQL-Container (`db`, Postgres 15) und App-Container (`web`). Die App ist 
 ```bash
 
 ## debug mode, uses docker-compose.yml and docker-compose.override.yml
-$ docker build -t mdad-cms:latest .
-$ docker compose up -d
+## (baut das Image mit pytest, siehe "Tests")
+$ docker compose up -d --build
 
 ## production mode (gunicorn)
 $ docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
@@ -192,11 +192,24 @@ Vor einem öffentlichen Betrieb zu beachten:
 
 ## Prüfung
 
-Automatisierte Tests gibt es noch nicht. Nach Änderungen prüfen:
+### Tests
+
+Automatisierte Tests (pytest) liegen in `tests/`, eine Datei je Bereich. Sie laufen im `web`-Container gegen eine temporäre SQLite-Datenbank und einen temporären Upload-Ordner; die Postgres-Datenbank und `data/uploads` bleiben unberührt, Mails werden nicht verschickt.
 
 ```bash
-$ docker compose exec web python -c "import ast; [ast.parse(open(f).read()) for f in ('views.py', 'models.py')]"
-$ docker compose exec web python -c "from jinja2 import Environment; import glob; [Environment().parse(open(f).read()) for f in glob.glob('templates/*.html')]"
+$ docker compose up -d --build                  # einmalig: Entwicklungs-Image mit pytest bauen
+$ docker compose exec web pytest -q             # alle Tests
+$ docker compose exec web pytest tests/test_events.py -x   # eine Datei, beim ersten Fehler anhalten
+$ docker compose exec web pytest --cov          # mit Testabdeckung
+```
+
+Die Testabdeckung erscheint im Terminal (Spalte „Missing“ = nicht ausgeführte Zeilen) und als HTML-Bericht in `htmlcov/index.html`. Einstellungen in `.coveragerc` (mit Zweigabdeckung), pytest-Einstellungen in `pytest.ini`. pytest und pytest-cov stehen in `requirements-dev.txt` und werden nur in das Entwicklungs-Image installiert (`INSTALL_DEV=1` in `docker-compose.override.yml`), nicht in das Produktions-Image.
+
+### Weitere Prüfungen
+
+```bash
+$ docker compose exec web python -c "from jinja2 import Environment; import glob; [Environment().parse(open(f).read()) for f in glob.glob('templates/**/*.html', recursive=True)]"
+$ docker compose exec web python lexicon_data.py
 ```
 
 Anschließend die geänderten Seiten im Browser unter http://127.0.0.1:5001 ansehen, auch in schmaler Fensterbreite für die Mobilansicht.

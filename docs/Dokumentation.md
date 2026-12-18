@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`.
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -311,17 +311,18 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 | `csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
 | `lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
+| `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 
 ### Abhängigkeiten
 
-Flask, Flask-SQLAlchemy, Flask-Login, Flask-Bcrypt, Flask-Migrate, Flask-WTF (CSRF), Flask-Limiter, Pillow, cryptography (Fernet), gunicorn in Produktion. Bootstrap 5 liegt lokal in `static/`; Bootstrap Icons und Open Sans kommen aus dem Internet.
+Flask, Flask-SQLAlchemy, Flask-Login, Flask-Bcrypt, Flask-Migrate, Flask-WTF (CSRF), Flask-Limiter, Pillow, cryptography (Fernet), gunicorn in Produktion (`requirements.txt`). Nur für die Entwicklung: pytest und pytest-cov (`requirements-dev.txt`); das Dockerfile installiert sie, wenn das Build-Argument `INSTALL_DEV=1` gesetzt ist, und das setzt nur `docker-compose.override.yml`. Bootstrap 5 liegt lokal in `static/`; Bootstrap Icons und Open Sans kommen aus dem Internet.
 
 ### Starten
 
 ```bash
-# Entwicklung (docker-compose.yml + docker-compose.override.yml, FLASK_DEBUG=1)
-docker build -t mdad-cms:latest .
-docker compose up -d
+# Entwicklung (docker-compose.yml + docker-compose.override.yml, FLASK_DEBUG=1,
+# Image mit pytest)
+docker compose up -d --build
 
 # Produktion (gunicorn, ein Worker)
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
@@ -504,14 +505,42 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 - **Sicher bearbeiten:** Datei vor jeder Änderung frisch einlesen (sie wird oft zwischendurch von Hand geändert), Ersetzungen nur an eindeutigen Textstellen.
 - **Neue POST-Formulare** brauchen das CSRF-Feld; neue Admin-Routen den Decorator `@admin_required`, neue Mitglieder-Routen `@login_required`.
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
+- **Tests mitziehen:** Jede neue Funktion und jede Fehlerbehebung bekommt einen Test in `tests/`; vor dem Commit laufen alle Tests (`docker compose exec web pytest -q`).
 - **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren.
 
-### Prüfen nach Änderungen
+### Tests
 
-Automatisierte Tests gibt es noch nicht.
+Die automatisierten Tests (pytest) liegen in `tests/`:
+
+| Datei | Prüft |
+| --- | --- |
+| `conftest.py` | gemeinsame Hilfen: Test-Datenbank, Upload-Ordner, Mail-Ersatz, angemeldete Test-Clients (Admin, Mitglied), Testdaten |
+| `test_public.py` | öffentliche Seiten, Zuordnung der Beiträge zu den Seiten, Banner, Sektionen in Slots, kommende Termine, Uploads, Sitemap, Lexikon-Vorschau |
+| `test_auth.py` | Anmelden/Abmelden, gesperrte Konten, Zugriffsrechte (Gast → Login, Mitglied → 403), CSRF-Schutz, Rate-Limiter, Passwort-Richtlinie |
+| `test_articles.py` | Beiträge anlegen, bearbeiten, löschen, Banner-Regel, Bilder und `image_fit`, fremde Beiträge, zu große Uploads |
+| `test_sections.py` | Sektionen anlegen, bearbeiten, löschen, Slot-Platzierung und -Nummerierung, Hoch-/Querformat-Zuschnitt |
+| `test_events.py` | Termine anlegen, bearbeiten, löschen, vergangene löschen, Umrechnung Berliner Zeit ↔ UTC (Sommer-/Winterzeit), Datums-Filter |
+| `test_members.py` | eigenes Profil, Profilfoto, Passwort ändern, Konto löschen, Einladung annehmen, Passwort vergessen, Community und Sichtbarkeit der Felder |
+| `test_admin.py` | Nutzerverwaltung, Fotos und Löschen durch den Admin, Einladungen, Portalkonfiguration (SMTP, Passwort-Richtlinie), Testmail |
+| `test_mailer.py` | SMTP-Versand (STARTTLS, SSL, ohne), Fehlermeldungen, Verschlüsselung des SMTP-Passworts |
+| `test_images.py` | Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
+| `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, HTML-Bereinigung, Kommandozeile |
+| `test_lexicon.py` | Einlesen von `content/lexicon.md`, Warnungen, Sortierung; die echte Datei muss warnungsfrei sein |
+| `test_startup.py` | Start ohne `SECRET_KEY` bricht in Produktion ab, Entwicklungs-Schlüssel, `app.py` |
 
 ```bash
-docker compose exec web python -c "import ast; [ast.parse(open(f).read()) for f in ('views.py', 'models.py', 'members.py', 'admin.py')]"
+docker compose exec web pytest -q                 # alle Tests
+docker compose exec web pytest tests/test_events.py -x -k summer   # Auswahl
+docker compose exec web pytest --cov              # mit Testabdeckung, Bericht in htmlcov/index.html
+```
+
+**Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
+
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird der Anwendungscode; ausgenommen sind `tests/`, `init_db.py`, `change_pw.py`, `logos_download/`, die statischen Seiten `equipe-pq/` und `mensch-pflege/` sowie `data/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 18.12.2026: 320 Tests, 99 % Abdeckung.
+
+### Weitere Prüfungen nach Änderungen
+
+```bash
 docker compose exec web python -c "from jinja2 import Environment; import glob; [Environment().parse(open(f).read()) for f in glob.glob('templates/**/*.html', recursive=True)]"
 docker compose exec web python lexicon_data.py
 ```
