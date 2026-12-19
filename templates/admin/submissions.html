@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Einreichungen – Administration{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{# Artikel der Community-Mitglieder (submissions.review_list). Entwuerfe
+   erscheinen hier nicht, sie gehoeren den Mitgliedern allein. #}
+{% block content %}
+<div class="container py-3">
+    {% include "admin/_nav.html" %}
+    {% include "_flashes.html" %}
+    <h1 class="h3 mb-3">Einreichungen aus der Community</h1>
+
+    <ul class="nav nav-tabs mb-3">
+        {% for key in tabs %}
+        <li class="nav-item">
+            <a class="nav-link{% if key == status %} active{% endif %}" href="{{ url_for('submissions.review_list', status=key) }}"
+               {% if key == status %}aria-current="page"{% endif %}>
+                {{ status_labels[key] }} <span class="badge rounded-pill text-bg-{{ status_badges[key] if counts[key] else 'light' }}">{{ counts[key] }}</span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    {% if articles %}
+    <div class="card shadow-sm border-0">
+        <div class="list-group list-group-flush">
+            {% for article in articles %}
+            <a href="{{ url_for('submissions.review', article_id=article.id) }}" class="list-group-item list-group-item-action py-3">
+                <div class="d-flex flex-wrap justify-content-between gap-2">
+                    <div>
+                        <div class="fw-semibold">{{ article.title }}</div>
+                        <div class="small text-secondary">
+                            von {{ article.author.profile.name if article.author.profile else article.author.email }}
+                            {% if article.status == 'submitted' and article.submitted_at %} · eingereicht am {{ article.submitted_at|datetimeformat }} Uhr{% endif %}
+                            {% if article.status == 'published' and article.published_at %} · veröffentlicht am {{ article.published_at|datetimeformat }} Uhr{% endif %}
+                            {% if article.status == 'rejected' %} · zuletzt geändert {{ article.updated_at|datetimeformat }} Uhr{% endif %}
+                        </div>
+                    </div>
+                    <span class="badge align-self-start text-bg-{{ status_badges[article.status] }}">{{ article.status_label }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <p class="text-secondary">Keine Artikel in „{{ status_labels[status] }}“.</p>
+    {% endif %}
+</div>
+{% endblock %}

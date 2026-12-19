@@ -11,6 +11,7 @@ omit =
     equipe-pq/*
     mensch-pflege/*
     data/*
+    migrate_article_status.py
     Claude outputs/*
 
 [report]

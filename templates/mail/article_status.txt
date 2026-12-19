@@ -1,0 +1,25 @@
+Hallo {{ recipient.profile.first_name if recipient.profile and recipient.profile.first_name else '' }},
+
+{{ message.sender_name }} {{ message.kind_label }}:
+
+  „{{ article.title }}“
+{% if message_text %}
+Nachricht:
+
+{{ message_text }}
+{% endif %}
+{% if message.kind in ('submitted', 'withdrawn') -%}
+Zur Einreichung in der Administration:
+{%- elif message.kind == 'published' -%}
+Dein Artikel steht jetzt auf der Website. Alle Details und die Korrespondenz:
+{%- elif message.kind == 'rejected' -%}
+Du kannst den Artikel überarbeiten und erneut einreichen:
+{%- else -%}
+Zu deinem Artikel:
+{%- endif %}
+
+{{ link }}
+
+Viele Grüße
+MENSCH DENK AN DICH®
+SMEO GmbH

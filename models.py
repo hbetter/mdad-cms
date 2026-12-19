@@ -128,8 +128,28 @@ class PortalSettings(db.Model):
     password_require_special = db.Column(db.Boolean, nullable=False, default=False)
     updated_at = db.Column(db.DateTime, nullable=False, default=_utcnow, onupdate=_utcnow)
 
+# Zustaende eines Beitrags. Beitraege der Admins sind sofort veroeffentlicht;
+# Mitglieder schreiben Entwuerfe und reichen sie ein, eine Admin
+# veroeffentlicht oder lehnt ab (submissions.py). Oeffentliche Seiten zeigen
+# nur "published".
+STATUS_DRAFT = "draft"
+STATUS_SUBMITTED = "submitted"
+STATUS_REJECTED = "rejected"
+STATUS_PUBLISHED = "published"
+STATUS_LABELS = {
+    STATUS_DRAFT: "Entwurf",
+    STATUS_SUBMITTED: "Eingereicht",
+    STATUS_REJECTED: "Abgelehnt",
+    STATUS_PUBLISHED: "Veröffentlicht",
+}
+
+
 class Article(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    status = db.Column(db.String(20), nullable=False, default=STATUS_PUBLISHED,
+                       server_default=STATUS_PUBLISHED)
+    submitted_at = db.Column(db.DateTime)
+    published_at = db.Column(db.DateTime)
     on_index = db.Column(db.Boolean, nullable=False, default=False)
     on_consulting = db.Column(db.Boolean, nullable=False, default=False)
     on_academy = db.Column(db.Boolean, nullable=False, default=False)
@@ -151,6 +171,53 @@ class Article(db.Model):
     )
     order_number = db.Column(db.Integer, nullable=False, default=0)
     col_size = db.Column(db.String(50), nullable=False, default="col-12 col-md-6 col-lg-4")
+    # Korrespondenz zwischen Verfasserin und Admins, chronologisch
+    messages = db.relationship(
+        'ArticleMessage', backref='article', cascade='all, delete-orphan',
+        order_by='ArticleMessage.created_at, ArticleMessage.id',
+    )
+
+    @property
+    def status_label(self):
+        return STATUS_LABELS.get(self.status, self.status)
+
+    @property
+    def is_published(self):
+        return self.status == STATUS_PUBLISHED
+
+    @property
+    def is_community(self):
+        """Von einem Mitglied verfasst (nicht von einer Admin)."""
+        return self.author is not None and not self.author.is_admin
+
+
+# Art eines Korrespondenz-Eintrags: jeder Zustandswechsel und jede Bearbeitung
+# durch eine Admin wird ein Eintrag, optional mit Mitteilung (text).
+MESSAGE_KIND_LABELS = {
+    "submitted": "hat den Artikel eingereicht",
+    "withdrawn": "hat die Einreichung zurückgezogen",
+    "rejected": "hat den Artikel abgelehnt",
+    "published": "hat den Artikel veröffentlicht",
+    "unpublished": "hat die Veröffentlichung zurückgenommen",
+    "edited": "hat den Artikel bearbeitet",
+}
+
+
+class ArticleMessage(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    article_id = db.Column(db.Integer, db.ForeignKey('article.id'), nullable=False, index=True)
+    # sender_id wird beim Loeschen eines Kontos auf NULL gesetzt; der Name
+    # bleibt ueber sender_name erhalten.
+    sender_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    sender = db.relationship('User')
+    sender_name = db.Column(db.String(255), nullable=False)
+    kind = db.Column(db.String(20), nullable=False)
+    text = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, nullable=False, default=_utcnow)
+
+    @property
+    def kind_label(self):
+        return MESSAGE_KIND_LABELS.get(self.kind, self.kind)
 
 
 # Wie Article, aber für ganze Sektionen (statt Beitragkarten in einem Grid) auf den drei

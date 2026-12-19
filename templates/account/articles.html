@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Meine Artikel – MENSCH DENK AN DICH®{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="container py-4">
+<div class="row justify-content-center">
+<div class="col-lg-9">
+    <h1 class="h2 mb-3">Meine Artikel</h1>
+    {% include "account/_nav.html" %}
+    {% include "_flashes.html" %}
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <p class="text-secondary mb-0">Schreibe Artikel für die Website und reiche sie bei der Redaktion ein.
+            Die Redaktion entscheidet, ob und wo dein Artikel erscheint.</p>
+        <a href="{{ url_for('submissions.new_article') }}" class="btn btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Neuer Artikel</a>
+    </div>
+
+    {% if articles %}
+    <div class="card shadow-sm border-0">
+        <div class="list-group list-group-flush">
+            {% for article in articles %}
+            <a href="{{ url_for('submissions.my_article', article_id=article.id) }}" class="list-group-item list-group-item-action py-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div>
+                        <div class="fw-semibold">{{ article.title }}</div>
+                        {% if article.description %}<div class="small text-secondary">{{ article.description }}</div>{% endif %}
+                    </div>
+                    <span class="badge text-bg-{{ status_badges[article.status] }}">{{ article.status_label }}</span>
+                </div>
+                <div class="small text-secondary mt-1">
+                    Zuletzt geändert {{ article.updated_at|datetimeformat }} Uhr
+                    {% if article.messages %} · {{ article.messages|length }} Einträge in der Korrespondenz{% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="card shadow-sm border-0"><div class="card-body p-4 text-secondary">
+        Du hast noch keinen Artikel geschrieben. Wie das geht, steht in der
+        <a href="{{ url_for('members.manual') }}">Anleitung</a>.
+    </div></div>
+    {% endif %}
+</div>
+</div>
+</div>
+{% endblock %}

@@ -17,10 +17,11 @@ Stand: 19.12.2026
 5. [Termine](#5-termine)
 6. [Sektionen (Abschnitte)](#6-sektionen-abschnitte)
 7. [Mitglieder und Community](#7-mitglieder-und-community)
-8. [Dein eigenes Profil](#8-dein-eigenes-profil)
-9. [Sichern und Einspielen (Export/Import)](#9-sichern-und-einspielen-exportimport)
-10. [Was du im CMS nicht ändern kannst](#10-was-du-im-cms-nicht-ändern-kannst)
-11. [Häufige Fragen und Probleme](#11-häufige-fragen-und-probleme)
+8. [Artikel aus der Community (Einreichungen)](#8-artikel-aus-der-community-einreichungen)
+9. [Dein eigenes Profil](#9-dein-eigenes-profil)
+10. [Sichern und Einspielen (Export/Import)](#10-sichern-und-einspielen-exportimport)
+11. [Was du im CMS nicht ändern kannst](#11-was-du-im-cms-nicht-ändern-kannst)
+12. [Häufige Fragen und Probleme](#12-häufige-fragen-und-probleme)
 
 ---
 
@@ -28,7 +29,8 @@ Stand: 19.12.2026
 
 - **Anmelden:** ganz unten auf jeder Seite auf **„Anmelden“** klicken.
 - **Inhalte pflegen:** nach dem Anmelden landest du in der **Administration**. Dort gibt es drei Bereiche: **Beiträge**, **Termine** und **Sektionen**.
-- **Änderungen sind sofort sichtbar.** Sobald du auf **„Speichern“** klickst, steht die Änderung auf der öffentlichen Website. Es gibt keinen Entwurf und keine Vorschau. Prüfe deshalb Texte vorher gut.
+- **Änderungen sind sofort sichtbar.** Sobald du auf **„Speichern“** klickst, steht die Änderung auf der öffentlichen Website. Für deine eigenen Einträge gibt es keinen Entwurf und keine Vorschau. Prüfe deshalb Texte vorher gut.
+- **Artikel aus der Community:** Mitglieder können Artikel schreiben und einreichen. Du entscheidest unter **„Einreichungen“**, ob und wo sie erscheinen (Kapitel 8).
 - **Löschen ist endgültig.** Es gibt keinen Papierkorb.
 - **Wenn du unsicher bist:** lieber erst fragen als ausprobieren.
 
@@ -43,6 +45,8 @@ Stand: 19.12.2026
 | **Kicker** | Die kleine Zeile über einer Überschrift (z. B. „Auszeichnungen“). |
 | **Banner** | Ein Laufband mit einem kurzen Hinweis ganz oben auf jeder Seite. |
 | **Administration** | Dein Arbeitsbereich zum Pflegen der Website (früher „Bedienfeld“). |
+| **Einreichung** | Ein Artikel, den ein Community-Mitglied geschrieben und dir zur Veröffentlichung geschickt hat. |
+| **Korrespondenz** | Der Verlauf zu einem eingereichten Artikel: wer wann was getan oder geschrieben hat. |
 
 ---
 
@@ -87,20 +91,21 @@ Wenn du angemeldet bist, siehst du oben rechts dein Profilbild oder deine Initia
 
 ## 3. Die Administration im Überblick
 
-Oben findest du eine Leiste mit fünf Bereichen:
+Oben findest du eine Leiste mit sechs Bereichen:
 
 - **Inhalte** – Beiträge, Termine und Sektionen der Website
+- **Einreichungen** – Artikel von Community-Mitgliedern prüfen und veröffentlichen (siehe Kapitel 8). Eine rote Zahl zeigt, wie viele auf dich warten.
 - **Nutzer** – alle Konten (siehe Kapitel 7)
 - **Einladungen** – neue Mitglieder einladen (siehe Kapitel 7)
 - **Portalkonfiguration** – technische Einstellungen wie E-Mail-Versand. **Bitte nur nach Absprache ändern.**
 - **Bedienungsanleitung** – diese Anleitung
 
-Unter **Inhalte** gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Daneben stehen die Buttons **Export** und **Import** (siehe Kapitel 9).
+Unter **Inhalte** gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Daneben stehen die Buttons **Export** und **Import** (siehe Kapitel 10).
 
 Gut zu wissen:
 
 - Die Administration merkt sich, welchen Reiter du zuletzt geöffnet hattest.
-- Du siehst in der Administration nur die Einträge, **die du selbst angelegt hast**. Einträge von Kolleginnen siehst du nicht, sie stehen aber trotzdem auf der Website.
+- Du siehst in der Administration nur die Einträge, **die du selbst angelegt hast**. Einträge von Kolleginnen siehst du nicht, sie stehen aber trotzdem auf der Website. Artikel von Mitgliedern findest du nicht unter „Inhalte“, sondern unter **„Einreichungen“**.
 - Jeder Reiter hat oben einen eigenen Button zum Hinzufügen.
 - Jede Kachel hat unten die Knöpfe **„Bearbeiten“** und **„Löschen“**.
 - Ein **Klick auf die Kachel selbst** öffnet ein kleines Fenster, in dem du schnell festlegst, **wo** der Eintrag erscheint (ohne den Text zu ändern).
@@ -323,7 +328,9 @@ Im öffentlichen Community-Bereich (Menüpunkt **„Über uns“** in der Naviga
 | Rolle | Darf |
 | --- | --- |
 | **Admin** | Website pflegen, Nutzer verwalten, Einladungen verschicken, alle Profile bearbeiten |
-| **Mitglied** | Nur das eigene Profil, Foto und Passwort ändern und das eigene Konto löschen |
+| **Mitglied** | Das eigene Profil, Foto und Passwort ändern, das eigene Konto löschen, **Artikel schreiben und einreichen** |
+
+Mitglieder haben in ihrem Bereich eine eigene **Anleitung** (Reiter „Anleitung“). Du siehst diesen Reiter nicht; falls ein Mitglied fragt: Dort steht alles zum Profil und zum Einreichen von Artikeln.
 
 ### Jemanden einladen (empfohlen)
 
@@ -365,7 +372,7 @@ Auf der Bearbeiten-Seite kannst du:
 Grenzen:
 
 - Dein **eigenes** Konto kannst du hier nicht sperren, herabstufen oder löschen – damit sich niemand versehentlich selbst aussperrt.
-- Konten, die Beiträge, Sektionen oder Termine angelegt haben, lassen sich nicht löschen, nur **sperren**.
+- Konten, die Beiträge, Sektionen oder Termine angelegt haben, lassen sich nicht löschen, nur **sperren**. Das gilt auch für Mitglieder mit Artikeln (auch Entwürfen).
 - Ein **gesperrtes** Konto kann sich nicht anmelden und verschwindet aus der Community.
 
 ### Portalkonfiguration
@@ -376,7 +383,71 @@ Hier stehen die Einstellungen für den **E-Mail-Versand** und die **Passwort-Ric
 
 ---
 
-## 8. Dein eigenes Profil
+## 8. Artikel aus der Community (Einreichungen)
+
+Community-Mitglieder können Artikel schreiben und dir zur Veröffentlichung schicken. **Du** entscheidest, ob und wo ein Artikel erscheint, wie breit er ist und wie das Bild dargestellt wird. Du kannst einen Artikel auch ablehnen.
+
+### Die Zustände eines Artikels
+
+| Zustand | Bedeutung |
+| --- | --- |
+| **Entwurf** (grau) | Das Mitglied schreibt noch. Du siehst Entwürfe nicht. |
+| **Eingereicht** (blau) | Wartet auf deine Entscheidung. Das Mitglied kann ihn nicht mehr ändern, aber zurückziehen. |
+| **Abgelehnt** (rot) | Du hast ihn abgelehnt. Das Mitglied kann ihn überarbeiten und erneut einreichen. |
+| **Veröffentlicht** (grün) | Steht auf der Website. Der Inhalt wird nicht mehr verändert, auch nicht von dir. |
+
+### Wo finde ich Einreichungen?
+
+**Administration → „Einreichungen“.** Eine rote Zahl in der Leiste zeigt, wie viele Artikel auf dich warten. Oben gibt es drei Reiter: **Eingereicht** (älteste zuerst), **Veröffentlicht** und **Abgelehnt**. Ein Klick auf einen Artikel öffnet ihn.
+
+Wenn ein Mitglied einen Artikel einreicht oder zurückzieht, bekommst du außerdem eine **E-Mail** mit Link (sofern in deinem Konto eine E-Mail-Adresse eingetragen ist).
+
+### Einen Artikel prüfen
+
+Die Seite eines Artikels zeigt:
+
+- oben die **Vorschau**: so sieht die Kachel auf der Website aus, in der gewählten Breite (Stand der letzten Speicherung)
+- links das Formular: **Platzierung** (Anzeigen auf, Banner, Reihenfolge, Breite), **Inhalt** (Titel, Kurzbeschreibung, Text, Bild, Bilddarstellung) – genau wie bei deinen eigenen Beiträgen (Kapitel 4)
+- rechts die **Korrespondenz**: alles, was bisher passiert ist, mit Name, Datum und Uhrzeit
+
+**Text verbessern:** Solange der Artikel noch **nicht veröffentlicht** ist, darfst du Titel, Kurzbeschreibung, Text und Bild ändern, zum Beispiel kürzen oder Tippfehler korrigieren. Mit **„Speichern“** übernimmst du die Änderung. In der Korrespondenz steht dann „… hat den Artikel bearbeitet“, damit das Mitglied es nachvollziehen kann.
+
+> **Ein veröffentlichter Artikel wird nicht mehr verändert, auch nicht von dir.** Titel, Kurzbeschreibung, Text und Bild sind dann grau und gesperrt. Ändern kannst du nur noch, **wo und wie** er erscheint (Anzeigen auf, Banner, Reihenfolge, Breite, Bilddarstellung) mit **„Platzierung speichern“**. Muss am Inhalt etwas geändert werden, nimm zuerst die Veröffentlichung zurück (siehe unten).
+
+### Veröffentlichen
+
+1. Unter **„Anzeigen auf“** mindestens eine Seite ankreuzen (oder Banner).
+2. Reihenfolge, Breite und Bilddarstellung wählen.
+3. **„Veröffentlichen …“** klicken. Es öffnet sich ein Fenster.
+4. Optional eine **Nachricht** an das Mitglied schreiben, z. B. „Danke, steht jetzt bei den Erfolgsgeschichten“.
+5. **„Veröffentlichen“** klicken.
+
+Der Artikel steht sofort auf der Website. Unter dem Titel steht **„von“ und der Name** des Mitglieds; hat das Mitglied ein sichtbares Profil, ist der Name ein Link darauf. Das Mitglied bekommt eine E-Mail.
+
+> Ohne Seite oder Banner lässt sich ein Artikel nicht veröffentlichen. Du bekommst dann einen Hinweis.
+
+### Ablehnen
+
+**„Ablehnen …“** klicken, im Fenster eine **Nachricht** schreiben (am besten mit Begründung oder Hinweisen, was das Mitglied ändern soll) und **„Ablehnen“** klicken. Das Mitglied bekommt eine E-Mail und kann den Artikel überarbeiten und erneut einreichen. Auch einen abgelehnten Artikel kannst du später noch veröffentlichen.
+
+### Veröffentlichung zurücknehmen
+
+Bei einem veröffentlichten Artikel: **„Veröffentlichung zurücknehmen …“**, optional mit Nachricht. Der Artikel verschwindet von der Website und steht wieder unter **„Eingereicht“**. Ein Banner-Häkchen wird dabei entfernt. Das Mitglied bekommt eine E-Mail.
+
+### Nachrichten und E-Mails
+
+- Nachrichten schreibst du immer zusammen mit einem Schritt (Veröffentlichen, Ablehnen, Zurücknehmen). Sie stehen in der Korrespondenz und gehen per E-Mail an das Mitglied.
+- Über der Nachricht gibt es eine kleine Leiste zum Formatieren (fett, kursiv, Liste, Link usw.).
+- Bei jedem Wechsel des Zustands bekommt die andere Seite eine E-Mail. Reine Textänderungen lösen keine E-Mail aus.
+- Ist der E-Mail-Versand gestört, gilt dein Schritt trotzdem. Du siehst dann den Hinweis „Gespeichert, aber die Benachrichtigung per E-Mail ging nicht raus“.
+
+### Artikel löschen
+
+Unten rechts auf der Seite des Artikels: **„Artikel löschen“**. Das ist endgültig, und das Mitglied wird **nicht** benachrichtigt. Meist ist **Ablehnen** mit einer Nachricht die bessere Wahl.
+
+---
+
+## 9. Dein eigenes Profil
 
 Nutzermenü (oben rechts) → **„Mein Profil“**.
 
@@ -421,17 +492,17 @@ Ganz unten auf „Mein Profil“ unter **„Konto löschen“**, mit deinem Pass
 
 ---
 
-## 9. Sichern und Einspielen (Export/Import)
+## 10. Sichern und Einspielen (Export/Import)
 
 Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur nach Absprache benutzen.**
 
-- **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter.
+- **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter. Artikel aus der Community sind nur enthalten, wenn sie veröffentlicht sind.
   **Achtung:** Die Datei enthält persönliche Daten aller Mitglieder. Sie darf nicht per E-Mail verschickt oder in gemeinsamen Ordnern abgelegt werden.
 - **Import** spielt eine solche Sicherung wieder ein. Jeder Import legt Beiträge, Termine und Sektionen **neu** an – zweimal importieren bedeutet also alles doppelt.
 
 ---
 
-## 10. Was du im CMS nicht ändern kannst
+## 11. Was du im CMS nicht ändern kannst
 
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
@@ -445,7 +516,7 @@ Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die
 
 ---
 
-## 11. Häufige Fragen und Probleme
+## 12. Häufige Fragen und Probleme
 
 ### Ich habe gespeichert, sehe die Änderung aber nicht.
 
@@ -484,6 +555,18 @@ Hat es ein **Profilfoto**? Ist das Konto **aktiv** (nicht gesperrt)?
 ### Die Einladung ist abgelaufen.
 
 Unter **Einladungen** einfach eine neue an dieselbe Adresse schicken.
+
+### Ein Artikel aus der Community erscheint nicht auf der Website.
+
+Steht er unter **Einreichungen → Veröffentlicht**? Ist bei **„Anzeigen auf“** die richtige Seite angekreuzt?
+
+### Ein Mitglied möchte seinen veröffentlichten Artikel ändern.
+
+Veröffentlichte Artikel werden nicht verändert. Nimm die Veröffentlichung zurück. Danach kann das Mitglied die Einreichung zurückziehen, ändern und neu einreichen – oder du änderst den Text selbst und veröffentlichst ihn wieder.
+
+### Ein Mitglied kann sein Konto nicht löschen.
+
+Es hat veröffentlichte Artikel. Nimm die Veröffentlichung zurück (oder lösche die Artikel), dann klappt das Löschen.
 
 ### Ich habe aus Versehen etwas gelöscht.
 

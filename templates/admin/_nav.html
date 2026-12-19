@@ -1,6 +1,8 @@
 {# Navigation des Admin-Bereichs (auch oben in der Administration) #}
 <ul class="nav nav-pills admin-nav gap-1 mb-4">
     <li class="nav-item"><a class="nav-link{% if request.endpoint == 'dashboard' %} active{% endif %}" href="{{ url_for('dashboard') }}"><i class="bi bi-grid" aria-hidden="true"></i> Inhalte</a></li>
+    {%- set pending = pending_submissions() %}
+    <li class="nav-item"><a class="nav-link{% if (request.endpoint or '').startswith('submissions.') %} active{% endif %}" href="{{ url_for('submissions.review_list') }}"><i class="bi bi-inbox" aria-hidden="true"></i> Einreichungen{% if pending %} <span class="badge rounded-pill text-bg-danger">{{ pending }}<span class="visually-hidden"> offen</span></span>{% endif %}</a></li>
     <li class="nav-item"><a class="nav-link{% if request.endpoint in ('admin.users', 'admin.user_detail') %} active{% endif %}" href="{{ url_for('admin.users') }}"><i class="bi bi-people" aria-hidden="true"></i> Nutzer</a></li>
     <li class="nav-item"><a class="nav-link{% if request.endpoint == 'admin.invitations' %} active{% endif %}" href="{{ url_for('admin.invitations') }}"><i class="bi bi-envelope-plus" aria-hidden="true"></i> Einladungen</a></li>
     <li class="nav-item"><a class="nav-link{% if request.endpoint == 'admin.settings' %} active{% endif %}" href="{{ url_for('admin.settings') }}"><i class="bi bi-gear" aria-hidden="true"></i> Portalkonfiguration</a></li>

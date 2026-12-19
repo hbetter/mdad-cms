@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% from "_macros.html" import article_image %}
+{% from "_article_tile.html" import article_tile, article_modal %}
+{% from "_richtext_toolbar.html" import richtext_toolbar %}
+{% block title %}{{ 'Artikel bearbeiten' if article and article.id else 'Neuer Artikel' }} – MENSCH DENK AN DICH®{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{# Formular eines Mitglieds (Entwurf oder abgelehnt). Seiten, Breite und
+   Bilddarstellung legt die Redaktion fest - diese Felder gibt es hier nicht. #}
+{% macro value(name) -%}
+{%- if form -%}{{ form.get(name, '') }}{%- elif article -%}{{ article[name] or '' }}{%- endif -%}
+{%- endmacro %}
+{% block content %}
+{% set saved = article and article.id %}
+<div class="container py-4">
+<div class="row justify-content-center">
+<div class="col-lg-9">
+    <h1 class="h2 mb-3">Meine Artikel</h1>
+    {% include "account/_nav.html" %}
+    <p><a href="{{ url_for('submissions.my_articles') }}" class="text-decoration-none"><i class="bi bi-arrow-left" aria-hidden="true"></i> Alle meine Artikel</a></p>
+    {% include "_flashes.html" %}
+
+    {% if saved and article.status == 'rejected' %}
+    <div class="alert alert-danger border-0 shadow-sm">
+        <strong>Abgelehnt.</strong> Die Nachricht der Redaktion findest du unten in der Korrespondenz.
+        Du kannst den Artikel überarbeiten und erneut einreichen.
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" id="article-form"
+          action="{{ url_for('submissions.my_article', article_id=article.id) if saved else url_for('submissions.new_article') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                    <h2 class="h5 mb-0">{{ 'Artikel bearbeiten' if saved else 'Neuer Artikel' }}</h2>
+                    {% if saved %}<span class="badge text-bg-{{ status_badges[article.status] }}">{{ article.status_label }}</span>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="title">Titel</label>
+                    <input type="text" class="form-control" id="title" name="title" maxlength="200" required value="{{ value('title') }}">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="description">Kurzbeschreibung <span class="fw-normal text-secondary">(optional)</span></label>
+                    <input type="text" class="form-control" id="description" name="description" maxlength="300" value="{{ value('description') }}"
+                           aria-describedby="description-help">
+                    <div id="description-help" class="form-text">Eine Zeile, die unter dem Titel steht.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="body">Text</label>
+                    {{ richtext_toolbar("body") }}
+                    <textarea class="form-control" id="body" name="body" rows="16" required aria-describedby="body-help">{% if form %}{{ form.get('body', '') }}{% elif article %}{{ article.body|editable }}{% endif %}</textarea>
+                    <div id="body-help" class="form-text">
+                        Text markieren und mit den Knöpfen formatieren (fett, kursiv, unterstrichen,
+                        Aufzählung, Zitat, Link). Mit „Weiterlesen ab hier“ (<code>##</code>) legst du fest,
+                        wie viel Text auf der Kachel steht; der Rest erscheint nach Klick auf „Weiterlesen“.
+                    </div>
+                </div>
+
+                {% if saved and article.image_filename %}
+                <div class="mb-3">
+                    <p class="text-secondary mb-2">Dein Bild:</p>
+                    <div class="article-img-preview border rounded overflow-hidden" style="max-width: 22rem;">{{ article_image(article) }}</div>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image" value="1">
+                        <label class="form-check-label" for="delete_image">Bild entfernen</label>
+                    </div>
+                </div>
+                {% endif %}
+                <div class="mb-1">
+                    <label for="image" class="form-label fw-bold">{{ 'Anderes Bild hochladen' if saved and article.image_filename else 'Bild hochladen' }} <span class="fw-normal text-secondary">(optional)</span></label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*" aria-describedby="image-help">
+                    <div id="image-help" class="form-text">png, jpg, gif oder webp. Wie groß und an welcher Stelle das Bild erscheint, entscheidet die Redaktion.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <button type="submit" name="action" value="save" class="btn btn-outline-primary"><i class="bi bi-save" aria-hidden="true"></i> Entwurf speichern</button>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#submitModal"><i class="bi bi-send" aria-hidden="true"></i> {{ 'Erneut einreichen …' if saved and article.status == 'rejected' else 'Einreichen …' }}</button>
+        </div>
+
+        <div class="modal fade" id="submitModal" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="submitModalLabel">Artikel einreichen</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Der Artikel wird gespeichert und an die Redaktion geschickt. Bis zur Entscheidung kannst du ihn nicht mehr ändern, aber zurückziehen.</p>
+                        <label class="form-label fw-bold" for="message">Nachricht an die Redaktion <span class="fw-normal text-secondary">(optional)</span></label>
+                        {{ richtext_toolbar("message", readmore=False) }}
+                        <textarea class="form-control" id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-link text-secondary text-decoration-none" data-bs-dismiss="modal">Abbrechen</button>
+                        <button type="submit" name="action" value="submit" class="btn btn-primary"><i class="bi bi-send" aria-hidden="true"></i> Jetzt einreichen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {% if saved %}
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 pb-0">
+            <h2 class="h5 mb-1">Vorschau</h2>
+            <p class="small text-secondary mb-0">So sieht die Kachel mit dem zuletzt gespeicherten Stand aus. Breite und Bilddarstellung legt die Redaktion fest.</p>
+        </div>
+        <div class="row p-4 g-4 article-preview article-preview-narrow">
+            {{ article_tile(article, "h3") }}
+        </div>
+    </div>
+    {{ article_modal(article) }}
+
+    {% include "_correspondence.html" %}
+
+    <form method="POST" action="{{ url_for('submissions.delete_my_article', article_id=article.id) }}"
+          onsubmit="return confirm('Diesen Artikel endgültig löschen?');" class="mb-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash" aria-hidden="true"></i> Artikel löschen</button>
+    </form>
+    {% endif %}
+</div>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/richtext-toolbar.js') }}" defer></script>
+{% endblock %}

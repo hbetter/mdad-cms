@@ -1,8 +1,16 @@
-{# Reiter im eigenen Konto #}
+{# Reiter im eigenen Konto. "Meine Artikel" und "Anleitung" nur fuer
+   Mitglieder (Admins arbeiten in der Administration). #}
+{%- set ep = request.endpoint or '' -%}
 <ul class="nav nav-tabs mb-4">
-    <li class="nav-item"><a class="nav-link{% if request.endpoint == 'members.profile' %} active{% endif %}" href="{{ url_for('members.profile') }}">Mein Profil</a></li>
-    <li class="nav-item"><a class="nav-link{% if request.endpoint == 'members.change_password' %} active{% endif %}" href="{{ url_for('members.change_password') }}">Passwort</a></li>
+    <li class="nav-item"><a class="nav-link{% if ep == 'members.profile' %} active{% endif %}" href="{{ url_for('members.profile') }}">Mein Profil</a></li>
+    <li class="nav-item"><a class="nav-link{% if ep == 'members.change_password' %} active{% endif %}" href="{{ url_for('members.change_password') }}">Passwort</a></li>
+    {% if not current_user.is_admin %}
+    <li class="nav-item"><a class="nav-link{% if ep.startswith('submissions.') %} active{% endif %}" href="{{ url_for('submissions.my_articles') }}">Meine Artikel</a></li>
+    {% endif %}
     {% if current_user.profile and current_user.profile.photo_filename %}
     <li class="nav-item"><a class="nav-link" href="{{ url_for('members.community_detail', profile_id=current_user.profile.id) }}">Öffentliche Ansicht</a></li>
+    {% endif %}
+    {% if not current_user.is_admin %}
+    <li class="nav-item"><a class="nav-link{% if ep == 'members.manual' %} active{% endif %}" href="{{ url_for('members.manual') }}"><i class="bi bi-book" aria-hidden="true"></i> Anleitung</a></li>
     {% endif %}
 </ul>

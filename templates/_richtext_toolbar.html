@@ -1,0 +1,16 @@
+{# Werkzeugleiste fuer ein Textfeld mit Formatierung (static/js/richtext-toolbar.js).
+   target: id des Textfelds. Erlaubt sind nur die Formate dieser Leiste
+   (richtext.py); alles andere wird beim Speichern entfernt. #}
+{% macro richtext_toolbar(target, readmore=True) -%}
+<div class="btn-toolbar richtext-toolbar gap-1 mb-1" role="toolbar" aria-label="Text formatieren" data-richtext-target="{{ target }}">
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="bold" title="Fett"><i class="bi bi-type-bold" aria-hidden="true"></i><span class="visually-hidden">Fett</span></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="italic" title="Kursiv"><i class="bi bi-type-italic" aria-hidden="true"></i><span class="visually-hidden">Kursiv</span></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="underline" title="Unterstrichen"><i class="bi bi-type-underline" aria-hidden="true"></i><span class="visually-hidden">Unterstrichen</span></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="list" title="Aufzählung (markierte Zeilen)"><i class="bi bi-list-ul" aria-hidden="true"></i><span class="visually-hidden">Aufzählung</span></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="quote" title="Zitat"><i class="bi bi-quote" aria-hidden="true"></i><span class="visually-hidden">Zitat</span></button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="link" title="Link"><i class="bi bi-link-45deg" aria-hidden="true"></i><span class="visually-hidden">Link</span></button>
+    {% if readmore %}
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-richtext="readmore" title="„Weiterlesen“ ab hier"><i class="bi bi-scissors" aria-hidden="true"></i> Weiterlesen ab hier</button>
+    {% endif %}
+</div>
+{%- endmacro %}

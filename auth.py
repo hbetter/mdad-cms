@@ -3,7 +3,8 @@
 admin_required schuetzt alle Seiten, die nur der Admin sehen darf
 (Administration, Nutzerverwaltung, Portalkonfiguration). Nicht angemeldete
 Besucher landen wie bei login_required auf der Login-Seite, angemeldete
-Mitglieder bekommen 403.
+Mitglieder bekommen 403. member_required ist das Gegenstueck fuer Seiten nur
+fuer Mitglieder (Meine Artikel, Anleitung); dort bekommen Admins 403.
 
 Die Passwort-Richtlinie wird in der Portalkonfiguration eingestellt
 (PortalSettings.password_*) und gilt fuer jedes neu gesetzte Passwort.
@@ -31,6 +32,19 @@ def admin_required(view):
     @login_required
     def wrapped(*args, **kwargs):
         if not current_user.is_admin:
+            abort(403)
+        return view(*args, **kwargs)
+
+    return wrapped
+
+
+def member_required(view):
+    """Nur fuer Mitglieder (z. B. "Meine Artikel"): Gaeste zum Login,
+    Admins bekommen 403 - sie arbeiten in der Administration."""
+    @wraps(view)
+    @login_required
+    def wrapped(*args, **kwargs):
+        if current_user.is_admin:
             abort(403)
         return view(*args, **kwargs)
 

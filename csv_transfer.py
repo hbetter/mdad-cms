@@ -31,7 +31,7 @@ from PIL import Image, ImageOps
 from flask import current_app
 
 from models import (
-    db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER,
+    db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER, STATUS_PUBLISHED,
     VISIBILITY_CHOICES, VISIBILITY_MEMBERS,
 )
 import images as image_tools
@@ -330,7 +330,12 @@ def export_to_dir(target_dir):
     warnings = []
     images = set()
 
-    articles = Article.query.order_by(Article.order_number.asc(), Article.id.asc()).all()
+    # Nur veroeffentlichte Beitraege: Entwuerfe und Einreichungen der
+    # Mitglieder wuerden beim Import sonst als Admin-Beitraege erscheinen.
+    articles = (
+        Article.query.filter_by(status=STATUS_PUBLISHED)
+        .order_by(Article.order_number.asc(), Article.id.asc()).all()
+    )
     _write_csv(os.path.join(target_dir, ARTICLE_FILE), ARTICLE_COLUMNS, [
         [c.id, c.title, c.description or "", c.body, c.image_filename or "", c.image_fit,
          _format_bool(c.on_index), _format_bool(c.on_consulting),

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_article_tile.html" import article_tile, article_modal %}
+{% from "_richtext_toolbar.html" import richtext_toolbar %}
+{% block title %}{{ article.title }} – Meine Artikel{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{# Eingereichte oder veroeffentlichte Artikel: nur lesen, ggf. zurueckziehen #}
+{% block content %}
+<div class="container py-4">
+<div class="row justify-content-center">
+<div class="col-lg-9">
+    <h1 class="h2 mb-3">Meine Artikel</h1>
+    {% include "account/_nav.html" %}
+    <p><a href="{{ url_for('submissions.my_articles') }}" class="text-decoration-none"><i class="bi bi-arrow-left" aria-hidden="true"></i> Alle meine Artikel</a></p>
+    {% include "_flashes.html" %}
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                <h2 class="h5 mb-0">{{ article.title }}</h2>
+                <span class="badge text-bg-{{ status_badges[article.status] }}">{{ article.status_label }}</span>
+            </div>
+            {% if article.status == 'submitted' %}
+            <p class="mb-3">Dein Artikel liegt bei der Redaktion. Solange er eingereicht ist, kannst du ihn nicht ändern.
+                Wenn du noch etwas ändern möchtest, ziehe die Einreichung zurück.</p>
+            <button type="button" class="btn btn-outline-secondary btn-sm mb-2" data-bs-toggle="modal" data-bs-target="#withdrawModal">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Einreichung zurückziehen …
+            </button>
+            {% else %}
+            <p class="mb-2">Dein Artikel ist auf der Website veröffentlicht. Ein veröffentlichter Artikel wird nicht mehr verändert, auch nicht von der Redaktion. Wenn etwas geändert werden soll, schreib der Redaktion: Sie kann die Veröffentlichung zurücknehmen.</p>
+            {% endif %}
+            <p class="text-secondary small mb-0">Vorschau (Breite und Bilddarstellung kann die Redaktion noch ändern):</p>
+        </div>
+        <div class="row px-4 pb-4 g-4 article-preview{% if article.col_size == 'col-12 col-md-6 col-lg-4' %} article-preview-narrow{% endif %}">
+            {{ article_tile(article, "h3") }}
+        </div>
+    </div>
+    {{ article_modal(article) }}
+
+    {% include "_correspondence.html" %}
+
+    {% if article.status == 'submitted' %}
+    <div class="modal fade" id="withdrawModal" tabindex="-1" aria-labelledby="withdrawModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" action="{{ url_for('submissions.withdraw_article', article_id=article.id) }}" class="modal-content">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="withdrawModalLabel">Einreichung zurückziehen</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Der Artikel wird wieder ein Entwurf, den du bearbeiten und erneut einreichen kannst.</p>
+                    <label class="form-label fw-bold" for="message">Nachricht an die Redaktion <span class="fw-normal text-secondary">(optional)</span></label>
+                    {{ richtext_toolbar("message", readmore=False) }}
+                    <textarea class="form-control" id="message" name="message" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-link text-secondary text-decoration-none" data-bs-dismiss="modal">Abbrechen</button>
+                    <button type="submit" class="btn btn-primary">Zurückziehen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+</div>
+</div>
+</div>
+<script src="{{ url_for('static', filename='js/richtext-toolbar.js') }}" defer></script>
+{% endblock %}

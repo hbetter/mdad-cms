@@ -28,6 +28,10 @@
 <li><a class="{{ item_class }}" href="{{ url_for('members.community_detail', profile_id=current_user.profile.id) }}"><i class="bi bi-eye me-2" aria-hidden="true"></i>Öffentliche Ansicht</a></li>
 {% endif %}
 <li><a class="{{ item_class }}{% if ep == 'members.change_password' %} active{% endif %}" href="{{ url_for('members.change_password') }}"><i class="bi bi-lock me-2" aria-hidden="true"></i>Passwort ändern</a></li>
+{% if not current_user.is_admin %}
+<li><a class="{{ item_class }}{% if ep.startswith('submissions.') %} active{% endif %}" href="{{ url_for('submissions.my_articles') }}"><i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Meine Artikel</a></li>
+<li><a class="{{ item_class }}{% if ep == 'members.manual' %} active{% endif %}" href="{{ url_for('members.manual') }}"><i class="bi bi-book me-2" aria-hidden="true"></i>Anleitung</a></li>
+{% endif %}
 {% if current_user.is_admin %}
 {{ divider }}
 <li><a class="{{ item_class }}{% if ep == 'dashboard' or ep.startswith('admin.') %} active{% endif %}" href="{{ url_for('dashboard') }}"><i class="bi bi-grid me-2" aria-hidden="true"></i>Administration</a></li>

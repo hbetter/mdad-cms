@@ -24,10 +24,11 @@ from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from PIL import Image, ImageOps
 
 import mailer
-from auth import describe_policy, password_policy, password_problem
+import manual
+from auth import describe_policy, member_required, password_policy, password_problem
 from extensions import limiter
 from models import (
-    db, Invitation, Profile, User, ROLE_MEMBER,
+    db, Article, ArticleMessage, Invitation, Profile, User, ROLE_MEMBER, STATUS_PUBLISHED,
     PROFILE_FUNCTIONS, VISIBILITY_CHOICES, VISIBILITY_MEMBERS, VISIBILITY_PUBLIC,
 )
 
@@ -322,14 +323,34 @@ def delete_account():
     if not check_password_hash(user.password_hash, request.form.get("password", "")):
         flash("Das Passwort ist nicht korrekt, das Konto wurde nicht gelöscht.", "danger")
         return redirect(url_for("members.profile"))
+    if Article.query.filter_by(user_id=user.id, status=STATUS_PUBLISHED).first():
+        flash("Du hast veröffentlichte Artikel. Bitte die Redaktion, die Veröffentlichung "
+              "zurückzunehmen; danach kannst du dein Konto löschen.", "warning")
+        return redirect(url_for("members.profile"))
     photo = user.profile.photo_filename if user.profile else None
+    # Eigene, nicht veroeffentlichte Artikel (samt Korrespondenz) gehen mit
+    article_images = []
+    for article in Article.query.filter_by(user_id=user.id).all():
+        article_images.append(article.image_filename)
+        db.session.delete(article)
     logout_user()
     Invitation.query.filter_by(invited_by_id=user.id).update({"invited_by_id": None})
+    ArticleMessage.query.filter_by(sender_id=user.id).update({"sender_id": None})
     db.session.delete(user)
     db.session.commit()
     delete_avatar(photo)
-    flash("Dein Konto und dein Profil wurden gelöscht.", "info")
+    for filename in article_images:
+        delete_avatar(filename)
+    flash("Dein Konto, dein Profil und deine Artikel wurden gelöscht.", "info")
     return redirect(url_for("index"))
+
+
+@bp.route("/account/help", endpoint="manual")
+@member_required
+def manual_page():
+    """Anleitung fuer Community-Mitglieder (docs/Anleitung-Community.md)."""
+    return render_template("account/manual.html",
+                           manual_html=manual.manual_html(manual.MEMBER_MANUAL_FILE))
 
 
 # ---------------------------------------------------------------------------

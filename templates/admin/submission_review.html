@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% from "_macros.html" import article_image %}
+{% from "_article_tile.html" import article_tile, article_modal %}
+{% from "_richtext_toolbar.html" import richtext_toolbar %}
+{% block title %}{{ article.title }} – Einreichungen{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{# Pruefen und Platzieren eines Community-Artikels (submissions.review).
+   Ein Formular fuer alles; der gedrueckte Knopf (action) entscheidet:
+   save, publish, reject, unpublish. Die Mitteilung steht im jeweiligen
+   Fenster (message_<action>). Bei einem Fehler (form gesetzt) stehen die
+   eingegebenen Werte wieder im Formular. #}
+{% macro value(name) -%}
+{%- if form -%}{{ form.get(name, '') }}{%- else -%}{{ article[name] if article[name] is not none else '' }}{%- endif -%}
+{%- endmacro %}
+{% macro checked(name) -%}
+{%- if form -%}{% if form.get(name) == '1' %}checked{% endif %}{%- elif article[name] -%}checked{%- endif -%}
+{%- endmacro %}
+{% macro action_modal(action, title, intro, button, button_class, recipient) -%}
+<div class="modal fade" id="{{ action }}Modal" tabindex="-1" aria-labelledby="{{ action }}ModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="{{ action }}ModalLabel">{{ title }}</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+            </div>
+            <div class="modal-body">
+                <p>{{ intro }}</p>
+                <label class="form-label fw-bold" for="message_{{ action }}">Nachricht an {{ recipient }} <span class="fw-normal text-secondary">(optional)</span></label>
+                {{ richtext_toolbar("message_" ~ action, readmore=False) }}
+                <textarea class="form-control" id="message_{{ action }}" name="message_{{ action }}" rows="4"></textarea>
+                <div class="form-text">Die Nachricht wird in der Korrespondenz gespeichert und per E-Mail verschickt.</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-link text-secondary text-decoration-none" data-bs-dismiss="modal">Abbrechen</button>
+                <button type="submit" name="action" value="{{ action }}" class="btn {{ button_class }}">{{ button }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{%- endmacro %}
+{% block content %}
+{# Veroeffentlichte Artikel: Inhalt gesperrt (auch fuer Admins), nur die
+   Platzierung und die Bilddarstellung bleiben aenderbar #}
+{% set locked = article.status == 'published' %}
+{% set author_name = article.author.profile.name if article.author.profile else article.author.email %}
+<div class="container py-3">
+    {% include "admin/_nav.html" %}
+    <p><a href="{{ url_for('submissions.review_list', status=article.status) }}" class="text-decoration-none"><i class="bi bi-arrow-left" aria-hidden="true"></i> Einreichungen: {{ article.status_label }}</a></p>
+    {% include "_flashes.html" %}
+
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1">{{ article.title }}</h1>
+            <div class="text-secondary">von <a href="{{ url_for('admin.user_detail', user_id=article.author.id) }}">{{ author_name }}</a>
+                {% if article.submitted_at %} · eingereicht am {{ article.submitted_at|datetimeformat }} Uhr{% endif %}</div>
+        </div>
+        <span class="badge fs-6 text-bg-{{ status_badges[article.status] }}">{{ article.status_label }}</span>
+    </div>
+
+    {# Vorschau in voller Seitenbreite, damit die gewaehlte Breite der Kachel
+       (Normal/Doppelt/Voll) so erscheint wie auf der Website #}
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4 pb-0">
+            <h2 class="h5 mb-1">Vorschau</h2>
+            <p class="small text-secondary mb-0">Stand der letzten Speicherung, in der gewählten Breite</p>
+        </div>
+        <div class="row p-4 g-4 article-preview">
+            {{ article_tile(article, "h3") }}
+        </div>
+    </div>
+    {{ article_modal(article) }}
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3">Platzierung</h2>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold d-block">Anzeigen auf</label>
+                            {% for key, label in page_flags %}
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" name="{{ key }}" id="{{ key }}" value="1" {{ checked(key) }}>
+                                <label class="form-check-label" for="{{ key }}">{{ label }}</label>
+                            </div>
+                            {% endfor %}
+                            <div class="form-check mt-1">
+                                <input class="form-check-input" type="checkbox" name="is_banner" id="is_banner" value="1" {{ checked('is_banner') }}>
+                                <label class="form-check-label" for="is_banner">Banner auf der Startseite (nur ein Beitrag gleichzeitig möglich)</label>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-sm-4">
+                                <label class="form-label fw-bold" for="order_number">Reihenfolge</label>
+                                <input type="number" class="form-control" id="order_number" name="order_number" min="0" value="{{ value('order_number') }}">
+                            </div>
+                            <div class="col-sm-8">
+                                <label class="form-label fw-bold" for="col_size">Breite des Beitrags</label>
+                                <select class="form-select" id="col_size" name="col_size">
+                                    {% set current_col = form.get('col_size') if form else article.col_size %}
+                                    {% for val, label in col_size_choices %}
+                                    <option value="{{ val }}" {% if val == current_col %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-1">Inhalt</h2>
+                        {% if locked %}
+                        <div class="alert alert-secondary border-0 small mb-3">
+                            <i class="bi bi-lock" aria-hidden="true"></i> Ein veröffentlichter Artikel wird nicht mehr verändert.
+                            Für Änderungen zuerst die Veröffentlichung zurücknehmen.
+                        </div>
+                        {% else %}
+                        <p class="small text-secondary">Änderungen am Titel, an der Kurzbeschreibung, am Text oder am Bild werden in der Korrespondenz vermerkt („… hat den Artikel bearbeitet“).</p>
+                        {% endif %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="title">Titel</label>
+                            <input type="text" class="form-control" id="title" name="title" maxlength="200" required value="{{ value('title') }}"{% if locked %} readonly{% endif %}>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="description">Kurzbeschreibung</label>
+                            <input type="text" class="form-control" id="description" name="description" maxlength="300" value="{{ value('description') }}"{% if locked %} readonly{% endif %}>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="body">Text</label>
+                            {% if not locked %}{{ richtext_toolbar("body") }}{% endif %}
+                            <textarea class="form-control" id="body" name="body" rows="14" required{% if locked %} readonly{% endif %}>{{ value('body') }}</textarea>
+                            {% if not locked %}<div class="form-text">Wie bei eigenen Beiträgen: HTML ist erlaubt, <code>##</code> trennt den Anreißer vom Rest.</div>{% endif %}
+                        </div>
+                        {% if article.image_filename %}
+                        <div class="mb-3">
+                            <p class="text-secondary mb-2">Aktuelles Bild, so wie es in der Kachel erscheint:</p>
+                            <div class="article-img-preview border rounded overflow-hidden" id="article-img-preview">{{ article_image(article) }}</div>
+                            {% if not locked %}
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" name="delete_image" id="delete_image" value="1">
+                                <label class="form-check-label" for="delete_image">Bild löschen</label>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endif %}
+                        {% if not locked %}
+                        <div class="mb-3">
+                            <label for="image" class="form-label fw-bold">{{ 'Anderes Bild hochladen' if article.image_filename else 'Bild hochladen' }}</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        </div>
+                        {% endif %}
+                        <div class="mb-1">
+                            <label for="image_fit" class="form-label fw-bold">Bilddarstellung</label>
+                            <select name="image_fit" id="image_fit" class="form-select">
+                                {% set current_fit = form.get('image_fit') if form else article.image_fit %}
+                                {% for val, label in image_fit_choices %}
+                                <option value="{{ val }}" {% if val == current_fit %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <button type="submit" name="action" value="save" class="btn btn-outline-primary"><i class="bi bi-save" aria-hidden="true"></i> {{ 'Platzierung speichern' if locked else 'Speichern' }}</button>
+                    {% if article.status in ('submitted', 'rejected') %}
+                    <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#publishModal"><i class="bi bi-check2-circle" aria-hidden="true"></i> Veröffentlichen …</button>
+                    {% endif %}
+                    {% if article.status == 'submitted' %}
+                    <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#rejectModal"><i class="bi bi-x-circle" aria-hidden="true"></i> Ablehnen …</button>
+                    {% endif %}
+                    {% if article.status == 'published' %}
+                    <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#unpublishModal"><i class="bi bi-eye-slash" aria-hidden="true"></i> Veröffentlichung zurücknehmen …</button>
+                    {% endif %}
+                </div>
+
+                {% if article.status in ('submitted', 'rejected') %}
+                {{ action_modal("publish", "Artikel veröffentlichen",
+                    "Der Artikel wird mit der gewählten Platzierung gespeichert und erscheint sofort auf der Website.",
+                    "Veröffentlichen", "btn-success", author_name) }}
+                {% endif %}
+                {% if article.status == 'submitted' %}
+                {{ action_modal("reject", "Artikel ablehnen",
+                    "Die Verfasserin kann den Artikel danach überarbeiten und erneut einreichen.",
+                    "Ablehnen", "btn-danger", author_name) }}
+                {% endif %}
+                {% if article.status == 'published' %}
+                {{ action_modal("unpublish", "Veröffentlichung zurücknehmen",
+                    "Der Artikel verschwindet von der Website und steht wieder unter „Eingereicht“.",
+                    "Zurücknehmen", "btn-secondary", author_name) }}
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="col-lg-5">
+            {% include "_correspondence.html" %}
+
+            <form method="POST" action="{{ url_for('submissions.delete_submission', article_id=article.id) }}"
+                  onsubmit="return confirm('Diesen Artikel endgültig löschen? Die Verfasserin wird nicht benachrichtigt.');" class="mb-4">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash" aria-hidden="true"></i> Artikel löschen</button>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/richtext-toolbar.js') }}" defer></script>
+{% endblock %}

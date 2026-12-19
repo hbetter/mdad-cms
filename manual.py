@@ -23,7 +23,10 @@ import os
 import re
 
 
-MANUAL_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "Bedienungsanleitung.md")
+_DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
+MANUAL_FILE = os.path.join(_DOCS, "Bedienungsanleitung.md")
+# Anleitung fuer Community-Mitglieder (/account/help, members.manual)
+MEMBER_MANUAL_FILE = os.path.join(_DOCS, "Anleitung-Community.md")
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _LIST_ITEM = re.compile(r"^(\s*)([-*]|\d+\.)\s+(.*)$")
@@ -32,7 +35,7 @@ _TABLE_SEPARATOR = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 _CODE_SPAN = re.compile(r"`([^`]+)`")
 _LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
-_cache = {"mtime": None, "html": ""}
+_cache = {}  # Pfad -> (Aenderungszeit, HTML)
 
 
 def slugify(text):
@@ -204,17 +207,19 @@ def render(markdown):
     return "\n".join(out)
 
 
-def manual_html():
-    """HTML der Anleitung; neu erzeugt, sobald sich die Datei aendert."""
-    mtime = os.path.getmtime(MANUAL_FILE)
-    if _cache["mtime"] != mtime:
-        with open(MANUAL_FILE, encoding="utf-8") as f:
-            _cache["html"] = render(f.read())
-        _cache["mtime"] = mtime
-    return _cache["html"]
+def manual_html(path=MANUAL_FILE):
+    """HTML einer Anleitung; neu erzeugt, sobald sich die Datei aendert."""
+    mtime = os.path.getmtime(path)
+    cached = _cache.get(path)
+    if cached is None or cached[0] != mtime:
+        with open(path, encoding="utf-8") as f:
+            cached = (mtime, render(f.read()))
+        _cache[path] = cached
+    return cached[1]
 
 
 if __name__ == "__main__":
-    result = manual_html()
-    print(f"{MANUAL_FILE}: {len(result)} Zeichen HTML, "
-          f"{result.count('<h2')} Kapitel, {result.count('<table')} Tabellen")
+    for path in (MANUAL_FILE, MEMBER_MANUAL_FILE):
+        result = manual_html(path)
+        print(f"{path}: {len(result)} Zeichen HTML, "
+              f"{result.count('<h2')} Kapitel, {result.count('<table')} Tabellen")

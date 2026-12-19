@@ -17,7 +17,7 @@ from flask_login import (
 from flask_migrate import Migrate
 from flask_wtf.csrf import CSRFError
 
-from models import db, User, Article, Section, Event, Profile
+from models import db, User, Article, Section, Event, Profile, STATUS_PUBLISHED
 from auth import admin_required
 from extensions import csrf, limiter
 import csv_transfer
@@ -214,7 +214,7 @@ def delete_uploaded_image(filename):
 
 
 def get_banner_text():
-    banner = Article.query.filter_by(is_banner=True).first()
+    banner = Article.query.filter_by(is_banner=True, status=STATUS_PUBLISHED).first()
     return banner.description if banner else None
 
 
@@ -546,7 +546,7 @@ def index():
     banner = get_banner_text()
     articles = (
         Article.query
-        .filter_by(on_index=True)
+        .filter_by(on_index=True, status=STATUS_PUBLISHED)
         .order_by(Article.order_number.asc(), Article.id.asc())
         .all()
     )
@@ -566,7 +566,7 @@ def stories():
     banner = get_banner_text()
     articles = (
         Article.query
-        .filter_by(on_stories=True)
+        .filter_by(on_stories=True, status=STATUS_PUBLISHED)
         .order_by(Article.order_number.asc(), Article.id.asc())
         .all()
     )
@@ -582,7 +582,7 @@ def consulting():
     banner = get_banner_text()
     articles = (
         Article.query
-        .filter_by(on_consulting=True)
+        .filter_by(on_consulting=True, status=STATUS_PUBLISHED)
         .order_by(Article.order_number.asc(), Article.id.asc())
         .all()
     )
@@ -600,7 +600,7 @@ def academy():
     banner = get_banner_text()
     articles = (
         Article.query
-        .filter_by(on_academy=True)
+        .filter_by(on_academy=True, status=STATUS_PUBLISHED)
         .order_by(Article.order_number.asc(), Article.id.asc())
         .all()
     )
@@ -663,8 +663,11 @@ def dashboard():
         .order_by(Article.order_number.asc(), Article.id.asc())
         .all()
     )
+    # Nur veroeffentlichte Beitraege (Entwuerfe/Einreichungen der Mitglieder
+    # haben noch keinen Platz in der Reihenfolge).
     article_orders = (
         Article.query
+        .filter_by(status=STATUS_PUBLISHED)
         .order_by(Article.order_number.asc(), Article.id.asc())
         .all()
     )
@@ -710,7 +713,7 @@ def dashboard():
         # Gesamtzahlen fuer die Rueckfrage vor dem Export (der Export umfasst
         # alle Eintraege, nicht nur die des angemeldeten Nutzers).
         export_counts={
-            "articles": Article.query.count(),
+            "articles": Article.query.filter_by(status=STATUS_PUBLISHED).count(),
             "sections": Section.query.count(),
             "events": Event.query.count(),
             "users": User.query.count(),
@@ -1449,6 +1452,8 @@ def sitemap():
 # members.py und admin.py.
 import members  # noqa: E402
 import admin  # noqa: E402
+import submissions  # noqa: E402
 
 app.register_blueprint(members.bp)
 app.register_blueprint(admin.bp)
+app.register_blueprint(submissions.bp)

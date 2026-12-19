@@ -10,6 +10,19 @@
                    (in der Administration: Infos/Badges und Bearbeiten/Loeschen) #}
 {% from "_macros.html" import article_image %}
 
+{# "von Vorname Nachname" unter Beitraegen aus der Community; verlinkt aufs
+   Community-Profil, wenn es oeffentlich sichtbar ist (Foto, aktives Konto). #}
+{% macro article_byline(item, css="small text-secondary mb-2") -%}
+{%- if item.is_community and item.author.profile -%}
+{%- set profile = item.author.profile -%}
+<p class="article-byline {{ css }}">von
+    {% if item.author.is_active and profile.photo_filename -%}
+    <a href="{{ url_for('members.community_detail', profile_id=profile.id) }}" class="article-byline-link">{{ profile.name }}</a>
+    {%- else -%}{{ profile.name }}{%- endif %}
+</p>
+{%- endif -%}
+{%- endmacro %}
+
 {% macro _article_text(item, heading) -%}
     <{{ heading }} class="card-title h5">{{ item.title }}</{{ heading }}>
     {% if item.description %}
@@ -17,6 +30,7 @@
         {{ item.description }}
     </p>
     {% endif %}
+    {{ article_byline(item) }}
     {% set parts = item.body.split('##', 1) %}
     <div class="card-text preserve-lines mb-0">
         {{ parts[0]|safe }}
@@ -94,6 +108,7 @@
                         {{ item.description }}
                     </div>
                     {% endif %}
+                    {{ article_byline(item, "small text-secondary mb-0 mt-1") }}
                 </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
             </div>

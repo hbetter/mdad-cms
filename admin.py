@@ -17,7 +17,7 @@ from members import (
     ACCOUNT_SETUP_MAX_AGE, EMAIL_PATTERN, apply_profile_form, delete_avatar, email_taken,
     hash_token, now_utc, password_link, save_avatar,
 )
-from models import db, Invitation, Profile, User, ROLES, ROLE_MEMBER
+from models import db, ArticleMessage, Invitation, Profile, User, ROLES, ROLE_MEMBER
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -254,6 +254,7 @@ def user_delete(user_id):
     name = user.profile.full_name if user.profile else (user.email or user.username)
     photo = user.profile.photo_filename if user.profile else None
     Invitation.query.filter_by(invited_by_id=user.id).update({"invited_by_id": None})
+    ArticleMessage.query.filter_by(sender_id=user.id).update({"sender_id": None})
     db.session.delete(user)
     db.session.commit()
     delete_avatar(photo)

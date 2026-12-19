@@ -4,16 +4,16 @@ Oct 26, 2026 · @Irene
 
 ## Überblick
 
-Das CMS von playfulfuture.de ist eine Flask-Anwendung (Repository `mdad-cms`), mit der Admins Beiträge, Termine und Sektionen der öffentlichen Seiten pflegen und Mitglieder ihr eigenes Profil im Community-Bereich verwalten. Die Seiten sind teils fest in Templates geschrieben, teils werden sie aus der Datenbank befüllt.
+Das CMS von playfulfuture.de ist eine Flask-Anwendung (Repository `mdad-cms`), mit der Admins Beiträge, Termine und Sektionen der öffentlichen Seiten pflegen und Mitglieder ihr eigenes Profil im Community-Bereich verwalten sowie Artikel schreiben und zur Veröffentlichung einreichen. Die Seiten sind teils fest in Templates geschrieben, teils werden sie aus der Datenbank befüllt.
 
 Diese Dokumentation hat zwei Teile:
 
 - **Teil A – Anwender:** Bedienung der Administration und des Nutzerbereichs, ohne Programmierkenntnisse.
 - **Teil B – Entwickler:** Architektur, Datenmodell, Routen, Templates und Arbeitsregeln.
 
-Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`.
+Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -21,6 +21,8 @@ Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committe
 | Sektion | `Section` | `sections.csv` |
 | Termin | `Event` | `events.csv` |
 | Profil | `Profile` | – |
+| Artikel aus der Community (Beitrag eines Mitglieds) | `Article` mit `status`, Korrespondenz `ArticleMessage` | `articles.csv` (nur veröffentlichte) |
+| Einreichungen | Blueprint `submissions` | – |
 | Administration (früher „Bedienfeld“ bzw. „Dashboard“) | Route `/dashboard` | – |
 
 ## A1 Anmelden und Administration
@@ -43,16 +45,17 @@ Die Anmeldung läuft für alle über `/login`; danach landen Admins in der Admin
 | Mein Profil | alle |
 | Öffentliche Ansicht (Profil, wie es in der Community erscheint) | alle mit Profil |
 | Passwort ändern | alle |
+| Meine Artikel, Anleitung | nur Mitglieder |
 | Administration | nur Admins |
 | Abmelden | alle |
 
 Auf dem Handy steht das Nutzermenü als eigener Block im aufgeklappten Hauptmenü.
 
-**Die Administration** hat oben die Reiter Inhalte, Nutzer, Einladungen, Portalkonfiguration und Bedienungsanleitung. Unter „Inhalte“ gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Jeder Reiter hat einen eigenen Button zum Hinzufügen; daneben stehen **Export** und **Import**.
+**Die Administration** hat oben die Reiter Inhalte, Einreichungen (mit roter Zahl der offenen Einreichungen, siehe A7), Nutzer, Einladungen, Portalkonfiguration und Bedienungsanleitung. Unter „Inhalte“ gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Jeder Reiter hat einen eigenen Button zum Hinzufügen; daneben stehen **Export** und **Import**.
 
 - Der zuletzt gewählte Reiter wird gemerkt und lässt sich direkt verlinken: `/dashboard#articles`, `#events`, `#sections`.
 - Ein Klick auf eine Kachel öffnet ein Schnellbearbeitungs-Fenster für die Platzierung auf den öffentlichen Seiten (Tickboxen, Reihenfolge, Slot).
-- Die Administration zeigt nur die Einträge, die der angemeldete Admin selbst angelegt hat. Export und öffentliche Seiten umfassen dagegen alle Einträge.
+- Die Administration zeigt nur die Einträge, die der angemeldete Admin selbst angelegt hat. Export und öffentliche Seiten umfassen dagegen alle (veröffentlichten) Einträge. Artikel der Mitglieder stehen nicht unter „Inhalte“, sondern unter „Einreichungen“.
 - Über die Leiste oben (Inhalte · Nutzer · Einladungen · Portalkonfiguration · Bedienungsanleitung) erreicht der Admin außerdem **Nutzer**, **Einladungen** und **Portalkonfiguration** (siehe A5) sowie die **Bedienungsanleitung**.
 - **Bedienungsanleitung** (`/admin/manual`, nur Admins): zeigt `docs/Bedienungsanleitung.md` als Seite an, mit anklickbarem Inhaltsverzeichnis. Änderungen an der Datei sind nach dem Speichern sofort sichtbar (bei Produktion nach dem Neubau des Containers, weil `docs/` ins Image kopiert wird). Beim Drucken blendet die Seite Navigationsleiste, Admin-Leiste und Fußzeile aus.
 
@@ -88,6 +91,8 @@ Ein Beitrag ist eine Kachel im Raster einer Seite; er kann gleichzeitig auf mehr
 - **Automatisch (Standard):** Logo oder Grafik (Transparenz, einfarbiger Rand, wenige Farben oder Dateiname mit „logo“, „award“, „preis“) → `contain`; Foto, das beim Zuschneiden mehr als 40 % verlöre → `blur`; sonst `cover`.
 
 **Bearbeiten und löschen:** Kachel anklicken für die schnelle Platzierung, oder über das Bearbeiten-Formular alle Felder ändern. Beim Löschen wird auch das Bild aus `data/uploads` entfernt.
+
+**Zustand:** Beiträge der Admins sind sofort veröffentlicht (`status = "published"`). Die öffentlichen Seiten und der Banner zeigen nur veröffentlichte Beiträge; Entwürfe und Einreichungen von Mitgliedern (A7) erscheinen dort nie, auch wenn Seiten-Häkchen gesetzt sind.
 
 ## A3 Sektionen
 
@@ -170,7 +175,7 @@ Mitglieder kommen nur über den Admin ins Portal (per Einladung oder direkt ange
 | Rolle | Darf |
 | --- | --- |
 | **Admin** | Website pflegen (Administration), Nutzer verwalten, Einladungen verschicken, Portalkonfiguration ändern, jedes Profil ansehen und bearbeiten |
-| **Mitglied** | Nur das eigene Profil, Foto und Passwort ändern und das eigene Konto löschen |
+| **Mitglied** | Nur das eigene Profil, Foto und Passwort ändern, das eigene Konto löschen, eigene Artikel schreiben und einreichen (A7) |
 
 ### Ablauf vom Einladen bis zum sichtbaren Profil
 
@@ -207,7 +212,7 @@ Mitglieder kommen nur über den Admin ins Portal (per Einladung oder direkt ange
 
 **Passwort ändern:** Nutzermenü → „Passwort ändern“ (`/account/password`), aktuelles Passwort plus neues Passwort nach Richtlinie zweimal.
 
-**Konto löschen:** Auf der Profilseite mit dem Passwort bestätigen. Konto, Profil und Foto werden endgültig gelöscht. Admin-Konten können sich nicht selbst löschen.
+**Konto löschen:** Auf der Profilseite mit dem Passwort bestätigen. Konto, Profil, Foto und alle nicht veröffentlichten Artikel (samt Korrespondenz und Bildern) werden endgültig gelöscht. Hat das Mitglied veröffentlichte Artikel, wird das Löschen abgelehnt, bis eine Admin die Veröffentlichung zurückgenommen hat. Admin-Konten können sich nicht selbst löschen.
 
 **Passwort vergessen:** Auf der Login-Seite den Link „Passwort vergessen“ wählen und die E-Mail-Adresse eingeben. Der zugeschickte Link ist **2 Stunden** gültig und wird ungültig, sobald ein neues Passwort gesetzt ist. Die Seite antwortet immer gleich, damit niemand herausfinden kann, welche Adressen ein Konto haben.
 
@@ -227,7 +232,7 @@ Unter Administration → **Nutzer** listet der Admin alle Konten und legt über 
 - **Passwort:** ein neues Passwort setzen (auf sicherem Weg weitergeben) oder einen Link zum Passwortsetzen per Mail schicken (14 Tage gültig).
 - **Konto löschen**, samt Profil und Foto.
 
-Grenzen: Das eigene Konto kann ein Admin nicht sperren, herabstufen oder löschen, damit sich der letzte Admin nicht aussperrt. Konten, die Beiträge, Sektionen oder Termine verfasst haben, lassen sich nicht löschen, nur sperren.
+Grenzen: Das eigene Konto kann ein Admin nicht sperren, herabstufen oder löschen, damit sich der letzte Admin nicht aussperrt. Konten, die Beiträge (auch Artikel-Entwürfe von Mitgliedern), Sektionen oder Termine verfasst haben, lassen sich nicht löschen, nur sperren. Einträge in der Korrespondenz bleiben beim Löschen eines Kontos mit dem gespeicherten Namen stehen (`sender_id` wird leer).
 
 ### Nutzername und ID
 
@@ -288,9 +293,54 @@ Regeln beim Import:
   - Profilspalten sind optional; wenn ausgefüllt, sind `first_name`, `last_name` und `city` Pflicht. `functions` = Schlüssel mit Komma getrennt (`coach,smeo_staff`), `*_visibility` = `public` oder `members`.
   - Profilfotos werden wie beim Upload quadratisch zugeschnitten und nach `data/uploads/avatars/` übernommen.
 
+## A7 Artikel aus der Community
+
+Mitglieder schreiben Artikel und reichen sie ein; eine Admin entscheidet, ob und wo sie erscheinen, oder lehnt sie ab. Zu jedem Artikel gibt es eine Korrespondenz zwischen Verfasserin und Admins.
+
+### Zustände
+
+| Zustand (`status`) | Bedeutung | Mitglied kann | Admin kann |
+| --- | --- | --- | --- |
+| Entwurf (`draft`) | nur für die Verfasserin sichtbar, auch nicht für Admins | bearbeiten, einreichen, löschen | – (404) |
+| Eingereicht (`submitted`) | liegt bei der Redaktion | lesen, zurückziehen (→ Entwurf) | bearbeiten, veröffentlichen, ablehnen, löschen |
+| Abgelehnt (`rejected`) | nicht angenommen | überarbeiten, erneut einreichen, löschen | bearbeiten, doch veröffentlichen, löschen |
+| Veröffentlicht (`published`) | auf den gewählten Seiten sichtbar | lesen | **Inhalt gesperrt**; nur Platzierung und Bilddarstellung ändern, Veröffentlichung zurücknehmen (→ Eingereicht), löschen |
+
+Bearbeiten kann die Verfasserin nur im Zustand Entwurf oder Abgelehnt. **Ein veröffentlichter Artikel wird inhaltlich nicht verändert, auch nicht von Admins:** Titel, Kurzbeschreibung, Text und Bild sind auf der Prüfseite schreibgeschützt (ohne Werkzeugleiste und Bild-Upload), und `_apply_admin_form` übernimmt sie serverseitig nicht, egal was das Formular schickt. Änderbar bleiben Seiten, Banner, Reihenfolge, Breite und Bilddarstellung („Platzierung speichern“). Für inhaltliche Änderungen: Veröffentlichung zurücknehmen, ändern, erneut veröffentlichen. Veröffentlichen geht nur, wenn mindestens eine Seite (Indexseite, Beratung, Akademie, Erfolgsgeschichten) oder der Banner gewählt ist. Beim Ablehnen und Zurücknehmen wird `is_banner` gelöscht, damit ein unsichtbarer Artikel keinen Banner blockiert; die Seiten-Häkchen bleiben für eine spätere Veröffentlichung stehen.
+
+### Wer entscheidet was
+
+Mitglieder geben Titel, Kurzbeschreibung, Text und optional ein Bild ein. **Seiten, Banner, Reihenfolge, Breite (`col_size`) und Bilddarstellung (`image_fit`)** setzen nur Admins; das Mitgliederformular hat diese Felder nicht, und der Server übernimmt sie von Mitgliedern auch dann nicht, wenn sie mitgeschickt werden. Die Bilddarstellung wird beim Hochladen durch ein Mitglied automatisch gewählt (wie „Automatisch“) und kann von der Admin geändert werden.
+
+### Für Mitglieder (`/account/articles`)
+
+- Im Konto gibt es für Mitglieder die Reiter **„Meine Artikel“** und **„Anleitung“** (auch im Nutzermenü). Admins sehen beide nicht.
+- **„Neuer Artikel“** → Formular mit Werkzeugleiste über dem Textfeld (fett, kursiv, unterstrichen, Aufzählung, Zitat, Link, „Weiterlesen ab hier“ = `##`). Die Leiste fügt HTML-Tags ein; beim Speichern lässt `richtext.clean()` nur diese Tags durch (siehe B3 „Sicherheitsmechanismen“).
+- **„Entwurf speichern“** oder **„Einreichen …“**. Einreichen öffnet ein Fenster mit dem optionalen Feld „Nachricht an die Redaktion“; der Artikel wird gespeichert und eingereicht.
+- Unter dem Formular: **Vorschau** der Kachel (gespeicherter Stand), **Korrespondenz** und „Artikel löschen“.
+- Eingereichte und veröffentlichte Artikel erscheinen nur zum Lesen, mit Vorschau und Korrespondenz; bei eingereichten gibt es „Einreichung zurückziehen …“ (mit optionaler Nachricht).
+
+### Für Admins (Administration → Einreichungen, `/admin/submissions`)
+
+- Reiter **Eingereicht** (älteste zuerst), **Veröffentlicht**, **Abgelehnt**, jeweils mit Anzahl. Die rote Zahl in der Admin-Leiste zeigt die offenen Einreichungen.
+- Ein Klick öffnet die Prüfseite: oben die **Vorschau** in der gewählten Breite, darunter links das Formular (Platzierung wie bei eigenen Beiträgen, Inhalt, Bild, Bilddarstellung), rechts die **Korrespondenz** und „Artikel löschen“.
+- Knöpfe je nach Zustand: **Speichern**, **Veröffentlichen …**, **Ablehnen …**, **Veröffentlichung zurücknehmen …**. Die Knöpfe mit „…“ öffnen ein Fenster mit optionaler „Nachricht an“ die Verfasserin; sie speichern zugleich alle Änderungen im Formular.
+- **Redigieren:** Solange ein Artikel nicht veröffentlicht ist (eingereicht oder abgelehnt), dürfen Admins Titel, Kurzbeschreibung, Text und Bild ändern (Text als HTML wie bei eigenen Beiträgen, ohne Bereinigung). Jede solche Änderung wird in der Korrespondenz als „… hat den Artikel bearbeitet“ vermerkt; Platzierung, Breite und Bilddarstellung nicht.
+- Öffentlich steht unter Titel und Kurzbeschreibung **„von“ und der Name** der Verfasserin (Anzeigename oder Vor- und Nachname), verlinkt auf ihr Community-Profil, wenn es sichtbar ist (Foto, aktives Konto). Beiträge der Admins haben keine Autorenzeile.
+
+### Korrespondenz und E-Mails
+
+- Jeder Zustandswechsel und jede inhaltliche Bearbeitung durch eine Admin ist ein Eintrag (`ArticleMessage`) mit Name, Datum und Uhrzeit (Anzeige in Berliner Zeit), älteste oben, optional mit Mitteilung. Mitteilungen ohne Zustandswechsel gibt es nicht.
+- Bei **jedem Zustandswechsel** geht eine Textmail (`templates/mail/article_status.txt`) an die andere Seite, mit Mitteilung (als reiner Text) und Link: Einreichen und Zurückziehen → alle aktiven Admins mit E-Mail-Adresse; Veröffentlichen, Ablehnen, Zurücknehmen → die Verfasserin (nur wenn ihr Konto aktiv ist). Bearbeitungen lösen keine Mail aus.
+- Ist der Mailversand nicht eingerichtet oder schlägt er fehl, gilt der Zustandswechsel trotzdem; es erscheint die Meldung „Gespeichert, aber die Benachrichtigung per E-Mail ging nicht raus: …“.
+
+### Anleitung für Mitglieder (`/account/help`)
+
+Zeigt `docs/Anleitung-Community.md` (umgewandelt von `manual.py` wie die Bedienungsanleitung), nur für Mitglieder (Admins: 403). Ändert sich etwas, das Mitglieder sehen oder bedienen (Profil, Artikel, Einreichen, Korrespondenz), dort mit anpassen und „Stand“ aktualisieren.
+
 ## B1 Architektur und Betrieb
 
-Die App ist eine einzelne Flask-Anwendung mit zwei Blueprints, PostgreSQL 15 als Datenbank und Nginx als vorgeschaltetem Webserver; alles läuft per Docker Compose.
+Die App ist eine einzelne Flask-Anwendung mit drei Blueprints, PostgreSQL 15 als Datenbank und Nginx als vorgeschaltetem Webserver; alles läuft per Docker Compose.
 
 &#91;embedded content: Architektur von mdad-cms · Nginx, Flask-App mit drei Modulen, Datenablagen\]
 
@@ -304,14 +354,17 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 | `views.py` | Konfiguration, öffentliche Seiten, Administrations-Routen, Bild-Upload, Jinja-Filter, Konstanten; registriert die Blueprints |
 | `members.py` | Blueprint `members`: eigenes Profil, Foto, Passwort, Einladung annehmen, Passwort vergessen, Community |
 | `admin.py` | Blueprint `admin` (Präfix `/admin`): Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung |
-| `auth.py` | Decorator `admin_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
+| `submissions.py` | Blueprint `submissions`: Artikel der Mitglieder (`/account/articles…`) und deren Prüfung durch Admins (`/admin/submissions…`), Zustandswechsel, Korrespondenz, Benachrichtigungen (A7) |
+| `richtext.py` | `clean()`: lässt in Texten von Mitgliedern nur erlaubte Tags durch (stdlib `html.parser`, kein Zusatzpaket) |
+| `migrate_article_status.py` | einmalige Schemaänderung für A7 (siehe B2 „Schemaänderungen“) |
+| `auth.py` | Decorators `admin_required` und `member_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
 | `extensions.py` | `CSRFProtect` und `Limiter`, getrennt angelegt, damit die Blueprints sie ohne Zirkelimport nutzen |
 | `mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
 | `models.py` | SQLAlchemy-Modelle |
 | `images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit` |
 | `csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
 | `lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
-| `manual.py` | wandelt `docs/Bedienungsanleitung.md` in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python manual.py` |
+| `manual.py` | wandelt `docs/Bedienungsanleitung.md` (Admins) und `docs/Anleitung-Community.md` (Mitglieder, `MEMBER_MANUAL_FILE`) in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python manual.py` |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 
@@ -357,7 +410,7 @@ Der Dump enthält nur Bild-Dateinamen; `data/uploads` muss separat gesichert wer
 
 ## B2 Datenmodell (`models.py`)
 
-Sieben Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event` gehört einem Autor, jedes Mitglied hat höchstens ein `Profile`. Zeitstempel werden naiv in UTC gespeichert.
+Acht Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event` gehört einem Autor, jedes Mitglied hat höchstens ein `Profile`, jeder Artikel hat eine Korrespondenz aus `ArticleMessage`. Zeitstempel werden naiv in UTC gespeichert.
 
 | Modell | Wichtige Felder | Beziehungen und Regeln |
 | --- | --- | --- |
@@ -365,7 +418,8 @@ Sieben Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event`
 | `Profile` | `first_name`, `last_name`, `city` (Pflicht), `display_name`, `organization`, `job_title`, `functions` (JSON-Liste von Schlüsseln), `phone`, `bio`, `website`, `photo_filename`, `email_/phone_/bio_visibility` (`public`/`members`, Standard `members`), `updated_at` | `user_id` unique. Properties `full_name`, `name` (Anzeigename oder voller Name), `function_labels` |
 | `Invitation` | `email`, `token_hash` (SHA-256, unique), `created_at`, `expires_at`, `used_at`, `invited_by_id` | Nur der Hash des Tokens wird gespeichert; der Klartext steht nur in der Mail |
 | `PortalSettings` | `smtp_host`, `smtp_port`, `smtp_security` (`starttls`/`ssl`/…), `smtp_username`, `smtp_password_encrypted`, `mail_from_address`, `mail_from_name`, `password_min_length` (Standard 10), `password_require_lower`, `password_require_upper`, `password_require_digit`, `password_require_special` (je Standard aus) | Genau ein Datensatz (id 1) |
-| `Article` | `on_index`, `on_consulting`, `on_academy`, `on_stories`, `is_banner`, `title`, `body`, `description` (300), `image_filename`, `image_fit` (`cover`/`contain`/`blur`), `order_number`, `col_size` | Autor über `user_id`. Höchstens ein `is_banner` (in den Views geprüft, nicht per Constraint) |
+| `Article` | `status` (`draft`/`submitted`/`rejected`/`published`, Standard `published`), `submitted_at`, `published_at`, `on_index`, `on_consulting`, `on_academy`, `on_stories`, `is_banner`, `title`, `body`, `description` (300), `image_filename`, `image_fit` (`cover`/`contain`/`blur`), `order_number`, `col_size` | Autor über `user_id`. Höchstens ein `is_banner` (in den Views geprüft, nicht per Constraint). 1:n `messages` (cascade delete-orphan, chronologisch). Properties `status_label`, `is_published`, `is_community` (Autor ist kein Admin). Konstanten `STATUS_*`, `STATUS_LABELS` |
+| `ArticleMessage` | `article_id`, `sender_id` (nullable), `sender_name`, `kind` (`submitted`/`withdrawn`/`rejected`/`published`/`unpublished`/`edited`), `text` (bereinigtes HTML, optional), `created_at` | Korrespondenz. `sender_name` wird beim Schreiben gespeichert, damit der Eintrag ein gelöschtes Konto überlebt. Property `kind_label` aus `MESSAGE_KIND_LABELS` |
 | `Section` | `on_index`, `on_consulting`, `on_academy`, `kicker`, `title`, `body`, `description`, `image_filename`, `image_position` (`left`/`right`), `slot_index_<seite>`, `slot_position_<seite>` für index, consulting, academy | `None` im Slot = nicht auf dieser Seite platziert |
 | `Event` | `title`, `category`, `all_day`, `subtitle`, `starts_at`, `ends_at`, `location` | Autor über `user_id` |
 
@@ -377,6 +431,12 @@ Sieben Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event`
 
 Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Alternativ eine echte Migration:
 
+**Artikel aus der Community (Dezember 2026):** Die neuen Spalten `article.status`, `submitted_at`, `published_at` legt das Skript `migrate_article_status.py` an (bestehende Beiträge werden `published`, die Website bleibt unverändert); `db.create_all()` darin legt `article_message` an. Mehrfaches Ausführen schadet nicht:
+
+```bash
+docker compose exec web python migrate_article_status.py
+```
+
 ```bash
 docker compose exec web flask db init
 docker compose exec web flask db migrate -m "Nutzerbereich"
@@ -385,7 +445,7 @@ docker compose exec web flask db upgrade
 
 ## B3 Routen, Zugriffsschutz und Sicherheit
 
-Jede Route hat genau eine von drei Schutzstufen: öffentlich, `login_required` (jedes Konto) oder `admin_required` (nur Admins; Gäste werden zum Login umgeleitet, Mitglieder bekommen 403).
+Jede Route hat genau eine von vier Schutzstufen: öffentlich, `login_required` (jedes Konto), `member_required` (nur Mitglieder; Gäste → Login, Admins bekommen 403) oder `admin_required` (nur Admins; Gäste werden zum Login umgeleitet, Mitglieder bekommen 403).
 
 | Route | Methode | Schutz | Datei / Funktion |
 | --- | --- | --- | --- |
@@ -405,6 +465,13 @@ Jede Route hat genau eine von drei Schutzstufen: öffentlich, `login_required` (
 | `/invite/<token>` | GET, POST | öffentlich, Limit 10/min | `members.accept_invitation` |
 | `/password-reset`, `/password-reset/<token>` | GET, POST | öffentlich, Limit 5/min + 20/h bzw. 10/min | `members.py` |
 | `/community`, `/community/<id>` (`?modal=1` liefert nur den Fensterinhalt) | GET | öffentlich | `members.py` |
+| `/account/help` | GET | Mitglied | `members.manual` (Funktion `manual_page`) |
+| `/account/articles`, `/account/articles/new` | GET, POST | Mitglied | `submissions.my_articles`, `submissions.new_article` |
+| `/account/articles/<id>` (Formular-`action`: `save`, `submit`; Feld `message`) | GET, POST | Mitglied, nur eigene | `submissions.my_article` |
+| `/account/articles/<id>/withdraw`, `/account/articles/<id>/delete` | POST | Mitglied, nur eigene | `submissions.py` |
+| `/admin/submissions` (`?status=submitted/published/rejected`) | GET | Admin | `submissions.review_list` |
+| `/admin/submissions/<id>` (Formular-`action`: `save`, `publish`, `reject`, `unpublish`; Felder `message_<action>`) | GET, POST | Admin, keine Entwürfe | `submissions.review` |
+| `/admin/submissions/<id>/delete` | POST | Admin | `submissions.delete_submission` |
 | `/admin/users`, `/admin/users/new` | GET, POST | Admin | `admin.users`, `admin.user_new` |
 | `/admin/users/<id>` (Formular-`action`: `profile`, `account`, `password`, `send_link`) | GET, POST | Admin | `admin.user_detail` |
 | `/admin/users/<id>/photo`, `/admin/users/<id>/photo/delete`, `/admin/users/<id>/delete` | POST | Admin | `admin.py` |
@@ -412,7 +479,7 @@ Jede Route hat genau eine von drei Schutzstufen: öffentlich, `login_required` (
 | `/admin/settings`, `/admin/settings/test-mail` | GET, POST | Admin | `admin.py` |
 | `/admin/manual` | GET | Admin | `admin.manual` (Funktion `manual_page`) |
 
-Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach `/account/profile`.
+Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach `/account/profile`. Fremde Artikel liefern Mitgliedern 404 (nicht 403), damit sich nicht erraten lässt, welche IDs es gibt.
 
 ### Sicherheitsmechanismen
 
@@ -425,7 +492,8 @@ Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach
 - **SMTP-Passwort:** Fernet-verschlüsselt, Schlüssel per SHA-256 aus dem `SECRET_KEY` abgeleitet.
 - **Gesperrte Konten:** `load_user` liefert für `is_active = False` nichts zurück; eine laufende Sitzung endet damit beim nächsten Aufruf.
 - **Profilfotos:** Pillow liest das Bild, dreht es nach EXIF, schneidet es auf 600 × 600 px (Ausschnitt leicht oberhalb der Mitte) und speichert es neu als WebP mit zufälligem Namen. Dabei fallen EXIF-Daten wie GPS-Koordinaten weg.
-- **CSV-Export** enthält die bcrypt-Hashes aller Nutzer; das ZIP ist entsprechend zu schützen.
+- **CSV-Export** enthält die bcrypt-Hashes aller Nutzer; das ZIP ist entsprechend zu schützen. Beiträge exportiert er nur, wenn sie veröffentlicht sind (Entwürfe und Einreichungen der Mitglieder würden beim Import sonst zu Admin-Beiträgen); beim Import gehören alle Beiträge der importierenden Admin, die Autorenzeile von Community-Artikeln geht dabei verloren.
+- **Texte von Mitgliedern:** Beitragstexte werden mit `|safe` ausgegeben. Artikeltext und Mitteilungen von Mitgliedern laufen deshalb beim Speichern durch `richtext.clean()`: erlaubt sind nur `strong`, `b`, `em`, `i`, `u`, `ul`, `ol`, `li`, `blockquote`, `br` und `a` (nur `href` mit `https://`, `http://` oder `mailto:`; bekommt `target="_blank" rel="noopener nofollow"`). Andere Tags fallen weg, `script`/`style`/`iframe` u. a. samt Inhalt, alle Attribute werden entfernt, Text wird maskiert. Im Eingabefeld macht der Filter `editable` `&amp;` usw. wieder zu Zeichen. Mitteilungen der Admins laufen ebenfalls durch `clean()`, der Artikeltext der Admins nicht.
 
 ### Zentrale Hilfsfunktionen
 
@@ -438,6 +506,8 @@ Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach
 | `upcoming_events_by_category` | `views.py` | Nächste noch nicht beendete Termine je Kategorie (Indexseite, Akademie) |
 | `images.save_article_image` | `images.py` | Beitragsbild speichern und `image_fit` bestimmen |
 | `mailer.send_mail`, `mailer.is_configured` | `mailer.py` | Mailversand (missing\_settings nennt fehlende Angaben), wirft `MailError` |
+| `change_status`, `add_message`, `notify` | `submissions.py` | Zustandswechsel samt Korrespondenz-Eintrag und E-Mail; einzige Stelle für Übergänge der Artikel |
+| `richtext.clean` | `richtext.py` | Text von Mitgliedern auf erlaubte Tags reduzieren |
 
 ### Aufbau der Akademie-Seite (`academy.html`)
 
@@ -466,7 +536,7 @@ Danach folgen wie bisher die Beitragskarten mit Häkchen „Akademie“. Die Kap
 
 - Filter: `datetimeformat`, `dateinput`, `timeinput`, `eventdaterange`, `eventcategorylabel`, `eventcategoryicon`, `eventcategorymodal`, `keep_terms` (setzt Begriffe aus `UNBREAKABLE_TERMS` in Überschriften in ein `text-nowrap`-Span, damit die Silbentrennung sie nicht zerlegt; genutzt in `section_card`).
 - Konstanten: `BOOKING_URL` (als Jinja-Global verfügbar), `ARTICLE_FLAGS`, `SECTION_FLAGS`, `EVENT_CATEGORIES`, `EVENT_CATEGORY_ICONS`, `EVENT_CATEGORY_MODAL`, `PAGE_SLOT_COUNT`, `UNBREAKABLE_TERMS`, Bildmaße `LANDSCAPE_*`/`PORTRAIT_*`.
-- Kontextprozessor in `members.py` stellt allen Templates `password_policy`, `password_policy_text`, `visible_fields`, `profile_functions` und `visibility_choices` bereit.
+- Kontextprozessor in `members.py` stellt allen Templates `password_policy`, `password_policy_text`, `visible_fields`, `profile_functions` und `visibility_choices` bereit; der in `submissions.py` `pending_submissions()` (Zahl in der Admin-Leiste), `status_badges` und `status_labels`, dazu den Filter `editable`.
 
 ## B4 Templates und statische Dateien
 
@@ -475,26 +545,27 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | Template | Inhalt |
 | --- | --- |
 | `base.html` | Navbar („Gratis spielen“ für Gäste, sonst Nutzermenü; der Menüpunkt der geöffneten Seite bekommt per `request.endpoint` die Klasse `active` und `aria-current="page"`), Footer mit „Anmelden“, fünf AC-Formular-Modals, Lexikon-Modal |
-| `_user_menu.html` | Nutzermenü: Avatar bzw. Initialen mit Dropdown (Mein Profil, Öffentliche Ansicht, Passwort ändern, Administration für Admins, Abmelden); auf dem Handy als Block im aufgeklappten Menü |
+| `_user_menu.html` | Nutzermenü: Avatar bzw. Initialen mit Dropdown (Mein Profil, Öffentliche Ansicht, Passwort ändern, Meine Artikel und Anleitung für Mitglieder, Administration für Admins, Abmelden); auf dem Handy als Block im aufgeklappten Menü |
 | `index.html`, `consulting.html`, `academy.html`, `stories.html` | Öffentliche Seiten mit festen Abschnitten und Slots für Sektionen |
 | `archive.html` | Archiv ausrangierter fester Abschnitte (nicht verlinkt, ohne Slots) |
-| `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel inkl. „Weiterlesen“-Fenster (Text vor `##`) |
+| `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel inkl. „Weiterlesen“-Fenster (Text vor `##`); Makro `article_byline` für „von …“ unter Community-Artikeln |
+| `_correspondence.html`, `_richtext_toolbar.html` | Korrespondenz eines Artikels; Werkzeugleiste für Textfelder (Skript `static/js/richtext-toolbar.js`) |
 | `_sections_list.html` | Sektionen eines Slots |
 | `_macros.html` | Makros, u. a. `lexicon_link` für Lexikon-Verweise im Text und `todo` für sichtbare Platzhalter fehlender Inhalte (gelb markiert, `.todo-marker` in `custom.css`) |
 | `_flashes.html`, `_password_fields.html`, `_profile_form.html` | Gemeinsame Bausteine des Nutzerbereichs; die Passwortfelder zeigen den Hinweis der Richtlinie, das Profilformular teilen sich Profil, Einladung und Admin-Seiten |
 | `dashboard.html`, `add_*/edit_*.html` | Administration und Formulare für Beiträge, Sektionen, Termine; Export-/Import-Fenster |
-| `account/` | `profile.html`, `password.html`, `_nav.html` |
-| `admin/` | `users.html`, `user_new.html`, `user_detail.html`, `_password_choice.html` (Startpasswort oder Link per Mail), `invitations.html`, `settings.html` (SMTP und Passwort-Richtlinie), `manual.html` (Bedienungsanleitung, Gestaltung über `.manual` in `custom.css`), `_nav.html` (Inhalte, Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung); die Nutzerliste sortiert und filtert per Skript im Browser |
+| `account/` | `profile.html`, `password.html`, `_nav.html` (Reiter; „Meine Artikel“ und „Anleitung“ nur für Mitglieder), `articles.html` (Liste), `article_edit.html` (Entwurf/abgelehnt: Formular, Einreichen-Fenster, Vorschau), `article_view.html` (eingereicht/veröffentlicht: Lesen, Zurückziehen), `manual.html` (Anleitung) |
+| `admin/` | `users.html`, `user_new.html`, `user_detail.html`, `_password_choice.html` (Startpasswort oder Link per Mail), `invitations.html`, `settings.html` (SMTP und Passwort-Richtlinie), `manual.html` (Bedienungsanleitung, Gestaltung über `.manual` in `custom.css`), `submissions.html` und `submission_review.html` (Einreichungen), `_nav.html` (Inhalte, Einreichungen, Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung); die Nutzerliste sortiert und filtert per Skript im Browser |
 | `auth/` | `invite.html`, `password_reset_request.html`, `password_reset.html` |
 | `community/` | `index.html` (Kacheln), `detail.html`, `_profile_view.html` (Inhalt für Modal und Detailseite; liefert für Admins das Ziel des Bearbeiten-Stifts) |
-| `mail/` | `invitation.txt`, `account_created.txt`, `password_link.txt`, `password_reset.txt` (reine Textmails) |
+| `mail/` | `invitation.txt`, `account_created.txt`, `password_link.txt`, `password_reset.txt`, `article_status.txt` (Zustandswechsel eines Artikels) (reine Textmails) |
 | `error.html` | Fehlerseite für 403, 409, 410, 429 und CSRF-Fehler |
 | `lexicon.html`, `_lexicon_preview.html`, `_lexicon_entry_text.html` | Lexikonseite und -fenster |
 | `alle_ac_formulare.html` | Sammelseite **ohne Route**, wird als Datei geöffnet; bindet CSS/JS deshalb mit relativen Pfaden statt `url_for()` ein |
 
 **Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, `.termin-title`, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare, inkl. Ausblenden der doppelten AC-Titel im Modal; Formular 11 braucht eine eigene Regel) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
 
-**Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`), die Bedienungsanleitung für Mitarbeiterinnen (`Bedienungsanleitung.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
+**Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`), die Bedienungsanleitung für Mitarbeiterinnen (`Bedienungsanleitung.md`), die Anleitung für Community-Mitglieder (`Anleitung-Community.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
 
 **Nicht Teil des CMS:** `equipe-pq/` und `mensch-pflege/` sind eigenständige statische Seiten im selben Repository, die Nginx direkt ausliefert (`nginx/*.conf`).
 
@@ -506,10 +577,12 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 - **Umbenennen** von Template-Dateien nur mit `git mv`, damit die Historie erhalten bleibt.
 - **Commits** nur nach ausdrücklicher Freigabe der Nutzerin, für jede einzelne Änderung. Commit-Messages deutsch, mit kurzer Begründung im Text. Veröffentlichen (`git push` nach `git@github.com:hbetter/mdad-cms.git`, Branch `main`) erfolgt vom eigenen Terminal.
 - **Sicher bearbeiten:** Datei vor jeder Änderung frisch einlesen (sie wird oft zwischendurch von Hand geändert), Ersetzungen nur an eindeutigen Textstellen.
-- **Neue POST-Formulare** brauchen das CSRF-Feld; neue Admin-Routen den Decorator `@admin_required`, neue Mitglieder-Routen `@login_required`.
+- **Neue POST-Formulare** brauchen das CSRF-Feld; neue Admin-Routen den Decorator `@admin_required`, neue Routen für alle Konten `@login_required`, Routen nur für Mitglieder `@member_required`.
+- **Text von Mitgliedern**, der mit `|safe` ausgegeben wird, immer durch `richtext.clean()` schicken.
+- **Zustände der Artikel** nur über `submissions.change_status()` wechseln, damit Korrespondenz und E-Mail nicht fehlen.
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
 - **Tests mitziehen:** Jede neue Funktion und jede Fehlerbehebung bekommt einen Test in `tests/`; vor dem Commit laufen alle Tests (`docker compose exec web pytest -q`).
-- **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren.
+- **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren. Betrifft es Mitglieder (Profil, Artikel, Einreichen), ebenso `docs/Anleitung-Community.md`.
 
 ### Tests
 
@@ -529,6 +602,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_images.py` | Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
 | `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, HTML-Bereinigung, Kommandozeile |
 | `test_lexicon.py` | Einlesen von `content/lexicon.md`, Warnungen, Sortierung; die echte Datei muss warnungsfrei sein |
+| `test_submissions.py` | Artikel aus der Community: `richtext.clean`, Zugriff (nur eigene, keine Entwürfe für Admins), Entwurf, Einreichen, Zurückziehen, Ablehnen, erneut Einreichen, Veröffentlichen (nur mit Seite), Inhaltssperre veröffentlichter Artikel, Zurücknehmen, Korrespondenz, „bearbeitet“-Vermerk, E-Mails, Autorenzeile, öffentliche Seiten nur `published`, Konto löschen, Export, Mitglieder-Anleitung |
 | `test_manual.py` | Bedienungsanleitung: Seite und Menüeintrag, Zugriff nur für Admins, alle Inhaltsverzeichnis-Links treffen einen Anker, Markdown-Umwandlung, Maskieren von HTML und unsicheren Links |
 | `test_startup.py` | Start ohne `SECRET_KEY` bricht in Produktion ab, Entwicklungs-Schlüssel, `app.py` |
 
@@ -540,7 +614,7 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird der Anwendungscode; ausgenommen sind `tests/`, `init_db.py`, `change_pw.py`, `logos_download/`, die statischen Seiten `equipe-pq/` und `mensch-pflege/` sowie `data/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 19.12.2026: 327 Tests (Abdeckung Stand 18.12.: 99 %).
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird der Anwendungscode; ausgenommen sind `tests/`, `init_db.py`, `change_pw.py`, `migrate_article_status.py`, `logos_download/`, die statischen Seiten `equipe-pq/` und `mensch-pflege/` sowie `data/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 19.12.2026: 373 Tests, Abdeckung 98 %.
 
 ### Weitere Prüfungen nach Änderungen
 
@@ -559,7 +633,8 @@ Danach die geänderten Seiten unter http://127.0.0.1:5001 ansehen, auch in schma
 - [ ] Passwort-Richtlinie in der Portalkonfiguration festlegen.
 - [ ] Standardpasswort `pw` des Nutzers `admin` ändern.
 - [ ] Datenbank-Zugangsdaten aus `docker-compose.yml` (stehen dort im Klartext) in die `.env` verlegen.
-- [ ] Datenschutzerklärung um den Community-Bereich ergänzen: Profile, Fotos, Einladungs- und Passwortmails.
+- [ ] Datenschutzerklärung um den Community-Bereich ergänzen: Profile, Fotos, Einladungs- und Passwortmails, Artikel von Mitgliedern mit Namensnennung und Korrespondenz.
+- [ ] `migrate_article_status.py` auf Entwicklungs- und Produktionsdatenbank ausführen (siehe B2 „Schemaänderungen“).
 - [ ] Mailversand in der Portalkonfiguration einrichten und per Testmail prüfen.
 - [ ] Flask im Produktionsmodus (gunicorn) statt Debug-Modus betreiben, sobald der Server fertig ist.
 - [ ] Bei mehr als einem gunicorn-Worker den Rate-Limit-Speicher von `memory://` auf Redis umstellen.
