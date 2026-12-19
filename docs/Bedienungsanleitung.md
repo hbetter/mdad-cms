@@ -368,12 +368,30 @@ Auf der Bearbeiten-Seite kannst du:
 | **Passwort** | **„Link zum Passwortsetzen senden“** oder ein neues Passwort selbst setzen |
 | **Profil** | Alle Profilangaben ändern, dann **„Profil speichern“** |
 | **Konto löschen** | Konto, Profil und Foto endgültig löschen |
+| **Ansicht als Mitglied** | **„Als dieses Mitglied ansehen“**: das Portal so sehen, wie dieses Mitglied es sieht (siehe unten) |
 
 Grenzen:
 
 - Dein **eigenes** Konto kannst du hier nicht sperren, herabstufen oder löschen – damit sich niemand versehentlich selbst aussperrt.
 - Konten, die Beiträge, Sektionen oder Termine angelegt haben, lassen sich nicht löschen, nur **sperren**. Das gilt auch für Mitglieder mit Artikeln (auch Entwürfen).
 - Ein **gesperrtes** Konto kann sich nicht anmelden und verschwindet aus der Community.
+
+### Das Portal mit den Augen eines Mitglieds sehen
+
+Manchmal willst du wissen, was ein Mitglied genau vor sich hat – zum Beispiel, wenn es eine Frage zu seinem Profil oder zu seinen Artikeln hat.
+
+1. Gehe zu **Administration → Nutzer** und klicke auf das Mitglied.
+2. Klicke links im Kasten **„Ansicht als Mitglied“** auf **„Als dieses Mitglied ansehen“**.
+3. Du landest im Profil des Mitglieds. Über das Nutzermenü (rechts oben) erreichst du alles, was das Mitglied auch sieht: **Mein Profil**, **Meine Artikel** (auch Entwürfe), **Anleitung** und die **Community**.
+4. Oben steht ein gelber Balken **„Nur Ansicht“**. Mit **„Ansicht beenden“** kommst du zurück zur Seite des Mitglieds in der Nutzerverwaltung.
+
+Gut zu wissen:
+
+- Du kannst in dieser Ansicht **nichts ändern**. Die Speichern-Knöpfe sind ausgegraut; versuchst du es trotzdem, erscheint die Meldung „Nur Ansicht“.
+- Solange die Ansicht läuft, kommst du nicht in die Administration. Erst **„Ansicht beenden“** klicken.
+- Das Mitglied bekommt davon nichts mit.
+- Die Ansicht gibt es nur für **aktive Mitglieder**, nicht für Admins und nicht für gesperrte Konten.
+- **„Abmelden“** beendet die Ansicht ebenfalls und meldet dich ganz ab.
 
 ### Portalkonfiguration
 
@@ -563,6 +581,10 @@ Steht er unter **Einreichungen → Veröffentlicht**? Ist bei **„Anzeigen auf�
 ### Ein Mitglied möchte seinen veröffentlichten Artikel ändern.
 
 Veröffentlichte Artikel werden nicht verändert. Nimm die Veröffentlichung zurück. Danach kann das Mitglied die Einreichung zurückziehen, ändern und neu einreichen – oder du änderst den Text selbst und veröffentlichst ihn wieder.
+
+### Ich komme nicht mehr in die Administration („Für diese Seite fehlt dir die Berechtigung“).
+
+Wahrscheinlich läuft noch die **Ansicht als Mitglied** – oben steht dann der gelbe Balken „Nur Ansicht“. Klicke dort auf **„Ansicht beenden“**.
 
 ### Ein Mitglied kann sein Konto nicht löschen.
 

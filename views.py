@@ -23,6 +23,7 @@ from extensions import csrf, limiter
 import csv_transfer
 import images
 import lexicon_data
+import view_as
 
 
 # Jede Beitragkarte kann unabhängig auf mehreren dieser Seiten erscheinen
@@ -493,7 +494,9 @@ def load_user(user_id):
     # Gesperrte Konten verlieren auch eine bestehende Sitzung.
     if user is None or not user.is_active:
         return None
-    return user
+    # Admin in der Mitglieder-Ansicht: current_user ist dann das Mitglied
+    # (nur lesen, siehe view_as.py).
+    return view_as.resolve_user(user)
 
 
 @app.errorhandler(CSRFError)
@@ -1420,6 +1423,7 @@ def lexicon_preview(slug):
 @app.route("/logout", methods=["POST"])
 def logout():
     logout_user()
+    session.pop(view_as.SESSION_KEY, None)  # beendet auch die Mitglieder-Ansicht
     return redirect(url_for("index"))
 
 @app.route("/sitemap.xml")
@@ -1457,3 +1461,4 @@ import submissions  # noqa: E402
 app.register_blueprint(members.bp)
 app.register_blueprint(admin.bp)
 app.register_blueprint(submissions.bp)
+app.register_blueprint(view_as.bp)

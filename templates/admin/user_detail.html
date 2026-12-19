@@ -45,6 +45,19 @@
                 </div>
             </div>
 
+            {% if not user.is_admin and user.is_active %}
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-2">Ansicht als Mitglied</h2>
+                    <p class="small mb-3">Zeigt das Portal so, wie dieses Mitglied es sieht – Profil, Meine Artikel, Anleitung und Community. Ändern kannst du dabei nichts.</p>
+                    <form method="POST" action="{{ url_for('view_as.start', user_id=user.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-outline-secondary btn-sm"><i class="bi bi-eye me-1" aria-hidden="true"></i>Als dieses Mitglied ansehen</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-body p-4">
                     <h2 class="h5 mb-3">Konto</h2>

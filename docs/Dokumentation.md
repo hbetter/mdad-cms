@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -231,6 +231,13 @@ Unter Administration → **Nutzer** listet der Admin alle Konten und legt über 
 - **Profil** bearbeiten und **Profilfoto** hochladen oder entfernen.
 - **Passwort:** ein neues Passwort setzen (auf sicherem Weg weitergeben) oder einen Link zum Passwortsetzen per Mail schicken (14 Tage gültig).
 - **Konto löschen**, samt Profil und Foto.
+- **Als dieses Mitglied ansehen** (nur bei aktiven Mitgliedern): siehe „Ansicht als Mitglied“.
+
+### Ansicht als Mitglied (nur lesen)
+
+Mit „Als dieses Mitglied ansehen“ sieht ein Admin das Portal genau so, wie das Mitglied es sieht: Profil, Meine Artikel (auch Entwürfe), Anleitung, Nutzermenü und die Community mit den Sichtbarkeitsregeln für Mitglieder. Ein gelber Balken über jeder Seite zeigt „Nur Ansicht“ und den Namen; „Ansicht beenden“ führt zurück zur Bearbeiten-Seite des Mitglieds. Abmelden beendet die Ansicht ebenfalls.
+
+Ändern lässt sich dabei nichts: Der Server weist jede speichernde Anfrage ab (Meldung „Nur Ansicht …“), die Speichern-Knöpfe sind zusätzlich ausgegraut. Die Administration ist währenddessen gesperrt (403), weil das Portal den Admin als Mitglied behandelt. Für Admins und gesperrte Konten gibt es die Ansicht nicht; wird das Mitglied währenddessen gesperrt, gelöscht oder zum Admin, endet sie von selbst. Das Mitglied merkt davon nichts, „Letzter Login“ bleibt unverändert.
 
 Grenzen: Das eigene Konto kann ein Admin nicht sperren, herabstufen oder löschen, damit sich der letzte Admin nicht aussperrt. Konten, die Beiträge (auch Artikel-Entwürfe von Mitgliedern), Sektionen oder Termine verfasst haben, lassen sich nicht löschen, nur sperren. Einträge in der Korrespondenz bleiben beim Löschen eines Kontos mit dem gespeicherten Namen stehen (`sender_id` wird leer).
 
@@ -340,7 +347,7 @@ Zeigt `docs/Anleitung-Community.md` (umgewandelt von `manual.py` wie die Bedienu
 
 ## B1 Architektur und Betrieb
 
-Die App ist eine einzelne Flask-Anwendung mit drei Blueprints, PostgreSQL 15 als Datenbank und Nginx als vorgeschaltetem Webserver; alles läuft per Docker Compose.
+Die App ist eine einzelne Flask-Anwendung mit vier Blueprints, PostgreSQL 15 als Datenbank und Nginx als vorgeschaltetem Webserver; alles läuft per Docker Compose.
 
 &#91;embedded content: Architektur von mdad-cms · Nginx, Flask-App mit drei Modulen, Datenablagen\]
 
@@ -355,6 +362,7 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 | `members.py` | Blueprint `members`: eigenes Profil, Foto, Passwort, Einladung annehmen, Passwort vergessen, Community |
 | `admin.py` | Blueprint `admin` (Präfix `/admin`): Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung |
 | `submissions.py` | Blueprint `submissions`: Artikel der Mitglieder (`/account/articles…`) und deren Prüfung durch Admins (`/admin/submissions…`), Zustandswechsel, Korrespondenz, Benachrichtigungen (A7) |
+| `view_as.py` | Blueprint `view_as`: Ansicht als Mitglied für Admins (A5), nur lesend |
 | `richtext.py` | `clean()`: lässt in Texten von Mitgliedern nur erlaubte Tags durch (stdlib `html.parser`, kein Zusatzpaket) |
 | `migrate_article_status.py` | einmalige Schemaänderung für A7 (siehe B2 „Schemaänderungen“) |
 | `auth.py` | Decorators `admin_required` und `member_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
@@ -475,6 +483,8 @@ Jede Route hat genau eine von vier Schutzstufen: öffentlich, `login_required` (
 | `/admin/users`, `/admin/users/new` | GET, POST | Admin | `admin.users`, `admin.user_new` |
 | `/admin/users/<id>` (Formular-`action`: `profile`, `account`, `password`, `send_link`) | GET, POST | Admin | `admin.user_detail` |
 | `/admin/users/<id>/photo`, `/admin/users/<id>/photo/delete`, `/admin/users/<id>/delete` | POST | Admin | `admin.py` |
+| `/admin/users/<id>/view-as` | POST | Admin, Ziel aktives Mitglied | `view_as.start` |
+| `/view-as/stop` | POST | – | `view_as.stop` |
 | `/admin/invitations`, `/admin/invitations/<id>/revoke` | GET, POST | Admin | `admin.py` |
 | `/admin/settings`, `/admin/settings/test-mail` | GET, POST | Admin | `admin.py` |
 | `/admin/manual` | GET | Admin | `admin.manual` (Funktion `manual_page`) |
@@ -491,6 +501,7 @@ Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach
 - **Direkt angelegte Konten mit Link** bekommen bis zum Setzen ein unbekanntes Zufallspasswort.
 - **SMTP-Passwort:** Fernet-verschlüsselt, Schlüssel per SHA-256 aus dem `SECRET_KEY` abgeleitet.
 - **Gesperrte Konten:** `load_user` liefert für `is_active = False` nichts zurück; eine laufende Sitzung endet damit beim nächsten Aufruf.
+- **Ansicht als Mitglied (`view_as.py`):** In der Sitzung steht `view_as_user_id`. `load_user` gibt den geladenen Nutzer an `view_as.resolve_user()`: Ist er Admin und das Ziel ein aktives Mitglied, wird `current_user` für den Request das Mitglied, der echte Admin steht in `g.view_as_admin` (Template-Funktion `view_as_admin()`). Sonst wird der Sitzungseintrag gelöscht. Der Hook `block_changes` (`before_app_request`) lässt in diesem Modus nur GET/HEAD/OPTIONS sowie `view_as.stop` und `logout` durch und leitet alles andere mit Meldung nach `/account/profile` um, bevor eine View läuft. Dass `base.html` die Absende-Knöpfe per Skript deaktiviert (Formulare mit Klasse `view-as-allowed` ausgenommen), ist nur Bedienhilfe. `logout` löscht den Eintrag mit. Neue GET-Routen dürfen deshalb nie etwas speichern.
 - **Profilfotos:** Pillow liest das Bild, dreht es nach EXIF, schneidet es auf 600 × 600 px (Ausschnitt leicht oberhalb der Mitte) und speichert es neu als WebP mit zufälligem Namen. Dabei fallen EXIF-Daten wie GPS-Koordinaten weg.
 - **CSV-Export** enthält die bcrypt-Hashes aller Nutzer; das ZIP ist entsprechend zu schützen. Beiträge exportiert er nur, wenn sie veröffentlicht sind (Entwürfe und Einreichungen der Mitglieder würden beim Import sonst zu Admin-Beiträgen); beim Import gehören alle Beiträge der importierenden Admin, die Autorenzeile von Community-Artikeln geht dabei verloren.
 - **Texte von Mitgliedern:** Beitragstexte werden mit `|safe` ausgegeben. Artikeltext und Mitteilungen von Mitgliedern laufen deshalb beim Speichern durch `richtext.clean()`: erlaubt sind nur `strong`, `b`, `em`, `i`, `u`, `ul`, `ol`, `li`, `blockquote`, `br` und `a` (nur `href` mit `https://`, `http://` oder `mailto:`; bekommt `target="_blank" rel="noopener nofollow"`). Andere Tags fallen weg, `script`/`style`/`iframe` u. a. samt Inhalt, alle Attribute werden entfernt, Text wird maskiert. Im Eingabefeld macht der Filter `editable` `&amp;` usw. wieder zu Zeichen. Mitteilungen der Admins laufen ebenfalls durch `clean()`, der Artikeltext der Admins nicht.
@@ -544,7 +555,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 
 | Template | Inhalt |
 | --- | --- |
-| `base.html` | Navbar („Gratis spielen“ für Gäste, sonst Nutzermenü; der Menüpunkt der geöffneten Seite bekommt per `request.endpoint` die Klasse `active` und `aria-current="page"`), Footer mit „Anmelden“, fünf AC-Formular-Modals, Lexikon-Modal |
+| `base.html` | Hinweisbalken „Nur Ansicht“ samt „Ansicht beenden“ in der Mitglieder-Ansicht (A5), Navbar („Gratis spielen“ für Gäste, sonst Nutzermenü; der Menüpunkt der geöffneten Seite bekommt per `request.endpoint` die Klasse `active` und `aria-current="page"`), Footer mit „Anmelden“, fünf AC-Formular-Modals, Lexikon-Modal |
 | `_user_menu.html` | Nutzermenü: Avatar bzw. Initialen mit Dropdown (Mein Profil, Öffentliche Ansicht, Passwort ändern, Meine Artikel und Anleitung für Mitglieder, Administration für Admins, Abmelden); auf dem Handy als Block im aufgeklappten Menü |
 | `index.html`, `consulting.html`, `academy.html`, `stories.html` | Öffentliche Seiten mit festen Abschnitten und Slots für Sektionen |
 | `archive.html` | Archiv ausrangierter fester Abschnitte (nicht verlinkt, ohne Slots) |
@@ -602,6 +613,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_images.py` | Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
 | `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, HTML-Bereinigung, Kommandozeile |
 | `test_lexicon.py` | Einlesen von `content/lexicon.md`, Warnungen, Sortierung; die echte Datei muss warnungsfrei sein |
+| `test_view_as.py` | Ansicht als Mitglied: Mitglieder-Seiten sichtbar, Administration gesperrt, Speichern/Einreichen/Löschen abgewiesen, Beenden, Abmelden, nur Admins, nicht für Admins/gesperrte/fehlende Konten, Ende bei Sperre, Knopf nur bei aktiven Mitgliedern |
 | `test_submissions.py` | Artikel aus der Community: `richtext.clean`, Zugriff (nur eigene, keine Entwürfe für Admins), Entwurf, Einreichen, Zurückziehen, Ablehnen, erneut Einreichen, Veröffentlichen (nur mit Seite), Inhaltssperre veröffentlichter Artikel, Zurücknehmen, Korrespondenz, „bearbeitet“-Vermerk, E-Mails, Autorenzeile, öffentliche Seiten nur `published`, Konto löschen, Export, Mitglieder-Anleitung |
 | `test_manual.py` | Bedienungsanleitung: Seite und Menüeintrag, Zugriff nur für Admins, alle Inhaltsverzeichnis-Links treffen einen Anker, Markdown-Umwandlung, Maskieren von HTML und unsicheren Links |
 | `test_startup.py` | Start ohne `SECRET_KEY` bricht in Produktion ab, Entwicklungs-Schlüssel, `app.py` |

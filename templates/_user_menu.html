@@ -38,7 +38,7 @@
 {% endif %}
 {{ divider }}
 <li>
-    <form method="POST" action="{{ url_for('logout') }}" class="m-0">
+    <form method="POST" action="{{ url_for('logout') }}" class="m-0 view-as-allowed">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="{{ item_class }} user-menu-logout"><i class="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Abmelden</button>
     </form>

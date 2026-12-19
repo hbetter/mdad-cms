@@ -139,9 +139,37 @@
 
     {# Hauptbereich fuer alle Seiten (Sprungziel von "Zum Inhalt springen").
        tabindex="-1", damit der Fokus beim Sprung wirklich dorthin wechselt. #}
+    {#- Admin in der Mitglieder-Ansicht (view_as.py): Hinweisbalken mit
+        "Ansicht beenden". Absende-Knoepfe aller anderen Formulare werden
+        ausgegraut; gesperrt sind Aenderungen ohnehin auf dem Server. -#}
+    {% set viewing_admin = view_as_admin() %}
+    {% if viewing_admin %}
+    <div class="view-as-bar bg-warning-subtle border-bottom border-warning py-2" role="status">
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span><i class="bi bi-eye me-1" aria-hidden="true"></i><strong>Nur Ansicht:</strong>
+                Du siehst das Portal so, wie <strong>{{ current_user.profile.name if current_user.profile else current_user.email }}</strong> es sieht. Ändern kannst du hier nichts.</span>
+            <form method="POST" action="{{ url_for('view_as.stop') }}" class="m-0 view-as-allowed">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-dark"><i class="bi bi-x-lg me-1" aria-hidden="true"></i>Ansicht beenden</button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
     <main id="main" tabindex="-1">
     {% block content %}{% endblock %}
     </main>
+    {% if viewing_admin %}
+    <script>
+        document.querySelectorAll("form").forEach(function (form) {
+            if (form.classList.contains("view-as-allowed") || (form.getAttribute("method") || "get").toLowerCase() !== "post") { return; }
+            form.querySelectorAll("button[type=submit], button:not([type]), input[type=submit]").forEach(function (button) {
+                button.disabled = true;
+                button.title = "Nur Ansicht – Änderungen sind gesperrt";
+            });
+        });
+    </script>
+    {% endif %}
 
     <footer class="site-footer pt-5 pb-4" id="contact">
         <div class="container">
