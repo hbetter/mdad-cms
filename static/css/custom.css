@@ -2028,8 +2028,9 @@ h1, h2, h3, h4, h5, h6,
 
 
 /* Bedienungsanleitung in der Administration (/admin/manual, Inhalt aus
-   docs/Bedienungsanleitung.md). Nutzt die ganze Breite des Containers;
-   Sprungziele rutschen nicht unter die feste Navigationsleiste. */
+   docs/Bedienungsanleitung.md). Breite regelt das Template (zentrierte
+   Spalte col-lg-9); Sprungziele rutschen nicht unter die feste
+   Navigationsleiste. */
 .manual h1 {
     font-size: 1.75rem;
     margin-bottom: 1rem;
