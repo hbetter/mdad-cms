@@ -173,11 +173,9 @@ Die Bilder werden beim Hochladen automatisch verkleinert. Du musst sie vorher ni
 
 ### Beitrag bearbeiten
 
-- **Nur die Platzierung ändern** (Seiten, Reihenfolge, Breite, Banner): auf die **Kachel** klicken. Im Fenster siehst du unter **„Vergebene Ordnungsnummern“** auch, welche Reihenfolge-Zahlen schon vergeben sind. Mit **„Speichern“** übernehmen.
+- **Nur die Platzierung ändern** (Seiten, Reihenfolge, Breite, Banner): auf die **Kachel** klicken. Im Fenster siehst du unter **„Vergebene Reihenfolgen“** auch, welche Zahlen schon vergeben sind. Mit **„Speichern“** übernehmen.
 - **Alles ändern** (Text, Bild …): unten an der Kachel auf **„Bearbeiten“** klicken, oder im Fenster auf **„Beitrag vollständig bearbeiten“**.
 - Ein vorhandenes Bild ersetzt du über **„Neues Bild hochladen“**, entfernen kannst du es mit **„Aktuelles Bild löschen“**.
-
-> „Reihenfolge“ im Formular und „Ordnungsnummer“ im Schnellfenster meinen dasselbe.
 
 ### Beitrag löschen
 

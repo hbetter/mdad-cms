@@ -90,7 +90,7 @@ Ein Beitrag ist eine Kachel im Raster einer Seite; er kann gleichzeitig auf mehr
 - **Unscharfer Hintergrund (`blur`):** Foto vollständig vor einer unscharfen Fassung desselben Bildes, für Hochkant- und quadratische Fotos.
 - **Automatisch (Standard):** Logo oder Grafik (Transparenz, einfarbiger Rand, wenige Farben oder Dateiname mit „logo“, „award“, „preis“) → `contain`; Foto, das beim Zuschneiden mehr als 40 % verlöre → `blur`; sonst `cover`.
 
-**Bearbeiten und löschen:** Kachel anklicken für die schnelle Platzierung, oder über das Bearbeiten-Formular alle Felder ändern. Beim Löschen wird auch das Bild aus `data/uploads` entfernt.
+**Bearbeiten und löschen:** Kachel anklicken für die schnelle Platzierung (Seiten, Banner, Reihenfolge, Breite; darunter die Liste „Vergebene Reihenfolgen“ aller Beiträge), oder über das Bearbeiten-Formular alle Felder ändern. Die Kacheln in der Administration zeigen die Zahl als „Reihenfolge: N“. Die Oberfläche sagt überall „Reihenfolge“ (bis Dezember 2026 im Schnellfenster und auf den Kacheln „Ordnungsnummer“); im Code heißt das Feld `order_number`. Beim Löschen wird auch das Bild aus `data/uploads` entfernt.
 
 **Zustand:** Beiträge der Admins sind sofort veröffentlicht (`status = "published"`). Die öffentlichen Seiten und der Banner zeigen nur veröffentlichte Beiträge; Entwürfe und Einreichungen von Mitgliedern (A7) erscheinen dort nie, auch wenn Seiten-Häkchen gesetzt sind.
 

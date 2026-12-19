@@ -111,7 +111,7 @@ def test_dashboard_lists_own_articles(app, admin_client, admin_id):
     foreign_id = create_article(app, other, title="Fremder Beitrag")
     html = admin_client.get("/dashboard").get_data(as_text=True)
     assert f"/edit-article/{own_id}" in html
-    # Fremde Beitraege erscheinen nur in der Uebersicht der Ordnungsnummern,
+    # Fremde Beitraege erscheinen nur in der Uebersicht der Reihenfolgen,
     # ohne Bearbeiten-Link
     assert "Fremder Beitrag" in html
     assert f"/edit-article/{foreign_id}" not in html

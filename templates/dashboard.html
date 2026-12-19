@@ -89,7 +89,7 @@
                         <small class="text-muted text-end">
                             ID: {{ item.id }}<br>
                             {% if item.order_number and item.order_number != 0 %}
-                                Ordnungsnummer: {{ item.order_number }}<br>
+                                Reihenfolge: {{ item.order_number }}<br>
                             {% endif %}
                             {{ item.updated_at|datetimeformat }}
                         </small>
@@ -171,7 +171,7 @@
                             </div>
                             <div class="row g-2">
                                 <div class="col-md-6" id="order-number-wrapper-{{ item.id }}">
-                                    <label class="form-label fw-bold mb-1">Ordnungsnummer</label>
+                                    <label class="form-label fw-bold mb-1">Reihenfolge</label>
                                     <input
                                         type="number"
                                         name="order_number"
@@ -195,7 +195,7 @@
                                     </select>
                                 </div>
                                 <div class="mt-3">
-                                    <label class="form-label fw-bold mb-2">Vergebene Ordnungsnummern</label>
+                                    <label class="form-label fw-bold mb-2">Vergebene Reihenfolgen</label>
 
                                     <div class="small text-muted mb-2">
                                         Bereits verwendete Reihenfolgen:

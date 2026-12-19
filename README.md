@@ -155,7 +155,7 @@ Regeln beim Import:
 - Alles oder nichts: Enthält eine Zeile einen Fehler, wird nichts gespeichert; die Fehlermeldungen nennen Datei und Zeile.
 - Pflichtspalten: `title` und `body` bei Beiträgen und Sektionen; `title`, `category`, `starts_at`, `ends_at` und `location` bei Terminen. Alle übrigen Spalten dürfen fehlen. Fehlt eine der drei Dateien, wird sie übersprungen.
 - `category` ist einer der internen Werte `webinar`, `inhouse`, `certification`, `trial`.
-- Ordnungsnummern von Beiträgen werden in 10er-Schritten neu vergeben (10, 20, 30, …), damit dazwischen Platz für spätere Beiträge bleibt. Die Reihenfolge folgt der `order_number` in der CSV (bei Gleichstand der Zeilenreihenfolge); importierte Beiträge werden hinter die vorhandenen gestellt.
+- Reihenfolgenummern von Beiträgen werden in 10er-Schritten neu vergeben (10, 20, 30, …), damit dazwischen Platz für spätere Beiträge bleibt. Die Reihenfolge folgt der `order_number` in der CSV (bei Gleichstand der Zeilenreihenfolge); importierte Beiträge werden hinter die vorhandenen gestellt.
 - Höchstens ein Beitrag darf `is_banner = 1` haben, und nur wenn noch kein Banner existiert.
 - Sektionen werden über `slot_index_*`/`slot_position_*` in die Slots eingereiht. Sektionen, die schon im selben Slot stehen, bleiben davor.
 - Texte werden bereinigt: Im Inhalt (`body`) werden `<p>`, `<br>`, `<div>`, Überschriften und Listen durch Zeilenumbrüche ersetzt (Listenpunkte als „•“), alle übrigen Tags entfernt. Erhalten bleiben nur Fett (`<strong>`), Kursiv (`<em>`) und Links (`<a href>`). Titel, Untertitel, Kicker, Beschreibung und Ort werden zu reinem Text. Das `##` für den Anreißer steht danach in einer eigenen Zeile.

@@ -42,7 +42,7 @@ ENCODING = "utf-8-sig"
 DATETIME_FORMAT = "%Y-%m-%d %H:%M"
 
 ARTICLE_FILE = "articles.csv"
-ORDER_STEP = 10  # Abstand der Ordnungsnummern beim Import
+ORDER_STEP = 10  # Abstand der Reihenfolgenummern beim Import
 SECTION_FILE = "sections.csv"
 EVENT_FILE = "events.csv"
 USER_FILE = "users.csv"
@@ -741,7 +741,7 @@ def import_from_dir(source_dir, user):
 
     now = datetime.now(timezone.utc)
 
-    # Ordnungsnummern beim Import in 10er-Schritten neu vergeben (10, 20, 30, ...),
+    # Reihenfolgenummern beim Import in 10er-Schritten neu vergeben (10, 20, 30, ...),
     # damit spaeter Beitraege dazwischen eingeordnet werden koennen. Die
     # Reihenfolge ergibt sich aus der order_number der CSV, bei Gleichstand
     # aus der Zeilenreihenfolge. Importierte Beitraege kommen hinter die
