@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`.
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -48,12 +48,13 @@ Die Anmeldung läuft für alle über `/login`; danach landen Admins in der Admin
 
 Auf dem Handy steht das Nutzermenü als eigener Block im aufgeklappten Hauptmenü.
 
-**Die Administration** hat oben die Reiter Inhalte, Nutzer, Einladungen und Portalkonfiguration. Unter „Inhalte“ gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Jeder Reiter hat einen eigenen Button zum Hinzufügen; daneben stehen **Export** und **Import**.
+**Die Administration** hat oben die Reiter Inhalte, Nutzer, Einladungen, Portalkonfiguration und Bedienungsanleitung. Unter „Inhalte“ gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Jeder Reiter hat einen eigenen Button zum Hinzufügen; daneben stehen **Export** und **Import**.
 
 - Der zuletzt gewählte Reiter wird gemerkt und lässt sich direkt verlinken: `/dashboard#articles`, `#events`, `#sections`.
 - Ein Klick auf eine Kachel öffnet ein Schnellbearbeitungs-Fenster für die Platzierung auf den öffentlichen Seiten (Tickboxen, Reihenfolge, Slot).
 - Die Administration zeigt nur die Einträge, die der angemeldete Admin selbst angelegt hat. Export und öffentliche Seiten umfassen dagegen alle Einträge.
-- Über die Leiste oben (Inhalte · Nutzer · Einladungen · Portalkonfiguration) erreicht der Admin außerdem **Nutzer**, **Einladungen** und **Portalkonfiguration** (siehe A5).
+- Über die Leiste oben (Inhalte · Nutzer · Einladungen · Portalkonfiguration · Bedienungsanleitung) erreicht der Admin außerdem **Nutzer**, **Einladungen** und **Portalkonfiguration** (siehe A5) sowie die **Bedienungsanleitung**.
+- **Bedienungsanleitung** (`/admin/manual`, nur Admins): zeigt `docs/Bedienungsanleitung.md` als Seite an, mit anklickbarem Inhaltsverzeichnis. Änderungen an der Datei sind nach dem Speichern sofort sichtbar (bei Produktion nach dem Neubau des Containers, weil `docs/` ins Image kopiert wird). Beim Drucken blendet die Seite Navigationsleiste, Admin-Leiste und Fußzeile aus.
 
 Mitglieder haben keinen Zugang zur Administration; sie erhalten dort die Fehlerseite 403.
 
@@ -302,7 +303,7 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 | `app.py` | Startpunkt, importiert `app` aus `views.py` |
 | `views.py` | Konfiguration, öffentliche Seiten, Administrations-Routen, Bild-Upload, Jinja-Filter, Konstanten; registriert die Blueprints |
 | `members.py` | Blueprint `members`: eigenes Profil, Foto, Passwort, Einladung annehmen, Passwort vergessen, Community |
-| `admin.py` | Blueprint `admin` (Präfix `/admin`): Nutzer, Einladungen, Portalkonfiguration |
+| `admin.py` | Blueprint `admin` (Präfix `/admin`): Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung |
 | `auth.py` | Decorator `admin_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
 | `extensions.py` | `CSRFProtect` und `Limiter`, getrennt angelegt, damit die Blueprints sie ohne Zirkelimport nutzen |
 | `mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
@@ -310,6 +311,7 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 | `images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit` |
 | `csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
 | `lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
+| `manual.py` | wandelt `docs/Bedienungsanleitung.md` in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python manual.py` |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 
@@ -408,6 +410,7 @@ Jede Route hat genau eine von drei Schutzstufen: öffentlich, `login_required` (
 | `/admin/users/<id>/photo`, `/admin/users/<id>/photo/delete`, `/admin/users/<id>/delete` | POST | Admin | `admin.py` |
 | `/admin/invitations`, `/admin/invitations/<id>/revoke` | GET, POST | Admin | `admin.py` |
 | `/admin/settings`, `/admin/settings/test-mail` | GET, POST | Admin | `admin.py` |
+| `/admin/manual` | GET | Admin | `admin.manual` (Funktion `manual_page`) |
 
 Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach `/account/profile`.
 
@@ -481,7 +484,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `_flashes.html`, `_password_fields.html`, `_profile_form.html` | Gemeinsame Bausteine des Nutzerbereichs; die Passwortfelder zeigen den Hinweis der Richtlinie, das Profilformular teilen sich Profil, Einladung und Admin-Seiten |
 | `dashboard.html`, `add_*/edit_*.html` | Administration und Formulare für Beiträge, Sektionen, Termine; Export-/Import-Fenster |
 | `account/` | `profile.html`, `password.html`, `_nav.html` |
-| `admin/` | `users.html`, `user_new.html`, `user_detail.html`, `_password_choice.html` (Startpasswort oder Link per Mail), `invitations.html`, `settings.html` (SMTP und Passwort-Richtlinie), `_nav.html` (Inhalte, Nutzer, Einladungen, Portalkonfiguration); die Nutzerliste sortiert und filtert per Skript im Browser |
+| `admin/` | `users.html`, `user_new.html`, `user_detail.html`, `_password_choice.html` (Startpasswort oder Link per Mail), `invitations.html`, `settings.html` (SMTP und Passwort-Richtlinie), `manual.html` (Bedienungsanleitung, Gestaltung über `.manual` in `custom.css`), `_nav.html` (Inhalte, Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung); die Nutzerliste sortiert und filtert per Skript im Browser |
 | `auth/` | `invite.html`, `password_reset_request.html`, `password_reset.html` |
 | `community/` | `index.html` (Kacheln), `detail.html`, `_profile_view.html` (Inhalt für Modal und Detailseite; liefert für Admins das Ziel des Bearbeiten-Stifts) |
 | `mail/` | `invitation.txt`, `account_created.txt`, `password_link.txt`, `password_reset.txt` (reine Textmails) |
@@ -526,6 +529,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_images.py` | Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
 | `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, HTML-Bereinigung, Kommandozeile |
 | `test_lexicon.py` | Einlesen von `content/lexicon.md`, Warnungen, Sortierung; die echte Datei muss warnungsfrei sein |
+| `test_manual.py` | Bedienungsanleitung: Seite und Menüeintrag, Zugriff nur für Admins, alle Inhaltsverzeichnis-Links treffen einen Anker, Markdown-Umwandlung, Maskieren von HTML und unsicheren Links |
 | `test_startup.py` | Start ohne `SECRET_KEY` bricht in Produktion ab, Entwicklungs-Schlüssel, `app.py` |
 
 ```bash
@@ -536,7 +540,7 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird der Anwendungscode; ausgenommen sind `tests/`, `init_db.py`, `change_pw.py`, `logos_download/`, die statischen Seiten `equipe-pq/` und `mensch-pflege/` sowie `data/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 18.12.2026: 320 Tests, 99 % Abdeckung.
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird der Anwendungscode; ausgenommen sind `tests/`, `init_db.py`, `change_pw.py`, `logos_download/`, die statischen Seiten `equipe-pq/` und `mensch-pflege/` sowie `data/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 19.12.2026: 327 Tests (Abdeckung Stand 18.12.: 99 %).
 
 ### Weitere Prüfungen nach Änderungen
 

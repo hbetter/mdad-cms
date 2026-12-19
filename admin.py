@@ -9,6 +9,7 @@ from flask_bcrypt import generate_password_hash
 from flask_login import current_user
 
 import mailer
+import manual
 from auth import (
     CHARACTER_RULES, SPECIAL_CHARACTERS_HINT, admin_required, password_problem,
 )
@@ -396,3 +397,13 @@ def send_test_mail():
     else:
         flash(f"Testmail an {to} verschickt.", "success")
     return redirect(url_for("admin.settings"))
+
+
+# ---------------------------------------------------------------------------
+# Bedienungsanleitung (docs/Bedienungsanleitung.md)
+# ---------------------------------------------------------------------------
+
+@bp.route("/manual", endpoint="manual")
+@admin_required
+def manual_page():
+    return render_template("admin/manual.html", manual_html=manual.manual_html())

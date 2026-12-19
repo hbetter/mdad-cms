@@ -2,7 +2,9 @@
 
 Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.de änderst, Termine einträgst und dein Profil pflegst. Du brauchst dafür keine Programmierkenntnisse.
 
-Stand: 15.12.2026
+Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
+
+Stand: 19.12.2026
 
 ---
 
@@ -85,12 +87,13 @@ Wenn du angemeldet bist, siehst du oben rechts dein Profilbild oder deine Initia
 
 ## 3. Die Administration im Überblick
 
-Oben findest du eine Leiste mit vier Bereichen:
+Oben findest du eine Leiste mit fünf Bereichen:
 
 - **Inhalte** – Beiträge, Termine und Sektionen der Website
 - **Nutzer** – alle Konten (siehe Kapitel 7)
 - **Einladungen** – neue Mitglieder einladen (siehe Kapitel 7)
 - **Portalkonfiguration** – technische Einstellungen wie E-Mail-Versand. **Bitte nur nach Absprache ändern.**
+- **Bedienungsanleitung** – diese Anleitung
 
 Unter **Inhalte** gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Daneben stehen die Buttons **Export** und **Import** (siehe Kapitel 9).
 
@@ -444,36 +447,46 @@ Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die
 
 ## 11. Häufige Fragen und Probleme
 
-**Ich habe gespeichert, sehe die Änderung aber nicht.**
+### Ich habe gespeichert, sehe die Änderung aber nicht.
+
 Seite im Browser neu laden (Mac: `Cmd + Shift + R`, Windows: `Strg + F5`). Prüfe außerdem, ob bei „Anzeigen auf“ die richtige Seite angekreuzt ist.
 
-**Mein Beitrag steht an der falschen Stelle.**
+### Mein Beitrag steht an der falschen Stelle.
+
 Die Zahl bei **Reihenfolge** prüfen: kleinere Zahlen stehen weiter vorne. Im Schnellfenster (Klick auf die Kachel) siehst du alle vergebenen Nummern.
 
-**Ich kann keinen Banner setzen.**
+### Ich kann keinen Banner setzen.
+
 Es gibt schon einen. Erst beim alten Banner das Häkchen entfernen, dann beim neuen setzen.
 
-**Mein Termin erscheint nicht auf der Website.**
+### Mein Termin erscheint nicht auf der Website.
+
 - Ist die **Kategorie** richtig? Nur „Spiele Event“ und „Spiele Coach Zertifizierung“ erscheinen öffentlich.
 - Liegt das **Enddatum** in der Vergangenheit?
 - Auf der Startseite stehen nur die **nächsten drei** Termine einer Kategorie.
 
-**Ich sehe in der Administration die Einträge meiner Kollegin nicht.**
+### Ich sehe in der Administration die Einträge meiner Kollegin nicht.
+
 Das ist so gewollt: Jede sieht nur ihre eigenen Einträge.
 
-**Das Bild sieht in der Kachel komisch aus (abgeschnitten oder zu klein).**
+### Das Bild sieht in der Kachel komisch aus (abgeschnitten oder zu klein).
+
 Beitrag bearbeiten und eine andere **Bilddarstellung** wählen (siehe Kapitel 4). Ein neues Hochladen ist nicht nötig.
 
-**Ich bekomme die Meldung „Zu viele Versuche“.**
+### Ich bekomme die Meldung „Zu viele Versuche“.
+
 Ein paar Minuten warten und erneut versuchen.
 
-**Ein Mitglied erscheint nicht in der Community.**
+### Ein Mitglied erscheint nicht in der Community.
+
 Hat es ein **Profilfoto**? Ist das Konto **aktiv** (nicht gesperrt)?
 
-**Die Einladung ist abgelaufen.**
+### Die Einladung ist abgelaufen.
+
 Unter **Einladungen** einfach eine neue an dieselbe Adresse schicken.
 
-**Ich habe aus Versehen etwas gelöscht.**
+### Ich habe aus Versehen etwas gelöscht.
+
 Gelöschte Einträge lassen sich nicht selbst wiederherstellen. Bitte sofort Bescheid geben – eventuell gibt es eine Sicherung.
 
 ---

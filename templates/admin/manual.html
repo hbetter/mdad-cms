@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Bedienungsanleitung – Administration{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{# Inhalt aus docs/Bedienungsanleitung.md, umgewandelt in manual.py #}
+{% block content %}
+<div class="container py-3">
+    {% include "admin/_nav.html" %}
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-lg-5 manual">
+            {{ manual_html|safe }}
+        </div>
+    </div>
+</div>
+{% endblock %}

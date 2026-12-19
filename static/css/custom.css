@@ -2026,3 +2026,68 @@ h1, h2, h3, h4, h5, h6,
     color: var(--sm-maroon);
 }
 
+
+/* Bedienungsanleitung in der Administration (/admin/manual, Inhalt aus
+   docs/Bedienungsanleitung.md). Nutzt die ganze Breite des Containers;
+   Sprungziele rutschen nicht unter die feste Navigationsleiste. */
+.manual h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+.manual h2 {
+    font-size: 1.4rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--sm-maroon);
+}
+.manual h3 {
+    font-size: 1.1rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+}
+.manual h1,
+.manual h2,
+.manual h3 {
+    scroll-margin-top: 7rem;
+}
+.manual hr {
+    margin: 2rem 0;
+}
+.manual table {
+    font-size: 0.95rem;
+}
+.manual th {
+    background: #f6f3f3;
+}
+.manual li {
+    margin-bottom: 0.25rem;
+}
+.manual code {
+    color: inherit;
+    background: #f1eded;
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+}
+.manual pre {
+    background: #f6f3f3;
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+.manual pre code {
+    background: none;
+    padding: 0;
+}
+.manual .manual-note {
+    border-left: 4px solid var(--sm-maroon);
+    background: #fbf7f7;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+}
+.manual .manual-note p {
+    margin: 0;
+}
+@media print {
+    .navbar, .admin-nav, footer, .ticker {
+        display: none !important;
+    }
+}
