@@ -4,7 +4,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.
 
 Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
 
-Stand: 19.12.2026
+Stand: 23.12.2026
 
 ---
 
@@ -194,11 +194,11 @@ Termine erscheinen automatisch an den passenden Stellen der Website. Du trägst 
 | Kategorie | Wo sie auf der Website erscheinen |
 | --- | --- |
 | **Spiele Event** | Startseite, Angebotskachel „Kostenfreie Teilnahme an einem Spiele Event“ (Link „Nächste Termine“) |
-| **Spiele Coach Zertifizierung** | Startseite, Angebotskachel „Werde Spiele Coach“ **und** Akademie-Seite im Abschnitt „Termine & Preise“ |
+| **Spiele Coach Zertifizierung** | Startseite, Angebotskachel „Werde Spiele Coach“ **und** Akademie-Seite im Kopfbereich unter „Nächste Termine“ |
 | **Webinar** | derzeit nur in der Administration |
 | **Probe Spielraum** | derzeit nur in der Administration |
 
-Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Startseite die nächsten drei, auf der Akademie-Seite die nächsten sechs. Gibt es keinen, steht dort „Neue Termine folgen in Kürze“.
+Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Startseite die nächsten drei, auf der Akademie-Seite alle. Gibt es keinen, steht dort „Neue Termine folgen in Kürze“.
 
 ### Neuen Termin anlegen
 
@@ -262,18 +262,15 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | Für Personal- und Gesundheitsverantwortliche | Slot 4 |
 | Kostenfreie Angebote | Slot 5 |
 
-**Akademie** – 8 Slots:
+**Akademie** – 5 Slots:
 
 | Fester Abschnitt | danach |
 | --- | --- |
-| Kopfbereich „Werde zertifizierter Spiele Coach“ | Slot 1 |
-| Für wen ist das? | Slot 2 |
-| Termine & Preise | Slot 3 |
-| Trainerin | Slot 4 |
-| Einsatzmöglichkeiten | Slot 5 |
-| Wissenschaftlich fundiert | Slot 6 |
-| FAQ | Slot 7 |
-| Stimmen aus der Praxis | Slot 8 |
+| Kopfbereich „Werde Spiele Coach“ | Slot 1 |
+| Dein Booster im Veränderungsprozess | Slot 2 |
+| Spielen macht den Unterschied | Slot 3 |
+| Stimmen aus der Qualifizierung | Slot 4 |
+| Qualifizierung und Zertifizierung | Slot 5 |
 
 > Werden feste Abschnitte einer Seite umgebaut, können sich diese Nummern verschieben. Bereits eingeschobene Sektionen stehen dann eventuell an einer anderen Stelle. Nach einem Umbau bitte die eigenen Sektionen auf der Website kontrollieren.
 
@@ -522,7 +519,7 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
-- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Für wen ist das?“, FAQ) und ihre Texte
+- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Qualifizierung“) und ihre Texte
 - die **Navigation** und den **Fußbereich**
 - die **Twiggy-Animation** und die **Videos** auf der Startseite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon)

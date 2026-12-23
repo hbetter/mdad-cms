@@ -373,7 +373,7 @@ def eventdaterange(item):
 PAGE_SLOT_COUNT = {
     "index": 9,
     "consulting": 5,
-    "academy": 8,
+    "academy": 5,
 }
 
 PAGE_LABELS = {"index": "Indexseite", "consulting": "Beratung", "academy": "Akademie"}
@@ -524,9 +524,9 @@ def home_for(user):
 
 def upcoming_events_by_category(limit=3):
     # Naechste (noch nicht beendete) Termine je Kategorie, chronologisch und
-    # hoechstens `limit` pro Kategorie, ohne Filterung nach user_id (die
+    # hoechstens `limit` pro Kategorie (None = alle), ohne Filterung nach user_id (die
     # Seiten sind oeffentlich). Genutzt von der Angebotsuebersicht der
-    # Indexseite und der Sektion "Termine" der Akademie-Seite, damit
+    # Indexseite und dem Kopfbereich der Akademie-Seite, damit
     # Termine nur in der Administration gepflegt werden. Gespeichert wird in
     # UTC ohne Zeitzonenangabe, daher "naive" UTC-Zeit vergleichen.
     now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -539,7 +539,7 @@ def upcoming_events_by_category(limit=3):
     upcoming = {}
     for event in events:
         bucket = upcoming.setdefault(event.category, [])
-        if len(bucket) < limit:
+        if limit is None or len(bucket) < limit:
             bucket.append(event)
     return upcoming
 
@@ -608,9 +608,9 @@ def academy():
         .all()
     )
     sections_in_slot = sections_by_slot("academy")
-    # Termine der Spiele Coach Qualifizierung (Kategorie "certification")
-    # fuer die Sektion "Termine" und das Course-Schema im Kopf der Seite.
-    certification_events = upcoming_events_by_category(limit=6).get("certification", [])
+    # Alle kommenden Termine der Spiele Coach Qualifizierung (Kategorie
+    # "certification") fuer den Kopfbereich und das Course-Schema der Seite.
+    certification_events = upcoming_events_by_category(limit=None).get("certification", [])
     return render_template(
         "academy.html",
         articles=articles,

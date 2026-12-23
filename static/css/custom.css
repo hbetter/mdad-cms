@@ -1272,8 +1272,8 @@ body.hide-dev-labels .dev-label {
     }
 }
 
-/* Schmale Smartphones: kleineres Logo, damit Logo, Call-to-Action (bis
-   "Spiele Coach werden") und Menue-Icon in eine Zeile passen. */
+/* Schmale Smartphones: kleineres Logo, damit Logo, Call-to-Action
+   ("Gratis spielen") und Menue-Icon in eine Zeile passen. */
 @media (max-width: 399.98px) {
     .navbar-logo {
         height: 40px;
@@ -2119,3 +2119,112 @@ h1, h2, h3, h4, h5, h6,
 /* Vorschau fuer Mitglieder: Breite einer normalen Kachel, unabhaengig von
    der (noch nicht festgelegten) Breite des Beitrags */
 .article-preview-narrow > [class*="col-"] { flex: 0 0 auto; width: 100%; max-width: 24rem; }
+
+/* =========================================================
+   Akademie-Seite (Neuaufbau Dezember 2026)
+   ========================================================= */
+
+/* Terminliste im Kopfbereich */
+.date-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.date-list li {
+    display: flex;
+    gap: .75rem;
+    padding: .75rem 0;
+    border-top: 1px solid var(--sm-line);
+}
+
+.date-list li:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.date-list li:last-child {
+    padding-bottom: 0;
+}
+
+.date-list li > i {
+    color: var(--sm-purple);
+    font-size: 1.15rem;
+}
+
+.date-list-date {
+    color: var(--sm-maroon);
+    font-weight: 700;
+}
+
+/* Vertrauensleiste unter dem Kopfbereich: vier Angaben nebeneinander,
+   unter 992 px zwei je Zeile */
+.trust-strip {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 2.5rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--sm-line);
+    text-align: center;
+}
+
+.trust-strip li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+@media (min-width: 992px) {
+    .trust-strip {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.testimonial-name {
+    color: var(--sm-dark);
+}
+
+/* Lernweg: drei nummerierte Schritte nebeneinander, unter 992 px
+   untereinander */
+.learning-path {
+    list-style: none;
+    counter-reset: learning-step;
+    display: grid;
+    gap: 1rem;
+    padding-left: 0;
+}
+
+.learning-path li {
+    counter-increment: learning-step;
+    padding: 1.5rem;
+    background: var(--sm-bg-nested);
+    border: 1px solid var(--sm-line);
+    border-top: 4px solid var(--sm-maroon);
+    border-radius: .75rem;
+}
+
+.learning-path li::before {
+    content: counter(learning-step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: .9rem;
+    border-radius: 50%;
+    background: var(--sm-purple);
+    color: #fff;
+    font-weight: 800;
+}
+
+.learning-path-phase {
+    color: var(--sm-maroon);
+}
+
+@media (min-width: 992px) {
+    .learning-path {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

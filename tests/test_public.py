@@ -90,6 +90,47 @@ def test_upcoming_events_on_index_and_academy(app, client, admin_id):
     assert "Kommende Zertifizierung" in academy
 
 
+def test_academy_lists_all_upcoming_certifications(app, client, admin_id):
+    # Der Kopfbereich zeigt alle kommenden Zertifizierungen ohne Obergrenze,
+    # aber weder vergangene noch Termine anderer Kategorien.
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    for day in range(1, 9):
+        create_event(app, admin_id, title=f"Zertifizierung {day}", category="certification",
+                     starts_at=now + timedelta(days=day), ends_at=now + timedelta(days=day, hours=1))
+    create_event(app, admin_id, title="Alte Zertifizierung", category="certification",
+                 starts_at=now - timedelta(days=3), ends_at=now - timedelta(days=2))
+    create_event(app, admin_id, title="Anderes Webinar", category="webinar")
+
+    academy = client.get("/academy").get_data(as_text=True)
+    positions = [academy.index(f"Zertifizierung {day}</h3>") for day in range(1, 9)]
+    assert positions == sorted(positions)
+    assert "Alte Zertifizierung" not in academy
+    assert "Anderes Webinar" not in academy
+
+
+def test_academy_without_certifications(client):
+    academy = client.get("/academy").get_data(as_text=True)
+    assert "Neue Termine folgen in Kürze." in academy
+    assert "TODO" not in academy
+
+
+def test_academy_chapters_and_slots_match_page(app, admin_id, client):
+    # Jeder Menueeintrag hat sein Sprungziel, und jeder Slot wird ausgegeben.
+    import re
+    import views
+    count = views.PAGE_SLOT_COUNT["academy"]
+    for slot in range(1, count + 1):
+        create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_academy=True,
+                       slot_index_academy=slot, slot_position_academy=1)
+    academy = client.get("/academy").get_data(as_text=True)
+    anchors = re.findall(r'href="/academy#([^"]+)"', academy)
+    assert anchors
+    for anchor in anchors:
+        assert f'id="{anchor}"' in academy, anchor
+    positions = [academy.index(f"Sektion in Slot {slot}") for slot in range(1, count + 1)]
+    assert positions == sorted(positions)
+
+
 def test_upcoming_events_limited_per_category(app, admin_id):
     import views
     now = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -159,3 +200,20 @@ def test_robots_and_lexicon_preview(client):
 def test_lexicon_page_contains_structured_data(client):
     html = client.get("/lexicon").get_data(as_text=True)
     assert "DefinedTermSet" in html
+
+
+@pytest.mark.parametrize("path", ["/", "/consulting", "/academy", "/stories", "/community",
+                                  "/lexicon", "/imprint", "/privacy"])
+def test_navbar_button_is_the_same_on_all_pages(client, path):
+    # Gaeste sehen oben ueberall "Gratis spielen" (Spiele-Event-Formular);
+    # der Login bleibt ueber den Footer erreichbar.
+    html = client.get(path).get_data(as_text=True)
+    navbar = html[html.index("<nav"):html.index("</nav>")]
+    assert navbar.count("btn-maroon") == 1
+    assert "#spieleEventModal" in navbar and "Gratis spielen" in navbar
+    assert 'href="/login">Anmelden' in html
+
+
+def test_navbar_button_hidden_when_logged_in(admin_client):
+    html = admin_client.get("/").get_data(as_text=True)
+    assert "Gratis spielen" not in html[html.index("<nav"):html.index("</nav>")]

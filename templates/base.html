@@ -64,13 +64,10 @@
                         ("personal-und-gesundheit", "Für Personal- und Gesundheits-Verantwortliche"),
                     ] %}
                     {% set academy_chapters = [
-                        ("zielgruppen", "Für wen ist das?"),
-                        ("termine", "Termine & Preise"),
-                        ("trainerin", "Trainerin"),
-                        ("einsatz", "Einsatzmöglichkeiten"),
-                        ("wirksamkeit", "Wissenschaftlich fundiert"),
-                        ("faq", "FAQ"),
-                        ("stimmen", "Stimmen aus der Praxis"),
+                        ("booster", "Dein Booster im Veränderungsprozess"),
+                        ("unterschied", "Spielen macht den Unterschied"),
+                        ("stimmen", "Stimmen aus der Qualifizierung"),
+                        ("qualifizierung", "Qualifizierung und Zertifizierung"),
                     ] %}
                     {# Beratung und Akademie: Der Menuepunkt selbst fuehrt zur Seite
                        (nach oben). Weil das nicht jedem klar ist, steht im
@@ -110,24 +107,12 @@
                 {{ user_menu.user_menu_mobile() }}
             </div>
             <div class="d-flex align-items-center gap-2 btn-toggle-group">
-                {# Call-to-Action nur fuer Besucher, je nach Seite (request.endpoint):
-                   Beratung -> Terminbuchung (Modal #bookingModal), Akademie -> Spiele-Coach-
-                   Formular, Community (Uebersicht und Profile) -> Login, alle
-                   anderen Seiten (Index, Erfolgsgeschichten usw.) -> Spiele-Event-
-                   Formular. Angemeldete sehen stattdessen das Nutzermenue
-                   (_user_menu.html). Auf schmalen Bildschirmen kurze Texte,
-                   damit die Leiste in eine Zeile passt. #}
+                {# Call-to-Action nur fuer Besucher, auf allen Seiten gleich: "Gratis
+                   spielen" oeffnet das Spiele-Event-Formular. Angemeldete sehen
+                   stattdessen das Nutzermenue (_user_menu.html). Der Login ist im
+                   Footer verlinkt ("Anmelden"). #}
                 {% if not current_user.is_authenticated %}
-                    {% set endpoint = request.endpoint or '' %}
-                    {% if endpoint == 'consulting' %}
-                <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon text-nowrap"><span class="d-none d-md-inline">Kostenfreies Beratungsgespräch</span><span class="d-md-none">Beratungsgespräch</span></a>
-                    {% elif endpoint == 'academy' %}
-                <button type="button" class="btn btn-maroon text-nowrap" data-bs-toggle="modal" data-bs-target="#spieleCoachModal">Spiele Coach werden</button>
-                    {% elif endpoint.startswith('members.community') %}
-                <a href="{{ url_for('login') }}" class="btn btn-maroon text-nowrap">Login</a>
-                    {% else %}
                 <button type="button" class="btn btn-maroon text-nowrap" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Gratis spielen</button>
-                    {% endif %}
                 {% endif %}
                 {{ user_menu.user_menu_desktop() }}
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Navigation umschalten">
