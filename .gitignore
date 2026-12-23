@@ -6,3 +6,10 @@ logos_download/
 htmlcov/
 .coverage
 .pytest_cache/
+# Exporte und Datenbank-Dumps (Personendaten, Passwort-Hashes)
+*.zip
+*.tgz
+dump.sql
+# Claude Code: persönliche Einstellungen
+.claude/settings.local.json
+CLAUDE.local.md

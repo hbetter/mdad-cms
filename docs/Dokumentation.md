@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -377,6 +377,7 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 | `manual.py` | wandelt `docs/Bedienungsanleitung.md` (Admins) und `docs/Anleitung-Community.md` (Mitglieder, `MEMBER_MANUAL_FILE`) in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python manual.py` |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
+| `CLAUDE.md`, `.claude/settings.json` | Anweisungen und Einstellungen für Claude Code, siehe B5 „Arbeiten mit Claude“ |
 
 ### Abhängigkeiten
 
@@ -404,7 +405,7 @@ docker compose exec web python init_db.py
 
 ### Konfiguration und Geheimnisse
 
-- `SECRET_KEY` kommt aus der Umgebung (in Produktion aus `.env`, per `.gitignore` ausgeschlossen). Ohne Schlüssel startet die App nur im Debug-Modus. Er signiert die Sitzungs-Cookies, die Passwort-Reset-Links und ist Grundlage der SMTP-Passwort-Verschlüsselung. **Ein neuer Schlüssel meldet alle ab und macht das gespeicherte SMTP-Passwort unlesbar**; es muss dann neu eingegeben werden.
+- `SECRET_KEY` kommt aus der Umgebung (in Produktion aus `.env`, per `.gitignore` vom Repository und per `.dockerignore` vom Docker-Image ausgeschlossen). Ohne Schlüssel startet die App nur im Debug-Modus. Er signiert die Sitzungs-Cookies, die Passwort-Reset-Links und ist Grundlage der SMTP-Passwort-Verschlüsselung. **Ein neuer Schlüssel meldet alle ab und macht das gespeicherte SMTP-Passwort unlesbar**; es muss dann neu eingegeben werden.
 - Sitzungs-Cookie: `SameSite=Lax`, in Produktion nur über HTTPS. CSRF-Token gilt für die ganze Sitzung (`WTF_CSRF_TIME_LIMIT = None`).
 - Uploads: `data/uploads` (Profilfotos in `data/uploads/avatars/`), ausgeliefert über `/uploads/<pfad>` bzw. in Produktion direkt von Nginx. Höchstens 16 MB pro Anfrage.
 - Cache-Busting: Jede `url_for('static', …)`-Adresse bekommt die Änderungszeit der Datei als `?v=` angehängt, weil Nginx `static/` sieben Tage cachen lässt.
@@ -588,7 +589,7 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 
 - **Namen:** Template-Dateien, View-Funktionen, URL-Routen und Modellfelder englisch (`/consulting`, `academy.html`, `on_stories`). Seitentexte, UI-Labels und Code-Kommentare deutsch. Neue Seiten und Felder gleich englisch anlegen.
 - **Umbenennen** von Template-Dateien nur mit `git mv`, damit die Historie erhalten bleibt.
-- **Commits** nur nach ausdrücklicher Freigabe der Nutzerin, für jede einzelne Änderung. Commit-Messages deutsch, mit kurzer Begründung im Text. Veröffentlichen (`git push` nach `git@github.com:hbetter/mdad-cms.git`, Branch `main`) erfolgt vom eigenen Terminal.
+- **Commits** nur nach ausdrücklicher Freigabe der Nutzerin, für jede einzelne Änderung. Commit-Messages deutsch, mit kurzer Begründung im Text, ohne „Co-Authored-By“-Zeilen oder andere Signaturen. Veröffentlichen (`git push` nach `git@github.com:hbetter/mdad-cms.git`, Branch `main`) erfolgt vom eigenen Terminal.
 - **Sicher bearbeiten:** Datei vor jeder Änderung frisch einlesen (sie wird oft zwischendurch von Hand geändert), Ersetzungen nur an eindeutigen Textstellen.
 - **Neue POST-Formulare** brauchen das CSRF-Feld; neue Admin-Routen den Decorator `@admin_required`, neue Routen für alle Konten `@login_required`, Routen nur für Mitglieder `@member_required`.
 - **Text von Mitgliedern**, der mit `|safe` ausgegeben wird, immer durch `richtext.clean()` schicken.
@@ -596,6 +597,12 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
 - **Tests mitziehen:** Jede neue Funktion und jede Fehlerbehebung bekommt einen Test in `tests/`; vor dem Commit laufen alle Tests (`docker compose exec web pytest -q`).
 - **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren. Betrifft es Mitglieder (Profil, Artikel, Einreichen), ebenso `docs/Anleitung-Community.md`.
+
+### Arbeiten mit Claude
+
+- `CLAUDE.md` enthält die wichtigsten Arbeitsregeln in Kurzform; Claude Code liest die Datei beim Start. Ändert sich eine Regel in diesem Abschnitt B5, dort nachziehen.
+- `.claude/settings.json` schaltet die Signaturen in Commits und Pull Requests ab (`attribution`) und verbietet Claude Code, `.env` und `data/` zu lesen oder zu ändern sowie `git push` auszuführen.
+- Persönliche Abweichungen gehören in `.claude/settings.local.json` bzw. `CLAUDE.local.md`; beide sind per `.gitignore` ausgeschlossen, ebenso Export-ZIPs, `*.tgz` und `dump.sql`.
 
 ### Tests
 

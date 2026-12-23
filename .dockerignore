@@ -8,3 +8,9 @@ __pycache__/
 htmlcov/
 .coverage
 .pytest_cache/
+# Geheimnisse, Exporte und Dumps gehoeren nicht ins Image
+# (.env kommt in Produktion per env_file, siehe docker-compose.prod.yml)
+.env
+*.zip
+*.tgz
+dump.sql
