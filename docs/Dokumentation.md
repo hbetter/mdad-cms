@@ -390,7 +390,8 @@ Flask, Flask-SQLAlchemy, Flask-Login, Flask-Bcrypt, Flask-Migrate, Flask-WTF (CS
 # Image mit pytest)
 docker compose up -d --build
 
-# Produktion (gunicorn, ein Worker)
+# Produktion (gunicorn, ein Worker); vor dem ersten Start .env anlegen,
+# Schritt für Schritt in README.md, "Start mit Docker"
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
 
 # Einmalig bei leerer Datenbank: Tabellen + Nutzer admin/pw
@@ -400,12 +401,13 @@ docker compose exec web python init_db.py
 **Projektname:** Seit 01.12.2026 heißt das Projekt `mdad-cms` (vorher `flask-mdad`): GitHub-Repository `hbetter/mdad-cms`, Image `mdad-cms:latest`, Container `mdad_cms_db` und `mdad_cms_web`. Der Compose-Projektname ist mit `name: mdad-cms` in `docker-compose.yml` fest eingetragen und hängt damit nicht mehr vom Ordnernamen ab. Die Nginx-Konfigurationen in `nginx/` erwarten das Projekt auf dem Server unter `/home/henrik/Docker/mdad-cms`.
 
 - Die App läuft unter http://127.0.0.1:5001 (Host 5001 → Container 5000). In Produktion ist der Port nur lokal offen; erreichbar ist sie nur über Nginx (`nginx/playfulfuture.de.conf`). `ProxyFix` übernimmt die `X-Forwarded-*`-Header, damit externe URLs mit `https://` erzeugt werden.
-- Im Debug-Modus ist der Projektordner eingebunden (`.:/app`); Code- und Template-Änderungen wirken ohne Neubau.
+- Im Debug-Modus ist der Projektordner eingebunden (`.:/app`); Code- und Template-Änderungen wirken ohne Neubau. In Produktion steckt der Code im Image, Änderungen brauchen einen Neubau; siehe README, „Änderungen in Produktion einspielen“.
 - Ohne `DATABASE_URL` nutzt die App eine lokale SQLite-Datei `app.db`.
 
 ### Konfiguration und Geheimnisse
 
 - `SECRET_KEY` kommt aus der Umgebung (in Produktion aus `.env`, per `.gitignore` vom Repository und per `.dockerignore` vom Docker-Image ausgeschlossen). Ohne Schlüssel startet die App nur im Debug-Modus. Er signiert die Sitzungs-Cookies, die Passwort-Reset-Links und ist Grundlage der SMTP-Passwort-Verschlüsselung. **Ein neuer Schlüssel meldet alle ab und macht das gespeicherte SMTP-Passwort unlesbar**; es muss dann neu eingegeben werden.
+- `POSTGRES_PASSWORD` kommt ebenfalls aus `.env` (Vorlage: `.env.example`); `docker-compose.yml` gibt es an die Datenbank und in der `DATABASE_URL` an die App weiter. Fehlt es, gilt `flaskpass` (Entwicklung, ältere Installationen). Postgres übernimmt es nur beim ersten Start mit leerem `data/postgres`; späteres Ändern siehe README, „Gut zu wissen“.
 - Sitzungs-Cookie: `SameSite=Lax`, in Produktion nur über HTTPS. CSRF-Token gilt für die ganze Sitzung (`WTF_CSRF_TIME_LIMIT = None`).
 - Uploads: `data/uploads` (Profilfotos in `data/uploads/avatars/`), ausgeliefert über `/uploads/<pfad>` bzw. in Produktion direkt von Nginx. Höchstens 16 MB pro Anfrage.
 - Cache-Busting: Jede `url_for('static', …)`-Adresse bekommt die Änderungszeit der Datei als `?v=` angehängt, weil Nginx `static/` sieben Tage cachen lässt.
@@ -646,7 +648,8 @@ Danach die geänderten Seiten unter http://127.0.0.1:5001 ansehen, auch in schma
 - [x] Produktionsdatenbank neu aufbauen bzw. migrieren: neue Spalten in `User` und `PortalSettings` entstehen nicht durch `db.create_all()` (siehe B2).
 - [ ] Passwort-Richtlinie in der Portalkonfiguration festlegen.
 - [ ] Standardpasswort `pw` des Nutzers `admin` ändern.
-- [ ] Datenbank-Zugangsdaten aus `docker-compose.yml` (stehen dort im Klartext) in die `.env` verlegen.
+- [x] Datenbankpasswort aus `docker-compose.yml` in die `.env` verlegen.
+- [ ] Datenbankpasswort auf dem Server ändern, falls dort noch `flaskpass` gilt (siehe README, „Gut zu wissen“).
 - [ ] Datenschutzerklärung um den Community-Bereich ergänzen: Profile, Fotos, Einladungs- und Passwortmails, Artikel von Mitgliedern mit Namensnennung und Korrespondenz.
 - [ ] `migrate_article_status.py` auf Entwicklungs- und Produktionsdatenbank ausführen (siehe B2 „Schemaänderungen“).
 - [ ] Mailversand in der Portalkonfiguration einrichten und per Testmail prüfen.

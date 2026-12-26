@@ -4,39 +4,90 @@ Flask-Website für MENSCH DENK AN DICH® mit Administration zur Pflege von Beitr
 
 ## Start mit Docker
 
-PostgreSQL-Container (`db`, Postgres 15) und App-Container (`web`). Die App ist unter http://127.0.0.1:5001 erreichbar (Host-Port 5001 → Container-Port 5000). Im Produktionsmodus ist der Port nur lokal freigegeben (`127.0.0.1:5001`); von außen ist die App ausschließlich über Nginx erreichbar (`nginx/playfulfuture.de.conf`).
+PostgreSQL-Container (`db`, Postgres 15) und App-Container (`web`). Es gibt zwei Betriebsarten: Entwicklung auf dem eigenen Rechner und Produktion auf dem Server. In beiden ist die App auf dem Rechner selbst unter http://127.0.0.1:5001 erreichbar.
+
+### Entwicklung (eigener Rechner)
+
+Eine `.env` ist nicht nötig, die Vorgaben reichen.
 
 ```bash
-
-## debug mode, uses docker-compose.yml and docker-compose.override.yml
-## (baut das Image mit pytest, siehe "Tests")
-$ docker compose up -d --build
-
-## production mode (gunicorn)
-$ docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
-
-$ docker compose exec web python init_db.py
-
+$ docker compose up -d --build                  # bauen (mit pytest, siehe "Tests") und starten
+$ docker compose exec web python init_db.py     # einmalig: Tabellen und Nutzer "admin", Passwort "pw"
 ```
 
-Vor dem ersten Start im Produktionsmodus auf dem Server einmalig eine `.env` mit dem `SECRET_KEY` anlegen (signiert die Sitzungs-Cookies; die Datei ist per `.gitignore` vom Repository ausgeschlossen):
+Der Projektordner ist in den Container eingebunden (`.:/app`), Änderungen an Code und Templates sind daher ohne Neubau sofort wirksam. Nur Änderungen an `requirements*.txt` oder am `Dockerfile` brauchen erneut `docker compose up -d --build`.
+
+### Produktion (Server)
+
+**1. `.env` anlegen** – vor dem ersten Start, denn die Datenbank übernimmt ihr Passwort genau dann:
 
 ```bash
-$ python3 -c "import secrets; print('SECRET_KEY=' + secrets.token_hex(32))" > .env
+$ cp .env.example .env
 $ chmod 600 .env
+$ openssl rand -hex 32      # zweimal ausführen: je ein Wert für die beiden Zeilen
+$ nano .env
 ```
 
-Ohne `SECRET_KEY` startet die App nur im Debug-Modus (`FLASK_DEBUG=1`, gesetzt in `docker-compose.override.yml`) und verwendet dann einen festen Entwicklungsschlüssel; sonst bricht sie beim Start mit einer Fehlermeldung ab. Ein neuer Schlüssel meldet alle angemeldeten Nutzer ab.
+In der `.env` die beiden Platzhalter ersetzen:
 
-Im Debug-Modus wird der Projektordner in den Container eingebunden (`.:/app`), Änderungen an Code und Templates sind daher ohne Neubau sofort wirksam.
+- `SECRET_KEY`: signiert die Sitzungs-Cookies und verschlüsselt das gespeicherte SMTP-Passwort. Ein neuer Schlüssel meldet alle Nutzer ab, und das SMTP-Passwort muss neu eingegeben werden.
+- `POSTGRES_PASSWORD`: Passwort der Datenbank. Es muss nie eingetippt werden, Datenbank und App lesen es beide von hier. Nur Buchstaben und Ziffern verwenden (wie von `openssl` erzeugt), weil es Teil einer URL wird.
 
-`init_db.py` legt bei einer leeren Datenbank alle Tabellen an und erzeugt den Nutzer `admin` (Rolle Admin) mit dem Passwort `pw`. Nur einmal bei einer frischen Datenbank ausführen – ein zweiter Aufruf scheitert, weil es den Nutzer `admin` dann schon gibt. `change_pw.py` setzt das Passwort von `admin` wieder auf `pw` zurück.
+**2. Container starten:**
 
-Die Datenbank liegt in `data/postgres`, hochgeladene Bilder in `data/uploads` (ausgeliefert unter `/uploads/<dateiname>`). Beide Ordner sind nicht im Git-Repository und werden nicht ins Docker-Image kopiert (`.dockerignore`); im Produktionsmodus ist `data/uploads` als Volume eingebunden, damit Bilder Neustarts überstehen und Nginx sie direkt ausliefern kann.
+```bash
+$ docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+```
 
-Ohne gesetzte `DATABASE_URL` (also beim Start ohne Docker mit `FLASK_DEBUG=1 python app.py`) verwendet die App eine lokale SQLite-Datei `app.db`.
+**3. Datenbank einrichten** (einmalig):
 
-DB backup and restore:
+```bash
+$ docker compose exec web python init_db.py     # Tabellen und Nutzer "admin", Passwort "pw"
+```
+
+**4. Nginx und HTTPS einrichten**, wie oben in `nginx/playfulfuture.de.conf` beschrieben. Von außen ist die Website nur über Nginx erreichbar.
+
+**5. Sofort danach** als `admin` mit dem Passwort `pw` anmelden und das Passwort im Nutzermenü ändern.
+
+Produktion immer mit beiden `-f`-Optionen starten. Ein einfaches `docker compose up` startet den Entwicklungsmodus, mit Debugging und von außen offenem Port.
+
+### Änderungen in Produktion einspielen
+
+In Produktion steckt der Code im Docker-Image. Änderungen wirken erst, wenn das Image neu gebaut ist. Auf dem Server im Projektordner:
+
+```bash
+$ git pull
+$ docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+```
+
+Die Website ist dabei einige Sekunden nicht erreichbar. Datenbank, hochgeladene Bilder und `.env` bleiben erhalten. `docker compose restart` reicht nicht, es startet nur das alte Image neu.
+
+| Was wurde geändert? | Was ist zu tun? |
+|---|---|
+| Python-Code, Templates, `content/`, `docs/`, `requirements.txt` | Neubau wie oben |
+| CSS, JavaScript und Bilder in `static/` | Neubau wie oben. Nginx liefert die neuen Dateien zwar sofort aus, ohne Neubau zeigen Browser aber bis zu sieben Tage die alte Fassung |
+| `.env` | Derselbe Befehl, `--build` ist nicht nötig. Beim Datenbankpasswort zuerst „Gut zu wissen“ lesen |
+| Datenbankschema (neue Spalten) | Backup ziehen, Neubau, dann das Migrationsskript ausführen (siehe „Schemaänderungen“) |
+| `equipe-pq/`, `mensch-pflege/` | Nur `git pull`, Nginx liefert sie direkt aus |
+| Dateien in `nginx/` | Änderung nach `/etc/nginx/sites-available/` übertragen, dann `sudo nginx -t && sudo systemctl reload nginx`. Die Datei nicht einfach überschreiben: Certbot kann dort SSL-Zeilen ergänzt haben |
+
+Inhalte aus der Administration sind sofort sichtbar.
+
+### Gut zu wissen
+
+- **Drei verschiedene Geheimnisse:** Das Passwort von `admin` dient der Anmeldung auf der Website und hat nichts mit `POSTGRES_PASSWORD` oder `SECRET_KEY` zu tun. `docker compose exec web python change_pw.py` setzt es auf `pw` zurück; danach sofort wieder ändern.
+- **Datenbankpasswort später ändern:** Nur die `.env` zu ändern reicht nicht, die App käme dann nicht mehr in die Datenbank. Zuerst in der Datenbank ändern, dann dasselbe Passwort in die `.env` eintragen und Schritt 2 wiederholen:
+
+  ```bash
+  $ docker compose exec db psql -U flaskuser -d flaskdb -c '\password'
+  ```
+
+- **Ohne `POSTGRES_PASSWORD`** in der `.env` gilt das öffentlich bekannte Standardpasswort `flaskpass`. So laufen auch ältere Installationen unverändert weiter.
+- **`Connection refused` bei `init_db.py`:** Beim allerersten Start braucht die Datenbank etwas Zeit. Kurz warten, mit `docker compose logs db` prüfen und den Befehl wiederholen. Ein zweiter Aufruf nach Erfolg scheitert, weil es den Nutzer `admin` dann schon gibt.
+- **Daten:** Die Datenbank liegt in `data/postgres`, hochgeladene Bilder in `data/uploads` (ausgeliefert unter `/uploads/<dateiname>`). Beide Ordner sind nicht im Git-Repository und nicht im Docker-Image; im Produktionsmodus ist `data/uploads` als Volume eingebunden, damit Bilder Neustarts überstehen und Nginx sie direkt ausliefern kann.
+- **Ohne Docker** (`FLASK_DEBUG=1 python app.py`) und ohne `DATABASE_URL` verwendet die App eine lokale SQLite-Datei `app.db`. Ohne `SECRET_KEY` startet sie nur im Debug-Modus.
+
+### Datenbank sichern und wiederherstellen
 
 ```bash
 $ docker compose exec db pg_dump --clean --if-exists -U flaskuser -d flaskdb > dump.sql
@@ -186,7 +237,7 @@ Regelmäßig sichern: den Datenbank-Dump (siehe oben) und den Ordner `data/uploa
 Vor einem öffentlichen Betrieb zu beachten:
 
 - Das Standardpasswort `pw` aus `init_db.py` vor dem Livegang ändern.
-- Datenbank-Zugangsdaten stehen im Klartext in `docker-compose.yml`.
+- Prüfen, dass in der `.env` eigene Werte für `POSTGRES_PASSWORD` und `SECRET_KEY` stehen, nicht die Platzhalter.
 - Die Datenschutzerklärung muss den Community-Bereich (Profile, Fotos, Einladungsmails) beschreiben.
 - TLS übernimmt der vorgeschaltete Webserver; die App selbst spricht nur HTTP.
 

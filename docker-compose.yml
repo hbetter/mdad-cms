@@ -7,7 +7,9 @@ services:
     environment:
       POSTGRES_DB: flaskdb
       POSTGRES_USER: flaskuser
-      POSTGRES_PASSWORD: flaskpass
+      # In Produktion aus .env (siehe README). Postgres uebernimmt den Wert nur
+      # beim allerersten Start (leerer Ordner data/postgres).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flaskpass}
     volumes:
       - ./data/postgres:/var/lib/postgresql/data
 
@@ -18,7 +20,7 @@ services:
     depends_on:
       - db
     environment:
-      DATABASE_URL: postgresql+psycopg2://flaskuser:flaskpass@db:5432/flaskdb
+      DATABASE_URL: postgresql+psycopg2://flaskuser:${POSTGRES_PASSWORD:-flaskpass}@db:5432/flaskdb
     # Ports stehen bewusst nur in docker-compose.override.yml (Entwicklung) bzw.
     # docker-compose.prod.yml (Produktion): Docker Compose fuegt Port-Listen
     # aus mehreren Dateien zusammen statt sie zu ersetzen.
