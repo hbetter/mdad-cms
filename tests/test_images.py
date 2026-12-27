@@ -7,8 +7,8 @@ import os
 import pytest
 from PIL import Image
 
-import images
-import views
+from cms import images
+from cms import views
 from conftest import image_bytes, photo_bytes
 
 

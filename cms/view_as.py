@@ -26,8 +26,8 @@ zum Admin gemacht wird oder der echte Nutzer kein Admin mehr ist.
 from flask import Blueprint, abort, flash, g, redirect, request, session, url_for
 from flask_login import current_user
 
-from auth import admin_required
-from models import db, User
+from cms.auth import admin_required
+from cms.models import db, User
 
 bp = Blueprint("view_as", __name__)
 

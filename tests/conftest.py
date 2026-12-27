@@ -32,10 +32,10 @@ os.environ["SECRET_KEY"] = "test-secret-key"
 import flask_bcrypt  # noqa: E402
 from PIL import Image  # noqa: E402
 
-import mailer  # noqa: E402
-import views  # noqa: E402
-from extensions import limiter  # noqa: E402
-from models import db, Article, Event, Profile, Section, User, ROLE_ADMIN, ROLE_MEMBER  # noqa: E402
+from cms import mailer  # noqa: E402
+from cms import views  # noqa: E402
+from cms.extensions import limiter  # noqa: E402
+from cms.models import db, Article, Event, Profile, Section, User, ROLE_ADMIN, ROLE_MEMBER  # noqa: E402
 
 # Sicherheitsriegel: niemals gegen eine andere als die Test-Datenbank laufen.
 assert views.app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite:///" + _DB_DIR), \

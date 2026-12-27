@@ -10,8 +10,8 @@ Mehrfaches Ausfuehren schadet nicht.
 
 from sqlalchemy import inspect, text
 
-from views import app
-from models import db
+from cms.views import app
+from cms.models import db
 
 COLUMNS = {
     "status": "VARCHAR(20) NOT NULL DEFAULT 'published'",

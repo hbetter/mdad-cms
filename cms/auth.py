@@ -54,7 +54,7 @@ def member_required(view):
 def password_policy():
     """Aktuelle Richtlinie als dict: min_length und die geforderten
     Zeichenklassen (Liste der Texte)."""
-    from mailer import get_settings  # spaet importieren (App-Kontext, kein Zirkelimport)
+    from cms.mailer import get_settings  # spaet importieren (App-Kontext, kein Zirkelimport)
 
     settings = get_settings()
     min_length = settings.password_min_length or DEFAULT_MIN_PASSWORD_LENGTH

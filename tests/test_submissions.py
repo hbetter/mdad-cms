@@ -6,13 +6,13 @@ import io
 import re
 import zipfile
 
-import manual
-import richtext
+from cms import manual
+from cms import richtext
 from conftest import (
     configure_smtp, create_article, create_member, create_user, flashes, get, image_bytes, login,
     uploaded_files,
 )
-from models import (
+from cms.models import (
     db, Article, ArticleMessage, User,
     STATUS_DRAFT, STATUS_PUBLISHED, STATUS_REJECTED, STATUS_SUBMITTED,
 )

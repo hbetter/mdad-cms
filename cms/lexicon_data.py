@@ -7,7 +7,7 @@
 # Neustart des Servers ist nicht noetig.
 #
 # Pruefen der Datei auf der Kommandozeile:
-#   python lexicon_data.py
+#   python -m cms.lexicon_data
 #
 # Jeder Eintrag wird zu einem Dictionary mit den Schluesseln
 #   slug, term, aliases, category, short, body, points, body_after, related
@@ -20,7 +20,7 @@ import re
 import unicodedata
 
 
-LEXICON_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "lexicon.md")
+LEXICON_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content", "lexicon.md")
 
 logger = logging.getLogger(__name__)
 

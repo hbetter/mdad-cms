@@ -11,8 +11,8 @@ from PIL import Image
 from conftest import (
     PASSWORD, create_member, create_user, flashes, get, image_bytes, login, uploaded_files,
 )
-from models import Invitation, Profile, User, db
-import members
+from cms.models import Invitation, Profile, User, db
+from cms import members
 
 PROFILE_FORM = {
     "first_name": "Erika", "last_name": "Muster", "city": "Köln",

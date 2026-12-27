@@ -4,7 +4,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.
 
 Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
 
-Stand: 23.12.2026
+Stand: 27.12.2026
 
 ---
 

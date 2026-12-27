@@ -18,7 +18,7 @@ Aufbau:
   - optional eine Aufzaehlung "- **Stichwort:** Text",
   - optional weitere Absaetze nach der Aufzaehlung.
 Die Reihenfolge der Begriffe in dieser Datei spielt keine Rolle; die Seite
-sortiert alphabetisch. Pruefen: "python lexicon_data.py".
+sortiert alphabetisch. Pruefen: "python -m cms.lexicon_data".
 -->
 
 # Kategorien

@@ -23,11 +23,11 @@ from flask_login import current_user, login_required, login_user, logout_user
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 from PIL import Image, ImageOps
 
-import mailer
-import manual
-from auth import describe_policy, member_required, password_policy, password_problem
-from extensions import limiter
-from models import (
+from cms import mailer
+from cms import manual
+from cms.auth import describe_policy, member_required, password_policy, password_problem
+from cms.extensions import limiter
+from cms.models import (
     db, Article, ArticleMessage, Invitation, Profile, User, ROLE_MEMBER, STATUS_PUBLISHED,
     PROFILE_FUNCTIONS, VISIBILITY_CHOICES, VISIBILITY_MEMBERS, VISIBILITY_PUBLIC,
 )

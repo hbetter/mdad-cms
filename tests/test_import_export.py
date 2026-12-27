@@ -9,12 +9,12 @@ from datetime import datetime
 
 import pytest
 
-import csv_transfer
+from cms import csv_transfer
 from conftest import (
     PASSWORD, create_article, create_event, create_member, create_section,
     image_bytes, login, photo_bytes, uploaded_files,
 )
-from models import Article, Event, Profile, Section, User, db
+from cms.models import Article, Event, Profile, Section, User, db
 
 
 def write_csv(folder, name, columns, rows):
@@ -450,7 +450,7 @@ def test_format_counts():
 
 
 # ---------------------------------------------------------------------------
-# Kommandozeile: python csv_transfer.py export|import <ordner>
+# Kommandozeile: python -m cms.csv_transfer export|import <ordner>
 # ---------------------------------------------------------------------------
 
 def test_command_line_export_and_import(app, admin_id, tmp_path, capsys):

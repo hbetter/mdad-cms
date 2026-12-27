@@ -3,8 +3,8 @@
 import pytest
 
 from conftest import PASSWORD, create_member, flashes, get, login
-from extensions import limiter
-from models import User
+from cms.extensions import limiter
+from cms.models import User
 
 ADMIN_PAGES = [
     "/dashboard", "/add-article", "/add-event", "/add-section", "/export",
@@ -45,7 +45,7 @@ def test_blocked_account_cannot_log_in(app, client):
 
 
 def test_blocked_account_loses_running_session(app, member_client, member_id):
-    from models import db
+    from cms.models import db
     with app.app_context():
         db.session.get(User, member_id).is_active = False
         db.session.commit()
@@ -152,7 +152,7 @@ def test_password_reset_request_is_rate_limited(client, rate_limited, outbox):
 # ---------------------------------------------------------------------------
 
 def test_password_policy_default(app):
-    from auth import describe_policy, password_problem
+    from cms.auth import describe_policy, password_problem
     with app.app_context():
         assert describe_policy() == "Mindestens 10 Zeichen."
         assert password_problem("kurz", "kurz").startswith("Das Passwort erfüllt die Vorgaben nicht")
@@ -162,9 +162,9 @@ def test_password_policy_default(app):
 
 
 def test_password_policy_with_character_rules(app):
-    from auth import describe_policy, password_problem
-    import mailer
-    from models import db
+    from cms.auth import describe_policy, password_problem
+    from cms import mailer
+    from cms.models import db
     with app.app_context():
         settings = mailer.get_settings()
         settings.password_min_length = 4

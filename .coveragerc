@@ -1,18 +1,8 @@
 # Testabdeckung (pytest-cov): docker compose exec web pytest --cov
 [run]
-source = .
+# Nur der Anwendungscode; Hilfsskripte im Projektordner und Tests zaehlen nicht
+source = cms
 branch = True
-# Einmalige Hilfsskripte und Ordner ohne Anwendungscode
-omit =
-    tests/*
-    init_db.py
-    change_pw.py
-    logos_download/*
-    equipe-pq/*
-    mensch-pflege/*
-    data/*
-    migrate_article_status.py
-    Claude outputs/*
 
 [report]
 show_missing = True

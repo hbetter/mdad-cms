@@ -1,6 +1,6 @@
 from flask_bcrypt import Bcrypt
-from views import app
-from models import db, User
+from cms.views import app
+from cms.models import db, User
 
 bcrypt = Bcrypt(app)
 

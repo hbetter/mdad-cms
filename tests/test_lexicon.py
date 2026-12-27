@@ -2,7 +2,7 @@
 
 import pytest
 
-import lexicon_data
+from cms import lexicon_data
 
 
 @pytest.fixture(autouse=True)

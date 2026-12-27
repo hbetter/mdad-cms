@@ -6,9 +6,9 @@ import ssl
 
 import pytest
 
-import mailer
+from cms import mailer
 from conftest import configure_smtp
-from models import db
+from cms.models import db
 
 
 class FakeSMTP:

@@ -2,7 +2,7 @@
 Mitglied, kann dabei aber nichts aendern."""
 
 from conftest import create_article, create_member, create_user, flashes
-from models import db, Article, User, STATUS_DRAFT
+from cms.models import db, Article, User, STATUS_DRAFT
 
 
 def start(client, member_id):

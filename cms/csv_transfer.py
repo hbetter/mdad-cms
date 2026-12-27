@@ -8,8 +8,8 @@ mit BOM (damit Excel Umlaute korrekt anzeigt). Datum/Uhrzeit in lokaler Zeit
 (Europe/Berlin) als "JJJJ-MM-TT HH:MM"; gespeichert wird wie in der Administration in UTC.
 
 Aufruf im web-Container:
-    python csv_transfer.py export <ordner>
-    python csv_transfer.py import <ordner> [--user admin]
+    python -m cms.csv_transfer export <ordner>
+    python -m cms.csv_transfer import <ordner> [--user admin]
 
 In der Administration gibt es dieselben Funktionen als ZIP-Download (/export) und
 als Ordner-Upload (/import).
@@ -30,11 +30,11 @@ from zoneinfo import ZoneInfo
 from PIL import Image, ImageOps
 from flask import current_app
 
-from models import (
+from cms.models import (
     db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER, STATUS_PUBLISHED,
     VISIBILITY_CHOICES, VISIBILITY_MEMBERS,
 )
-import images as image_tools
+from cms import images as image_tools
 
 BERLIN = ZoneInfo("Europe/Berlin")
 DELIMITER = ";"
@@ -315,7 +315,7 @@ def _read_csv(path):
 
 
 def _upload_folder():
-    return os.path.join(current_app.root_path, current_app.config["UPLOAD_FOLDER"])
+    return current_app.config["UPLOAD_FOLDER"]
 
 
 # --------------------------------------------------------------------------
@@ -447,7 +447,7 @@ class _ImageImporter:
         key = (name, orientation)
         if key in self.cache:
             return self.cache[key]
-        from views import (crop_to_aspect_ratio, LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT,
+        from cms.views import (crop_to_aspect_ratio, LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT,
                            PORTRAIT_WIDTH, PORTRAIT_HEIGHT)
         os.makedirs(self.upload_folder, exist_ok=True)
         src = os.path.join(self.source_dir, name)
@@ -483,7 +483,7 @@ class _ImageImporter:
     def store_avatar(self, name):
         """Profilfoto wie beim Upload: quadratisch zuschneiden, EXIF entfernen,
         als WebP in data/uploads/avatars/ speichern."""
-        from members import AVATAR_SIZE, AVATAR_SUBFOLDER
+        from cms.members import AVATAR_SIZE, AVATAR_SUBFOLDER
         key = ("avatar", name)
         if key in self.cache:
             return self.cache[key]
@@ -566,7 +566,7 @@ def _parse_articles(path, images, errors):
 
 
 def _parse_sections(path, images, errors):
-    from views import PAGE_SLOT_COUNT
+    from cms.views import PAGE_SLOT_COUNT
     fieldnames, rows = _read_csv(path)
     if not _check_columns(SECTION_FILE, fieldnames, ["title", "body"], errors):
         return []
@@ -603,7 +603,7 @@ def _parse_sections(path, images, errors):
 
 
 def _parse_events(path, errors):
-    from views import EVENT_CATEGORY_LABELS
+    from cms.views import EVENT_CATEGORY_LABELS
     fieldnames, rows = _read_csv(path)
     required = ["title", "category", "starts_at", "ends_at", "location"]
     if not _check_columns(EVENT_FILE, fieldnames, required, errors):
@@ -636,7 +636,7 @@ def _parse_events(path, errors):
 
 
 def _parse_users(path, images, errors):
-    from members import EMAIL_PATTERN, normalize_website
+    from cms.members import EMAIL_PATTERN, normalize_website
     fieldnames, rows = _read_csv(path)
     if not _check_columns(USER_FILE, fieldnames, ["username", "email"], errors):
         return []
@@ -724,7 +724,7 @@ def import_from_dir(source_dir, user):
     source_dir und legt die Eintraege neu an, mit user als Autor. Alles oder
     nichts: bei einem Fehler wird nichts gespeichert und CsvImportError
     ausgeloest. Liefert die Anzahlen der angelegten Datensaetze."""
-    from views import DEFAULT_COL_SIZE, place_section_in_slot
+    from cms.views import DEFAULT_COL_SIZE, place_section_in_slot
 
     present = [name for name in FILES if os.path.isfile(os.path.join(source_dir, name))]
     if not present:
@@ -883,8 +883,8 @@ def format_counts(counts, verb="Importiert"):
 
 def main(argv):
     import argparse
-    from views import app
-    from models import User
+    from cms.views import app
+    from cms.models import User
 
     parser = argparse.ArgumentParser(description="CSV-Import/-Export für Beiträge, Sektionen, Termine und Nutzer")
     sub = parser.add_subparsers(dest="command", required=True)

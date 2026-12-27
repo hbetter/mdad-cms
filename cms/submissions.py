@@ -41,11 +41,11 @@ from flask import (
 )
 from flask_login import current_user
 
-import images
-import mailer
-import richtext
-from auth import admin_required, member_required
-from models import (
+from cms import images
+from cms import mailer
+from cms import richtext
+from cms.auth import admin_required, member_required
+from cms.models import (
     db, Article, ArticleMessage, User, ROLE_ADMIN,
     STATUS_DRAFT, STATUS_LABELS, STATUS_PUBLISHED, STATUS_REJECTED, STATUS_SUBMITTED,
 )

@@ -7,7 +7,7 @@ from PIL import Image
 from conftest import (
     create_article, create_user, flashes, get, image_bytes, photo_bytes, uploaded_files,
 )
-from models import Article, db
+from cms.models import Article, db
 
 FULL_FORM = {
     "title": "Neuer Beitrag", "description": "Kurz", "body": "Langer Text",

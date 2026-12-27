@@ -7,8 +7,8 @@ from types import SimpleNamespace
 import pytest
 
 from conftest import create_event, create_user, flashes, get
-from models import Event, db
-import views
+from cms.models import Event, db
+from cms import views
 
 FORM = {
     "title": "Webinar Resilienz", "subtitle": "Einstieg", "location": "Online",

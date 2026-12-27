@@ -4,13 +4,13 @@ import io
 
 import pytest
 
-import mailer
+from cms import mailer
 from conftest import (
     configure_smtp, create_article, create_member, create_user, flashes, get,
     image_bytes, login, uploaded_files,
 )
-from models import Invitation, PortalSettings, Profile, User, db
-import members
+from cms.models import Invitation, PortalSettings, Profile, User, db
+from cms import members
 
 NEW_USER = {
     "account_email": " Neu@Example.org ", "role": "member", "is_active": "1",

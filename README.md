@@ -110,14 +110,16 @@ Vor jeder Schemaänderung ein Backup ziehen (siehe oben).
 
 ## Aufbau
 
-- `app.py`: Startpunkt, importiert die App aus `views.py`.
-- `views.py`: Konfiguration, öffentliche Seiten und Administrations-Routen, Bild-Upload und -Zuschnitt, Jinja-Filter sowie die Konstanten für Seiten-Tickboxen, Terminkategorien, Icons und Formular-Modals.
-- `members.py`: Blueprint für den Nutzerbereich – eigenes Profil, Profilfoto, Passwort, Einladung annehmen, Passwort vergessen und den öffentlichen Community-Bereich.
-- `admin.py`: Blueprint für den Admin-Bereich – Nutzerverwaltung, Einladungen, Portalkonfiguration (SMTP).
-- `auth.py`: `admin_required` und Passwortregeln. `extensions.py`: CSRF-Schutz und Rate-Limit. `mailer.py`: Mailversand und Verschlüsselung des SMTP-Passworts.
-- `models.py`: SQLAlchemy-Modelle `User`, `Profile`, `Invitation`, `PortalSettings`, `Article`, `Section`, `Event`.
-- `images.py`: Verarbeitung der Beitragsbilder (Verkleinern ohne Zuschnitt, Logo-Erkennung, Wahl der Darstellung) – genutzt von der Administration und vom CSV-Import.
-- `csv_transfer.py`: CSV-Import und -Export für Beiträge, Termine, Sektionen und Nutzer mit Profil (siehe unten), auch als Kommandozeilenwerkzeug.
+Der Anwendungscode liegt im Python-Paket `cms/`. Module daraus werden auf der Kommandozeile mit `python -m cms.<modul>` gestartet.
+
+- `app.py`: Startpunkt, importiert die App aus `cms/views.py`.
+- `cms/views.py`: Konfiguration, öffentliche Seiten und Administrations-Routen, Bild-Upload und -Zuschnitt, Jinja-Filter sowie die Konstanten für Seiten-Tickboxen, Terminkategorien, Icons und Formular-Modals.
+- `cms/members.py`: Blueprint für den Nutzerbereich – eigenes Profil, Profilfoto, Passwort, Einladung annehmen, Passwort vergessen und den öffentlichen Community-Bereich.
+- `cms/admin.py`: Blueprint für den Admin-Bereich – Nutzerverwaltung, Einladungen, Portalkonfiguration (SMTP).
+- `cms/auth.py`: `admin_required` und Passwortregeln. `cms/extensions.py`: CSRF-Schutz und Rate-Limit. `cms/mailer.py`: Mailversand und Verschlüsselung des SMTP-Passworts.
+- `cms/models.py`: SQLAlchemy-Modelle `User`, `Profile`, `Invitation`, `PortalSettings`, `Article`, `Section`, `Event`.
+- `cms/images.py`: Verarbeitung der Beitragsbilder (Verkleinern ohne Zuschnitt, Logo-Erkennung, Wahl der Darstellung) – genutzt von der Administration und vom CSV-Import.
+- `cms/csv_transfer.py`: CSV-Import und -Export für Beiträge, Termine, Sektionen und Nutzer mit Profil (siehe unten), auch als Kommandozeilenwerkzeug.
 - `templates/`: Jinja-Templates. `base.html` enthält Navbar, Footer und die zentralen ActiveCampaign-Formular-Modals; `_user_menu.html` das Nutzermenü rechts in der Navbar (Avatar mit Dropdown: Mein Profil, Öffentliche Ansicht, Passwort ändern, Administration für Admins, Abmelden; auf dem Handy als Block im aufgeklappten Menü). Der Button „Gratis spielen“ erscheint nur für nicht angemeldete Besucher, „Anmelden“ steht im Footer; `_articles_list.html` und `_sections_list.html` sind die wiederverwendeten Listen-Partials.
 - `static/`: `bootstrap.min.css`, `custom.css`, `ac-formulare.css`/`ac-formulare.js` (Styling und Skript der AC-Formulare), Bilder und Favicon. Bilder aus der Administration liegen nicht hier, sondern in `data/uploads`. Bootstrap Icons und die Schrift Open Sans werden aus dem Internet geladen.
 - `docs/`: `Dokumentation.md` (CMS-Dokumentation für Anwender und Entwickler) und `erfolgsgeschichten-backup.md` (Sicherung der Erfolgsgeschichten-Texte).
@@ -184,7 +186,7 @@ Fünf AC-Formulare sind als Bootstrap-Modals in `base.html` eingebunden und von 
 
 ## CSV-Import und -Export
 
-Beiträge, Termine, Sektionen und Nutzer mit Profil lassen sich als CSV-Dateien exportieren und wieder importieren, etwa um Inhalte vor einem Neuaufbau der Datenbank zu sichern oder zwischen Entwicklung und Produktion zu übertragen. Die Logik steckt in `csv_transfer.py`.
+Beiträge, Termine, Sektionen und Nutzer mit Profil lassen sich als CSV-Dateien exportieren und wieder importieren, etwa um Inhalte vor einem Neuaufbau der Datenbank zu sichern oder zwischen Entwicklung und Produktion zu übertragen. Die Logik steckt in `cms/csv_transfer.py`.
 
 Ein Export-/Importordner enthält `articles.csv`, `sections.csv`, `events.csv` und `users.csv` sowie alle Bilder und Profilfotos, auf die die Spalten `image_filename` bzw. `photo_filename` verweisen – im selben Ordner. Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8 (mit BOM, damit Excel Umlaute korrekt zeigt). Ja/Nein-Felder als `1`/`0`, Datum und Uhrzeit in deutscher Ortszeit als `JJJJ-MM-TT HH:MM`.
 
@@ -196,8 +198,8 @@ In der Administration:
 Auf der Kommandozeile (ohne Größenbegrenzung):
 
 ```bash
-$ docker compose exec web python csv_transfer.py export export-ordner
-$ docker compose exec web python csv_transfer.py import export-ordner [--user admin]
+$ docker compose exec web python -m cms.csv_transfer export export-ordner
+$ docker compose exec web python -m cms.csv_transfer import export-ordner [--user admin]
 ```
 
 Regeln beim Import:
@@ -260,7 +262,7 @@ Die Testabdeckung erscheint im Terminal (Spalte „Missing“ = nicht ausgeführ
 
 ```bash
 $ docker compose exec web python -c "from jinja2 import Environment; import glob; [Environment().parse(open(f).read()) for f in glob.glob('templates/**/*.html', recursive=True)]"
-$ docker compose exec web python lexicon_data.py
+$ docker compose exec web python -m cms.lexicon_data
 ```
 
 Anschließend die geänderten Seiten im Browser unter http://127.0.0.1:5001 ansehen, auch in schmaler Fensterbreite für die Mobilansicht.

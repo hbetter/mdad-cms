@@ -8,6 +8,10 @@ Das Projekt wird von einer Person gepflegt. Antworte auf Deutsch.
 - `docs/Dokumentation.md`: Architektur, Datenmodell, Routen; Arbeitsregeln in B5
 - `README.md`: Start, Befehle, CSV-Import/-Export
 
+Der Anwendungscode liegt im Paket `cms/`; Importe immer mit Paketnamen
+(`from cms.models import db`). `app.py` (Startpunkt), einmalige Skripte,
+`templates/` und `static/` bleiben im Projektordner.
+
 `equipe-pq/` und `mensch-pflege/` sind eigenständige statische Seiten, nicht
 Teil des CMS. Alles darin ist öffentlich abrufbar.
 
@@ -17,7 +21,7 @@ Nur in Docker, nichts auf dem Host installieren. Website: http://127.0.0.1:5001
 
 - Start: `docker compose up -d --build`
 - Tests: `docker compose exec web pytest -q`
-- Nach Änderung an `content/lexicon.md`: `docker compose exec web python lexicon_data.py`
+- Nach Änderung an `content/lexicon.md`: `docker compose exec web python -m cms.lexicon_data`
 
 ## Änderungen
 

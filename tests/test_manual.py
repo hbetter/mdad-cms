@@ -2,7 +2,7 @@
 
 import re
 
-import manual
+from cms import manual
 
 
 def test_manual_page_for_admin(admin_client):

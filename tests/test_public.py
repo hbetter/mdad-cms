@@ -117,7 +117,7 @@ def test_academy_without_certifications(client):
 def test_academy_chapters_and_slots_match_page(app, admin_id, client):
     # Jeder Menueeintrag hat sein Sprungziel, und jeder Slot wird ausgegeben.
     import re
-    import views
+    from cms import views
     count = views.PAGE_SLOT_COUNT["academy"]
     for slot in range(1, count + 1):
         create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_academy=True,
@@ -132,7 +132,7 @@ def test_academy_chapters_and_slots_match_page(app, admin_id, client):
 
 
 def test_upcoming_events_limited_per_category(app, admin_id):
-    import views
+    from cms import views
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     for day in range(1, 6):
         create_event(app, admin_id, title=f"Webinar {day}", category="webinar",
@@ -144,7 +144,7 @@ def test_upcoming_events_limited_per_category(app, admin_id):
 
 def test_running_event_still_counts_as_upcoming(app, admin_id):
     # Begonnen, aber noch nicht beendet: erscheint weiterhin
-    import views
+    from cms import views
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     create_event(app, admin_id, title="Laeuft gerade",
                  starts_at=now - timedelta(hours=1), ends_at=now + timedelta(hours=1))
@@ -188,7 +188,7 @@ def test_sitemap_lists_pages_and_visible_profiles(app, client):
 
 
 def test_robots_and_lexicon_preview(client):
-    from lexicon_data import build_lexicon
+    from cms.lexicon_data import build_lexicon
     _groups, terms = build_lexicon()
     slug = next(iter(terms))
     response = client.get(f"/lexicon/{slug}/preview")

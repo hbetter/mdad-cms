@@ -8,16 +8,16 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 from flask_bcrypt import generate_password_hash
 from flask_login import current_user
 
-import mailer
-import manual
-from auth import (
+from cms import mailer
+from cms import manual
+from cms.auth import (
     CHARACTER_RULES, SPECIAL_CHARACTERS_HINT, admin_required, password_problem,
 )
-from members import (
+from cms.members import (
     ACCOUNT_SETUP_MAX_AGE, EMAIL_PATTERN, apply_profile_form, delete_avatar, email_taken,
     hash_token, now_utc, password_link, save_avatar,
 )
-from models import db, ArticleMessage, Invitation, Profile, User, ROLES, ROLE_MEMBER
+from cms.models import db, ArticleMessage, Invitation, Profile, User, ROLES, ROLE_MEMBER
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
 

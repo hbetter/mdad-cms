@@ -17,13 +17,13 @@ from flask_login import (
 from flask_migrate import Migrate
 from flask_wtf.csrf import CSRFError
 
-from models import db, User, Article, Section, Event, Profile, STATUS_PUBLISHED
-from auth import admin_required
-from extensions import csrf, limiter
-import csv_transfer
-import images
-import lexicon_data
-import view_as
+from cms.models import db, User, Article, Section, Event, Profile, STATUS_PUBLISHED
+from cms.auth import admin_required
+from cms.extensions import csrf, limiter
+from cms import csv_transfer
+from cms import images
+from cms import lexicon_data
+from cms import view_as
 
 
 # Jede Beitragkarte kann unabhängig auf mehreren dieser Seiten erscheinen
@@ -88,7 +88,11 @@ LANDSCAPE_HEIGHT = 715
 PORTRAIT_WIDTH = 900
 PORTRAIT_HEIGHT = 1200
 
-app = Flask(__name__)
+# Projektordner (eine Ebene ueber cms/). Dort liegen templates/, static/ und
+# data/. Ohne root_path wuerde Flask sie in cms/ suchen.
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+app = Flask(__name__, root_path=PROJECT_ROOT)
 # Hinter Nginx (nginx/playfulfuture.de.conf): X-Forwarded-Proto/-Host/-For
 # des vorgeschalteten Proxys uebernehmen, damit url_for(..., _external=True)
 # (z. B. sitemap.xml) https://playfulfuture.de statt http:// erzeugt. Ohne
@@ -121,7 +125,8 @@ app.config["WTF_CSRF_TIME_LIMIT"] = None
 # Datenbank in data/postgres nicht im Repository und im Produktionsbetrieb
 # per Volume eingebunden, siehe docker-compose.prod.yml). Ausgeliefert ueber
 # die Route /uploads/<dateiname> bzw. in Produktion direkt von Nginx.
-app.config["UPLOAD_FOLDER"] = os.path.join("data", "uploads")
+# Vollstaendiger Pfad, unabhaengig vom Verzeichnis, aus dem gestartet wird.
+app.config["UPLOAD_FOLDER"] = os.path.join(PROJECT_ROOT, "data", "uploads")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB
 app.config["ALLOWED_EXTENSIONS"] = {"png", "jpg", "jpeg", "gif", "webp"}
 
@@ -1454,9 +1459,9 @@ def sitemap():
 # Nutzerbereich (Profil, Einladung, Passwort, Community) und Admin-Bereich
 # (Nutzer, Einladungen, Portalkonfiguration) als Blueprints, siehe
 # members.py und admin.py.
-import members  # noqa: E402
-import admin  # noqa: E402
-import submissions  # noqa: E402
+from cms import members  # noqa: E402
+from cms import admin  # noqa: E402
+from cms import submissions  # noqa: E402
 
 app.register_blueprint(members.bp)
 app.register_blueprint(admin.bp)

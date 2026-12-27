@@ -16,14 +16,14 @@
 # ausgefuehrt, sondern als Text angezeigt.
 #
 # Pruefen auf der Kommandozeile:
-#   python manual.py
+#   python -m cms.manual
 
 import html
 import os
 import re
 
 
-_DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")
+_DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs")
 MANUAL_FILE = os.path.join(_DOCS, "Bedienungsanleitung.md")
 # Anleitung fuer Community-Mitglieder (/account/help, members.manual)
 MEMBER_MANUAL_FILE = os.path.join(_DOCS, "Anleitung-Community.md")

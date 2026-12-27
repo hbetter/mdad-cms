@@ -6,8 +6,8 @@ import os
 from PIL import Image
 
 from conftest import create_section, create_user, flashes, get, image_bytes, uploaded_files
-from models import Section, db
-import views
+from cms.models import Section, db
+from cms import views
 
 
 def sections(app):

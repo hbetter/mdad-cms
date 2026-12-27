@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -357,24 +357,30 @@ Die Flask-App liest und schreibt die Datenbank und den Upload-Ordner, verschickt
 
 ### Module
 
+Der Code, den die Website im Betrieb braucht, liegt seit 27.12.2026 im Python-Paket `cms/`. Im Projektordner bleiben der Startpunkt `app.py`, die von Hand gestarteten Hilfsskripte, `tests/` sowie `templates/`, `static/`, `content/`, `docs/` und `data/`. Wo in dieser Dokumentation nur ein Dateiname wie `views.py` steht, ist die Datei in `cms/` gemeint.
+
+- **Importe** immer mit Paketnamen: `from cms.models import db`, `from cms import mailer`.
+- **Kommandozeile:** Module aus `cms/` mit `python -m` starten, z. B. `python -m cms.csv_transfer`; `python cms/csv_transfer.py` funktioniert nicht.
+- **Pfade:** `PROJECT_ROOT` in `cms/views.py` ist der Projektordner. Er ist der `root_path` der App (daher findet Flask `templates/` und `static/`) und Grundlage von `UPLOAD_FOLDER`. `UPLOAD_FOLDER` ist ein vollständiger Pfad und wird überall unverändert verwendet, nie mit `root_path` zusammengesetzt.
+
 | Datei | Aufgabe |
 | --- | --- |
-| `app.py` | Startpunkt, importiert `app` aus `views.py` |
-| `views.py` | Konfiguration, öffentliche Seiten, Administrations-Routen, Bild-Upload, Jinja-Filter, Konstanten; registriert die Blueprints |
-| `members.py` | Blueprint `members`: eigenes Profil, Foto, Passwort, Einladung annehmen, Passwort vergessen, Community |
-| `admin.py` | Blueprint `admin` (Präfix `/admin`): Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung |
-| `submissions.py` | Blueprint `submissions`: Artikel der Mitglieder (`/account/articles…`) und deren Prüfung durch Admins (`/admin/submissions…`), Zustandswechsel, Korrespondenz, Benachrichtigungen (A7) |
-| `view_as.py` | Blueprint `view_as`: Ansicht als Mitglied für Admins (A5), nur lesend |
-| `richtext.py` | `clean()`: lässt in Texten von Mitgliedern nur erlaubte Tags durch (stdlib `html.parser`, kein Zusatzpaket) |
+| `app.py` | Startpunkt, importiert `app` aus `cms/views.py`; bleibt im Projektordner, weil gunicorn (`app:app`) und `flask run` ihn dort erwarten |
+| `cms/views.py` | Konfiguration, öffentliche Seiten, Administrations-Routen, Bild-Upload, Jinja-Filter, Konstanten; registriert die Blueprints |
+| `cms/members.py` | Blueprint `members`: eigenes Profil, Foto, Passwort, Einladung annehmen, Passwort vergessen, Community |
+| `cms/admin.py` | Blueprint `admin` (Präfix `/admin`): Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung |
+| `cms/submissions.py` | Blueprint `submissions`: Artikel der Mitglieder (`/account/articles…`) und deren Prüfung durch Admins (`/admin/submissions…`), Zustandswechsel, Korrespondenz, Benachrichtigungen (A7) |
+| `cms/view_as.py` | Blueprint `view_as`: Ansicht als Mitglied für Admins (A5), nur lesend |
+| `cms/richtext.py` | `clean()`: lässt in Texten von Mitgliedern nur erlaubte Tags durch (stdlib `html.parser`, kein Zusatzpaket) |
 | `migrate_article_status.py` | einmalige Schemaänderung für A7 (siehe B2 „Schemaänderungen“) |
-| `auth.py` | Decorators `admin_required` und `member_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
-| `extensions.py` | `CSRFProtect` und `Limiter`, getrennt angelegt, damit die Blueprints sie ohne Zirkelimport nutzen |
-| `mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
-| `models.py` | SQLAlchemy-Modelle |
-| `images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit` |
-| `csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
-| `lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
-| `manual.py` | wandelt `docs/Bedienungsanleitung.md` (Admins) und `docs/Anleitung-Community.md` (Mitglieder, `MEMBER_MANUAL_FILE`) in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python manual.py` |
+| `cms/auth.py` | Decorators `admin_required` und `member_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
+| `cms/extensions.py` | `CSRFProtect` und `Limiter`, getrennt angelegt, damit die Blueprints sie ohne Zirkelimport nutzen |
+| `cms/mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
+| `cms/models.py` | SQLAlchemy-Modelle |
+| `cms/images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit` |
+| `cms/csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
+| `cms/lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
+| `cms/manual.py` | wandelt `docs/Bedienungsanleitung.md` (Admins) und `docs/Anleitung-Community.md` (Mitglieder, `MEMBER_MANUAL_FILE`) in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python -m cms.manual` |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 | `CLAUDE.md`, `.claude/settings.json` | Anweisungen und Einstellungen für Claude Code, siehe B5 „Arbeiten mit Claude“ |
@@ -620,7 +626,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_view_as.py` | Ansicht als Mitglied: Mitglieder-Seiten sichtbar, Administration gesperrt, Speichern/Einreichen/Löschen abgewiesen, Beenden, Abmelden, nur Admins, nicht für Admins/gesperrte/fehlende Konten, Ende bei Sperre, Knopf nur bei aktiven Mitgliedern |
 | `test_submissions.py` | Artikel aus der Community: `richtext.clean`, Zugriff (nur eigene, keine Entwürfe für Admins), Entwurf, Einreichen, Zurückziehen, Ablehnen, erneut Einreichen, Veröffentlichen (nur mit Seite), Inhaltssperre veröffentlichter Artikel, Zurücknehmen, Korrespondenz, „bearbeitet“-Vermerk, E-Mails, Autorenzeile, öffentliche Seiten nur `published`, Konto löschen, Export, Mitglieder-Anleitung |
 | `test_manual.py` | Bedienungsanleitung: Seite und Menüeintrag, Zugriff nur für Admins, alle Inhaltsverzeichnis-Links treffen einen Anker, Markdown-Umwandlung, Maskieren von HTML und unsicheren Links |
-| `test_startup.py` | Start ohne `SECRET_KEY` bricht in Produktion ab, Entwicklungs-Schlüssel, `app.py` |
+| `test_startup.py` | Start ohne `SECRET_KEY` bricht in Produktion ab, Entwicklungs-Schlüssel, `app.py`, Uploads/`static/`/`templates/` liegen im Projektordner |
 
 ```bash
 docker compose exec web pytest -q                 # alle Tests
@@ -630,13 +636,13 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird der Anwendungscode; ausgenommen sind `tests/`, `init_db.py`, `change_pw.py`, `migrate_article_status.py`, `logos_download/`, die statischen Seiten `equipe-pq/` und `mensch-pflege/` sowie `data/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 19.12.2026: 373 Tests, Abdeckung 98 %.
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 27.12.2026: 397 Tests, Abdeckung 99 %.
 
 ### Weitere Prüfungen nach Änderungen
 
 ```bash
 docker compose exec web python -c "from jinja2 import Environment; import glob; [Environment().parse(open(f).read()) for f in glob.glob('templates/**/*.html', recursive=True)]"
-docker compose exec web python lexicon_data.py
+docker compose exec web python -m cms.lexicon_data
 ```
 
 Danach die geänderten Seiten unter http://127.0.0.1:5001 ansehen, auch in schmaler Fensterbreite. Zum Testen mit `admin`/`pw` anmelden, am Ende abmelden und Teständerungen zurücknehmen. Wenn der Browser alte HTML-Seiten zeigt, `?nocache=1` an die Adresse hängen.

@@ -17,7 +17,7 @@ from email.utils import formataddr
 from cryptography.fernet import Fernet, InvalidToken
 from flask import current_app
 
-from models import db, PortalSettings
+from cms.models import db, PortalSettings
 
 SMTP_SECURITY_CHOICES = [
     ("starttls", "STARTTLS (meist Port 587)"),
