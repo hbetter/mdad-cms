@@ -522,6 +522,7 @@ Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die
 - die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Qualifizierung“) und ihre Texte
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
+- die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
 - die **Twiggy-Animation** und die **Videos** auf der Startseite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon)
 - **Impressum** und **Datenschutz**

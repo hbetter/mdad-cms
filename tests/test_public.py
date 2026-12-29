@@ -258,6 +258,27 @@ def test_contact_page_sections_open_their_forms(client):
         assert html.count(f'id="{modal}"') == 1, modal
 
 
+def test_offer_buttons_lead_to_contact_sections(client):
+    def main_of(path):
+        html = client.get(path).get_data(as_text=True)
+        return html[html.index("<main"):html.index("</main>")]
+
+    spielraum = 'href="/contact#spielraum" class="btn btn-maroon{}">Spielraum anfragen</a>'
+    index, consulting, contact = main_of("/"), main_of("/consulting"), main_of("/contact")
+    assert index.count(spielraum.format("")) == 1
+    assert consulting.count(spielraum.format(" btn-lg")) == 2
+    assert index.count('href="/contact#zertifizierung" class="btn btn-maroon">'
+                       'Zertifizierung anfragen</a>') == 1
+    for path in ("/consulting", "/academy"):
+        assert f'href="{path}" class="btn btn-maroon">Mehr erfahren</a>' in index
+    for page in (index, consulting):
+        assert "Probespielraum anfragen" not in page
+        assert "Weitere Informationen" not in page
+    # Die Sprungziele gibt es auf der Kontaktseite genau einmal
+    for anchor in ("spielraum", "zertifizierung"):
+        assert contact.count(f'id="{anchor}"') == 1
+
+
 def test_newsletter_form_appears_once_per_page(client):
     # Kontaktseite: direkt auf der Seite, dafuer ohne Newsletter-Fenster
     html = client.get("/contact").get_data(as_text=True)

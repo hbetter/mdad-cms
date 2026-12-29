@@ -230,10 +230,11 @@
   {% endwith %}
 
   <!-- KOSTENPFLICHTIGES ANGEBOT: DURCHSTARTEN - links Probespielraum im
-       Unternehmen ("Probespielraum anfragen" -> Spielraum-Formular,
-       "Weitere Informationen" -> Beratungs-Seite), rechts Spiele Coach
-       Qualifizierung mit Terminen ("Platz sichern" -> Spiele-Coach-Formular,
-       "Weitere Informationen" -> Akademie-Seite). -->
+       Unternehmen ("Spielraum anfragen" -> Kontaktseite #spielraum,
+       "Mehr erfahren" -> Beratungs-Seite), rechts Spiele Coach
+       Qualifizierung mit Terminen ("Zertifizierung anfragen" ->
+       Kontaktseite #zertifizierung,
+       "Mehr erfahren" -> Akademie-Seite). -->
   {% call m.section_card("Kostenpflichtiges Angebot", "Durchstarten", id="durchstarten") %}
           <div class="row row-cols-1 row-cols-md-2 g-3 offer-grid">
             <div class="col">
@@ -242,8 +243,8 @@
                 <h3 class="h5 mt-2 mb-2">Hole das Spiel in dein Unternehmen</h3>
                 <p class="small mb-3">In einem firmeninternen Probespielraum erlebt dein Team, wie das Spiel bei euch wirkt.</p>
                 <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spielraumModal">Probespielraum anfragen</button>
-                  <a href="{{ url_for('consulting') }}" class="btn btn-maroon">Weitere Informationen</a>
+                  <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon">Spielraum anfragen</a>
+                  <a href="{{ url_for('consulting') }}" class="btn btn-maroon">Mehr erfahren</a>
                 </div>
               </div>
             </div>
@@ -254,8 +255,8 @@
                 <p class="small mb-3">In der zweitägigen Qualifizierung lernst du, das Spiel selbst anzuleiten, und setzt {{ m.lexicon_link("play2change", "play2change©") }} in deinen Prozessen ein.</p>
                 {{ offer_dates("certification") }}
                 <div class="d-flex flex-wrap gap-2 mt-auto">
-                  <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spieleCoachModal">Platz sichern</button>
-                  <a href="{{ url_for('academy') }}" class="btn btn-maroon">Weitere Informationen</a>
+                  <a href="{{ url_for('contact', _anchor='zertifizierung') }}" class="btn btn-maroon">Zertifizierung anfragen</a>
+                  <a href="{{ url_for('academy') }}" class="btn btn-maroon">Mehr erfahren</a>
                 </div>
               </div>
             </div>

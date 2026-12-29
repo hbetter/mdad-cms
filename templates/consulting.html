@@ -161,7 +161,7 @@
             </div>
           </div>
           <div class="d-flex flex-wrap gap-3 mt-5">
-            <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spielraumModal">Probespielraum anfragen</button>
+            <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon btn-lg">Spielraum anfragen</a>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[3] %}
@@ -225,7 +225,7 @@
             </div>
           </div>
           <div class="d-flex flex-wrap gap-3 mt-5">
-            <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spielraumModal">Probespielraum anfragen</button>
+            <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon btn-lg">Spielraum anfragen</a>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[4] %}
