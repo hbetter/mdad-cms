@@ -1,6 +1,3 @@
-@app.route("/robots.txt")
-def robots():
-    return """User-agent: *
+User-agent: *
 Allow: /
-Sitemap: https://www.mensch-denk-an.dich.de/sitemap.xml
-""", 200, {"Content-Type": "text/plain"}
+Sitemap: {{ url_for('sitemap', _external=True) }}

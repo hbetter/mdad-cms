@@ -1357,6 +1357,12 @@ def uploaded_file(filename):
     )
 
 
+@app.route("/contact")
+def contact():
+    banner = get_banner_text()
+    return render_template("contact.html", banner=banner)
+
+
 @app.route("/imprint")
 def imprint():
     banner = get_banner_text()
@@ -1434,19 +1440,15 @@ def logout():
 @app.route("/sitemap.xml")
 def sitemap():
     pages = []
-    pages.append({
-        "loc": url_for("index", _external=True),
-        "lastmod": datetime.utcnow().date().isoformat()
-    })
-    pages.append({
-        "loc": url_for("stories", _external=True),
-        "lastmod": datetime.utcnow().date().isoformat()
-    })
-    # Community: Uebersicht und je eine Detailseite pro sichtbarem Profil
-    pages.append({
-        "loc": url_for("members.community", _external=True),
-        "lastmod": datetime.utcnow().date().isoformat()
-    })
+    # Oeffentliche Seiten fuer Suchmaschinen; neue Seiten hier ergaenzen.
+    # "contact" fehlt, solange die Kontaktseite noch leer ist.
+    for endpoint in ("index", "consulting", "academy", "lexicon", "stories",
+                     "members.community"):
+        pages.append({
+            "loc": url_for(endpoint, _external=True),
+            "lastmod": datetime.utcnow().date().isoformat(),
+        })
+    # Community: je eine Detailseite pro sichtbarem Profil
     for profile in members.visible_profiles_query().all():
         pages.append({
             "loc": url_for("members.community_detail", profile_id=profile.id, _external=True),
@@ -1454,6 +1456,12 @@ def sitemap():
         })
 
     return render_template("sitemap.xml", pages=pages)
+
+
+@app.route("/robots.txt")
+def robots():
+    # Verweist Suchmaschinen auf die Sitemap der jeweils aufgerufenen Domain
+    return render_template("robots.txt"), 200, {"Content-Type": "text/plain; charset=utf-8"}
 
 
 # Nutzerbereich (Profil, Einladung, Passwort, Community) und Admin-Bereich

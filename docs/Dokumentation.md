@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“); am 29.12.2026: Kontaktseite `/contact`, `/sitemap.xml` vervollständigt, `/robots.txt` ergänzt, Formulartitel aus ActiveCampaign (A6). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -36,7 +36,11 @@ Die Anmeldung läuft für alle über `/login`; danach landen Admins in der Admin
 3. Passwort eingeben. Nach zu vielen Fehlversuchen (10 pro Minute, 30 pro Stunde) sperrt die Seite vorübergehend weitere Versuche.
 4. Abmelden über das Nutzermenü → „Abmelden“; es sendet ein Formular, ein einfacher Link reicht nicht. Den Link „Anmelden“ gibt es im Footer jeder Seite.
 
-**Die Navigationsleiste** passt sich an: Gäste sehen rechts auf allen Seiten den Call-to-Action „Gratis spielen“ (Spiele-Event-Formular; steht in `templates/base.html`). Zum Login führt der Link „Anmelden“ im Footer. Unter 1200 px Breite ist das Menü eingeklappt (Menü-Icon), damit Logo, Menüpunkte und Call-to-Action in eine Zeile passen. Angemeldete sehen dort stattdessen das **Nutzermenü**: ihr Profilfoto bzw. ihre Initialen mit einem Aufklappmenü. Der Menüpunkt der gerade geöffneten Seite (Beratung, Akademie samt „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community samt Profil-Detailseiten) ist rot hervorgehoben.
+**Die Navigationsleiste** passt sich an: Gäste sehen rechts auf allen Seiten den Call-to-Action „Gratis spielen“ (Spiele-Event-Formular; steht in `templates/base.html`). Zum Login führt der Link „Anmelden“ im Footer. „Kontakt“ führt zur Kontaktseite (`/contact`). Unter 1200 px Breite ist das Menü eingeklappt (Menü-Icon), damit Logo, Menüpunkte und Call-to-Action in eine Zeile passen. Angemeldete sehen dort stattdessen das **Nutzermenü**: ihr Profilfoto bzw. ihre Initialen mit einem Aufklappmenü. Der Menüpunkt der gerade geöffneten Seite (Beratung, Akademie samt „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community samt Profil-Detailseiten, Kontakt) ist rot hervorgehoben.
+
+**Sitemap für Suchmaschinen (`/sitemap.xml`):** listet Startseite, Beratung, Akademie, „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community und die sichtbaren Profile. Bei jeder Änderung am Aufbau der Website `sitemap()` (`cms/views.py`) anpassen (siehe B5). `/robots.txt` (`templates/robots.txt`) verweist auf die Sitemap der jeweils aufgerufenen Domain.
+
+**Kontaktseite (`/contact`, `templates/contact.html`):** zeigt vorerst nur den Kopfbereich mit der Überschrift „Kontakt“; die ActiveCampaign-Formulare folgen. Solange sie leer ist, steht sie nicht in `/sitemap.xml`.
 
 **Beratung und Akademie** führen in der Navigation direkt zur jeweiligen Seite (oben). Fährt man mit der Maus darüber oder erreicht sie per Tab-Taste, klappt ein Menü auf: oben „Überblick“ (zum Seitenanfang, für alle, die nicht wissen, dass der Menüpunkt selbst anklickbar ist), darunter eine Trennlinie und dann die Kapitel der Seite in derselben Reihenfolge wie auf der Seite (bei Akademie nach einer weiteren Linie zusätzlich „Begriffe verständlich erklärt“). Auf der jeweiligen Seite ist „Überblick“ hervorgehoben. Auf Touch-Geräten und bei eingeklappter Navigation (unter 1200 px) öffnet der erste Tipp das Menü, der zweite die Seite. Gesteuert wird das über die Klasse `nav-hover` (CSS in `custom.css`, kleines Skript in `base.html`). Jeder Kapitel-Eintrag trägt den Kicker der Sektion als Text und springt zu deren `id`. Die Listen stehen in `templates/base.html` (`consulting_chapters`, `academy_chapters`) – ändern sich Kicker, `id` oder Reihenfolge einer Sektion in `consulting.html` bzw. `academy.html`, dort mitziehen.
 
@@ -270,6 +274,8 @@ Fünf Anmeldeformulare von ActiveCampaign (AC) sind als Fenster in jede Seite ei
 | Newsletter | 14 | `#newsletterModal` |
 | Webinar | 22 | `#webinarModal` |
 
+**Titel und Einleitung** kommen aus dem AC-Formular und werden nur in ActiveCampaign gepflegt. Der Kopf des Fensters enthält nur das Schließen-Kreuz (Klasse `ac-modal-header`) und liegt oben rechts über dem Formular, sodass Titel und Kreuz in einer Zeile stehen; beide bleiben beim Scrollen oben sichtbar; `aria-label` am Modal benennt das Fenster für Screenreader. Bis zum 29.12.2026 standen eigene Titel in `base.html`, und `ac-formulare.css` blendete die AC-Titel samt aller HTML-Blöcke der Formulare aus.
+
 Die Angebotskacheln der Indexseite (Sektionen „Kostenfreies Angebot“ und „Kostenpflichtiges Angebot“) öffnen Spiele-Event-, Probe-Spielraum-, Newsletter- und Spiele-Coach-Formular sowie die Terminbuchung; „Weitere Informationen“ führt zur Beratungs- bzw. Akademie-Seite. Das Probe-Spielraum-Formular öffnen die roten Buttons „Probespielraum anfragen“ auf der Indexseite sowie in zwei Sektionen der Beratungs-Seite (Geschäftsführung, Personal/Gesundheit). In der eigenen Sektion „Kostenfreie Angebote“ (ohne Kicker und Titel, Sprungmarke `#kostenfreie-angebote`) unter den Projektpartnern stehen unter dem Satz „Lass uns über dein Vorhaben sprechen …“ drei Buttons nebeneinander: „Beratungsgespräch“ (Terminbuchung), „Gratis spielen“ (Spiele-Event-Formular) und „Newsletter“ (Newsletter-Formular). Das Spiele-Event-Formular öffnet außerdem der Call-to-Action „Gratis spielen“ in der Navigationsleiste aller Seiten (für Gäste). Das Spiele-Coach-Formular öffnen „Platz sichern“ in der Sektion „Kostenpflichtiges Angebot“ der Indexseite sowie „Sichere dir deinen Platz“ in der Sektion „Dein Booster im Veränderungsprozess“ der Akademie-Seite. Daneben öffnet „Erfrage eine Inhouse Schulung*“ das E-Mail-Programm mit einer Nachricht an i.p@mdad.de (Betreff „Anfrage für Inhouse Qualifizierung“). Die Formularinhalte selbst werden in ActiveCampaign gepflegt, nicht im CMS.
 
 ### Terminbuchung Beratungsgespräch
@@ -468,10 +474,10 @@ Jede Route hat genau eine von vier Schutzstufen: öffentlich, `login_required` (
 
 | Route | Methode | Schutz | Datei / Funktion |
 | --- | --- | --- | --- |
-| `/`, `/consulting`, `/academy`, `/stories` | GET | öffentlich | `views.py` |
+| `/`, `/consulting`, `/academy`, `/stories`, `/contact` | GET | öffentlich | `views.py` |
 | `/archive` | GET | öffentlich, aber nicht verlinkt (`noindex`) | `views.py` |
 | `/lexicon`, `/lexicon/<slug>/preview` | GET | öffentlich | `views.py` |
-| `/imprint`, `/privacy`, `/sitemap.xml`, `/uploads/<pfad>` | GET | öffentlich | `views.py` |
+| `/imprint`, `/privacy`, `/sitemap.xml`, `/robots.txt`, `/uploads/<pfad>` | GET | öffentlich | `views.py` |
 | `/login` | GET, POST | öffentlich, Limit 10/min, 30/h | `views.login` |
 | `/logout` | POST | – | `views.logout` |
 | `/dashboard` | GET | Admin | `views.dashboard` |
@@ -562,6 +568,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `base.html` | Hinweisbalken „Nur Ansicht“ samt „Ansicht beenden“ in der Mitglieder-Ansicht (A5), Navbar („Gratis spielen“ für Gäste, sonst Nutzermenü; der Menüpunkt der geöffneten Seite bekommt per `request.endpoint` die Klasse `active` und `aria-current="page"`), Footer mit „Anmelden“, fünf AC-Formular-Modals, Lexikon-Modal |
 | `_user_menu.html` | Nutzermenü: Avatar bzw. Initialen mit Dropdown (Mein Profil, Öffentliche Ansicht, Passwort ändern, Meine Artikel und Anleitung für Mitglieder, Administration für Admins, Abmelden); auf dem Handy als Block im aufgeklappten Menü |
 | `index.html`, `consulting.html`, `academy.html`, `stories.html` | Öffentliche Seiten mit festen Abschnitten und Slots für Sektionen |
+| `contact.html` | Kontaktseite, vorerst nur mit Überschrift |
 | `archive.html` | Archiv ausrangierter fester Abschnitte (nicht verlinkt, ohne Slots) |
 | `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel inkl. „Weiterlesen“-Fenster (Text vor `##`); Makro `article_byline` für „von …“ unter Community-Artikeln |
 | `_correspondence.html`, `_richtext_toolbar.html` | Korrespondenz eines Artikels; Werkzeugleiste für Textfelder (Skript `static/js/richtext-toolbar.js`) |
@@ -578,7 +585,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `lexicon.html`, `_lexicon_preview.html`, `_lexicon_entry_text.html` | Lexikonseite und -fenster |
 | `alle_ac_formulare.html` | Sammelseite **ohne Route**, wird als Datei geöffnet; bindet CSS/JS deshalb mit relativen Pfaden statt `url_for()` ein |
 
-**Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, `.termin-title`, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare, inkl. Ausblenden der doppelten AC-Titel im Modal; Formular 11 braucht eine eigene Regel) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
+**Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, `.termin-title`, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
 
 **Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`), die Bedienungsanleitung für Mitarbeiterinnen (`Bedienungsanleitung.md`), die Anleitung für Community-Mitglieder (`Anleitung-Community.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
 
@@ -597,6 +604,7 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 - **Zustände der Artikel** nur über `submissions.change_status()` wechseln, damit Korrespondenz und E-Mail nicht fehlen.
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
 - **Tests mitziehen:** Jede neue Funktion und jede Fehlerbehebung bekommt einen Test in `tests/`; vor dem Commit laufen alle Tests (`docker compose exec web pytest -q`).
+- **Sitemap mitziehen:** Ändert sich der Aufbau der Website (öffentliche Seite neu, entfernt oder umbenannt), jedes Mal `sitemap()` in `cms/views.py` und den Test dazu anpassen. Leere oder nicht verlinkte Seiten (`/archive`) gehören nicht hinein.
 - **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren. Betrifft es Mitglieder (Profil, Artikel, Einreichen), ebenso `docs/Anleitung-Community.md`.
 
 ### Arbeiten mit Claude
@@ -612,7 +620,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | Datei | Prüft |
 | --- | --- |
 | `conftest.py` | gemeinsame Hilfen: Test-Datenbank, Upload-Ordner, Mail-Ersatz, angemeldete Test-Clients (Admin, Mitglied), Testdaten |
-| `test_public.py` | öffentliche Seiten, Zuordnung der Beiträge zu den Seiten, Banner, Sektionen in Slots, kommende Termine, Uploads, Sitemap, Lexikon-Vorschau |
+| `test_public.py` | öffentliche Seiten, Zuordnung der Beiträge zu den Seiten, Banner, Sektionen in Slots, kommende Termine, Uploads, Sitemap, Lexikon-Vorschau, Kontaktseite, Formulartitel aus ActiveCampaign |
 | `test_auth.py` | Anmelden/Abmelden, gesperrte Konten, Zugriffsrechte (Gast → Login, Mitglied → 403), CSRF-Schutz, Rate-Limiter, Passwort-Richtlinie |
 | `test_articles.py` | Beiträge anlegen, bearbeiten, löschen, Banner-Regel, Bilder und `image_fit`, fremde Beiträge, zu große Uploads |
 | `test_sections.py` | Sektionen anlegen, bearbeiten, löschen, Slot-Platzierung und -Nummerierung, Hoch-/Querformat-Zuschnitt |
@@ -636,7 +644,7 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 27.12.2026: 397 Tests, Abdeckung 99 %.
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 29.12.2026: 402 Tests, Abdeckung 99 %.
 
 ### Weitere Prüfungen nach Änderungen
 

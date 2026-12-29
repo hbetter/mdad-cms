@@ -180,38 +180,41 @@ form._form ._submit:hover {
   margin: 0 !important;   /* AC setzt margin-top: 25px */
 }
 
-/* Spielraum-Formular im Modal (ID 16): Titel und Beschreibungstext
-   kommen dort bereits aus dem Modal-Header (siehe base.html,
-   #spielraumModal) - das Formular selbst brachte beides zusaetzlich
-   mit ("_field_header"/"_field_html" am Formularanfang), was zu einer
-   sichtbaren Dopplung fuehrte. Daher hier ausgeblendet; betrifft nur
-   dieses eine Formular im Modal-Kontext. */
-.modal-body form._form_16 ._field_header,
-.modal-body form._form_16 ._field_html {
-  display: none !important;
+/* Titel und Einleitung kommen auch im Modal aus dem AC-Formular (Pflege in
+   ActiveCampaign). Der Modal-Kopf enthaelt nur das Schliessen-Kreuz und
+   liegt ohne eigene Hoehe oben rechts ueber dem Formular, damit Titel und
+   Kreuz in einer Zeile stehen. */
+.modal-content > .modal-header.ac-modal-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  padding: var(--bs-modal-padding, 1rem);
+  border-bottom: 0;
 }
+.ac-modal-header .btn-close { margin: 0; }
+/* Platz fuer das Kreuz, solange das Formular noch nicht geladen ist */
+.ac-modal-header + .modal-body { min-height: 4.5rem; }
 
-/* Gleiches Prinzip fuer die Formulare 8, 11 und 14 - Titel und
-   Beschreibungstext stehen jetzt im jeweiligen Modal-Header (siehe
-   base.html, #spieleCoachModal/#spieleEventModal/#newsletterModal).
-   Formular 11 hat im Unterschied zu den anderen keinen "_field_header"-
-   Wrapper um den Titel, deshalb dort direkt "._form-title" ausblenden. */
-.modal-body form._form_8 ._field_header,
-.modal-body form._form_8 ._field_html,
-.modal-body form._form_14 ._field_header,
-.modal-body form._form_14 ._field_html,
-.modal-body form._form_11 ._form-title,
-.modal-body form._form_11 ._field_html {
-  display: none !important;
+/* Titelzeile: so hoch wie das Kreuz (2.5rem), rechts Platz dafuer. Bleibt
+   beim Scrollen oben stehen, sonst liefen Felder unter das Kreuz. top/margin/
+   padding gleichen das Innenpolster von .modal-body aus (wie beim
+   Absende-Button unten). */
+.modal-body form._form:not(#_) ._form-content > ._field_header {
+  position: sticky !important;
+  top: calc(-1 * var(--bs-modal-padding, 1rem)) !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: calc(2.5rem + var(--bs-modal-padding, 1rem)) !important;
+  margin-top: calc(-1 * var(--bs-modal-padding, 1rem)) !important;
+  padding: var(--bs-modal-padding, 1rem) 3.25rem 0 0 !important;
+  background: #fff !important;
 }
-
-/* Gleiches Prinzip fuer Formular 22 (Webinar-Anmeldung) - Titel und
-   Beschreibungstext stehen jetzt im Modal-Header (siehe base.html,
-   #webinarModal); hat wie die Formulare 8/14/16 einen "_field_header"-
-   Wrapper um den Titel. */
-.modal-body form._form_22 ._field_header,
-.modal-body form._form_22 ._field_html {
-  display: none !important;
+.modal-body form._form:not(#_) ._field_header > ._form-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.25 !important;
 }
 
 /* ============================================================

@@ -10,7 +10,7 @@ from conftest import create_article, create_event, create_member, create_section
 
 @pytest.mark.parametrize("path", [
     "/", "/consulting", "/academy", "/stories", "/imprint", "/privacy",
-    "/archive", "/lexicon", "/community", "/login", "/password-reset",
+    "/archive", "/lexicon", "/community", "/contact", "/login", "/password-reset",
 ])
 def test_public_pages_load(client, path):
     response = client.get(path)
@@ -51,7 +51,7 @@ def test_articles_sorted_by_order_number(app, client, admin_id):
 def test_banner_text_shown_on_public_pages(app, client, admin_id):
     create_article(app, admin_id, title="Banner", is_banner=True,
                    description="Jetzt neu: Bannertext")
-    for path in ("/", "/consulting", "/academy", "/stories", "/imprint", "/privacy", "/lexicon"):
+    for path in ("/", "/consulting", "/academy", "/stories", "/contact", "/imprint", "/privacy", "/lexicon"):
         assert "Jetzt neu: Bannertext" in client.get(path).get_data(as_text=True), path
 
 
@@ -182,12 +182,22 @@ def test_sitemap_lists_pages_and_visible_profiles(app, client):
     response = client.get("/sitemap.xml")
     assert response.status_code == 200
     xml = response.get_data(as_text=True)
-    assert "http://localhost/stories" in xml
-    assert "http://localhost/community" in xml
+    for path in ("/", "/consulting", "/academy", "/lexicon", "/stories", "/community"):
+        assert f"<loc>http://localhost{path}</loc>" in xml, path
     assert xml.count("/community/") == 1
 
 
-def test_robots_and_lexicon_preview(client):
+def test_robots_txt_points_to_sitemap(client):
+    response = client.get("/robots.txt", headers={
+        "X-Forwarded-Proto": "https", "X-Forwarded-Host": "playfulfuture.de"})
+    assert response.status_code == 200
+    assert response.mimetype == "text/plain"
+    lines = response.get_data(as_text=True).splitlines()
+    assert lines == ["User-agent: *", "Allow: /",
+                     "Sitemap: https://playfulfuture.de/sitemap.xml"]
+
+
+def test_lexicon_preview(client):
     from cms.lexicon_data import build_lexicon
     _groups, terms = build_lexicon()
     slug = next(iter(terms))
@@ -203,7 +213,7 @@ def test_lexicon_page_contains_structured_data(client):
 
 
 @pytest.mark.parametrize("path", ["/", "/consulting", "/academy", "/stories", "/community",
-                                  "/lexicon", "/imprint", "/privacy"])
+                                  "/lexicon", "/contact", "/imprint", "/privacy"])
 def test_navbar_button_is_the_same_on_all_pages(client, path):
     # Gaeste sehen oben ueberall "Gratis spielen" (Spiele-Event-Formular);
     # der Login bleibt ueber den Footer erreichbar.
@@ -217,3 +227,25 @@ def test_navbar_button_is_the_same_on_all_pages(client, path):
 def test_navbar_button_hidden_when_logged_in(admin_client):
     html = admin_client.get("/").get_data(as_text=True)
     assert "Gratis spielen" not in html[html.index("<nav"):html.index("</nav>")]
+
+
+def test_contact_page_shows_title_and_is_linked(client):
+    html = client.get("/contact").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    assert main.count("<h1") == 1 and ">Kontakt</h1>" in main
+    navbar = html[html.index("<nav"):html.index("</nav>")]
+    assert 'class="nav-link active" href="/contact" aria-current="page">Kontakt' in navbar
+
+
+def test_form_modals_use_title_from_activecampaign(client):
+    # Titel und Einleitung stehen nur im AC-Formular: kein eigener Titel im
+    # Modal-Kopf und keine CSS-Regel, die sie im Formular ausblendet.
+    html = client.get("/").get_data(as_text=True)
+    for modal in ("spielraum", "spieleCoach", "spieleEvent", "newsletter", "webinar"):
+        start = html.index(f'id="{modal}Modal"')
+        block = html[start:html.index('class="_form_', start)]
+        assert 'aria-label="Formular' in block
+        assert "<h2" not in block and "text-secondary" not in block
+    css = client.get("/static/css/ac-formulare.css").get_data(as_text=True)
+    assert "_field_html" not in css
+    assert ".modal-body form._form_" not in css

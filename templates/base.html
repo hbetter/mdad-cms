@@ -102,7 +102,7 @@
                     <li class="nav-item"><a class="nav-link{% if request.endpoint == 'stories' %} active{% endif %}" href="{{ url_for('stories') }}"{% if request.endpoint == 'stories' %} aria-current="page"{% endif %}>Erfolgsgeschichten</a></li>
                     {% set community_active = request.endpoint in ('members.community', 'members.community_detail') %}
                     <li class="nav-item"><a class="nav-link{% if community_active %} active{% endif %}" href="{{ url_for('members.community') }}"{% if request.endpoint == 'members.community' %} aria-current="page"{% endif %}>Über uns</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Kontakt</a></li>
+                    <li class="nav-item"><a class="nav-link{% if request.endpoint == 'contact' %} active{% endif %}" href="{{ url_for('contact') }}"{% if request.endpoint == 'contact' %} aria-current="page"{% endif %}>Kontakt</a></li>
                 </ul>
                 {{ user_menu.user_menu_mobile() }}
             </div>
@@ -216,20 +216,19 @@
         </div>
     </footer>
 
+    {# ActiveCampaign-Formulare als Modals: Titel und Einleitung kommen aus dem
+       Formular selbst (Pflege in ActiveCampaign). Der Modal-Kopf enthaelt nur
+       das Schliessen-Kreuz; aria-label benennt das Fenster fuer Screenreader. #}
     <!-- Spielraum-Anmeldung (ActiveCampaign-Formular ID 16) als Modal -
          geoeffnet ueber den Button "Probespielraum anfragen" in der Sektion
          "Für Unternehmen" der Akademie-Seite (data-bs-target="#spielraumModal"). Liegt
          hier zentral in base.html, damit es auf jeder Seite nur einmal
          im DOM steht, unabhaengig davon, von welcher Seite/welchem
          Button aus geoeffnet wird. -->
-    <div class="modal fade" id="spielraumModal" tabindex="-1" aria-labelledby="spielraumModalLabel" aria-hidden="true">
+    <div class="modal fade" id="spielraumModal" tabindex="-1" aria-label="Formular Probe-Spielraum" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
             <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h2 class="h4 mb-1 fw-bold" id="spielraumModalLabel">Spiele mit uns in deinem Unternehmen!</h2>
-                        <div class="text-secondary">Buche für dein Unternehmen einen MENSCH DENK AN DICH® firmeninternen Probe Spielraum.</div>
-                    </div>
+                <div class="modal-header ac-modal-header">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                 </div>
                 <div class="modal-body">
@@ -241,17 +240,12 @@
     </div>
 
     <!-- Spiele-Coach-Anmeldung (ActiveCampaign-Formular ID 8) als Modal.
-         Ueberschrift/Untertitel wie im Formular selbst (ActiveCampaign).
          Noch ohne eigenen Oeffnen-Button - vorbereitet wie
          #spielraumModal, fuer eine spaetere Verknuepfung. -->
-    <div class="modal fade" id="spieleCoachModal" tabindex="-1" aria-labelledby="spieleCoachModalLabel" aria-hidden="true">
+    <div class="modal fade" id="spieleCoachModal" tabindex="-1" aria-label="Formular Spiele Coach" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
             <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h2 class="h4 mb-1 fw-bold" id="spieleCoachModalLabel">Lasse dich als Spiele Coach zertifizieren!</h2>
-                        <div class="text-secondary">Melde dich an und werde Teil der MENSCH DENK AN DICH® Spiele Coach Community.</div>
-                    </div>
+                <div class="modal-header ac-modal-header">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                 </div>
                 <div class="modal-body">
@@ -263,17 +257,12 @@
     </div>
 
     <!-- Spiele-Event-Anmeldung (ActiveCampaign-Formular ID 11) als Modal.
-         Ueberschrift/Untertitel wie im Formular selbst (ActiveCampaign).
          Noch ohne eigenen Oeffnen-Button - vorbereitet wie
          #spielraumModal, fuer eine spaetere Verknuepfung. -->
-    <div class="modal fade" id="spieleEventModal" tabindex="-1" aria-labelledby="spieleEventModalLabel" aria-hidden="true">
+    <div class="modal fade" id="spieleEventModal" tabindex="-1" aria-label="Formular Spiele Event" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
             <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h2 class="h4 mb-1 fw-bold" id="spieleEventModalLabel">Sichere dir deinen Platz am Spieltisch!</h2>
-                        <div class="text-secondary">Melde dich jetzt zur Teilnahme an einem MENSCH DENK AN DICH® Spiele Event an.</div>
-                    </div>
+                <div class="modal-header ac-modal-header">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                 </div>
                 <div class="modal-body">
@@ -285,17 +274,12 @@
     </div>
 
     <!-- Newsletter-Anmeldung (ActiveCampaign-Formular ID 14) als Modal.
-         Ueberschrift/Untertitel wie im Formular selbst (ActiveCampaign).
          Wird ueber den Hero-Button "Newsletter bestellen" auf der
          Startseite geoeffnet (data-bs-target="#newsletterModal"). -->
-    <div class="modal fade" id="newsletterModal" tabindex="-1" aria-labelledby="newsletterModalLabel" aria-hidden="true">
+    <div class="modal fade" id="newsletterModal" tabindex="-1" aria-label="Formular Newsletter" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
             <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h2 class="h4 mb-1 fw-bold" id="newsletterModalLabel">Bleibe auf dem Laufenden!</h2>
-                        <div class="text-secondary">Melde dich jetzt für unseren Newsletter an.</div>
-                    </div>
+                <div class="modal-header ac-modal-header">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                 </div>
                 <div class="modal-body">
@@ -307,17 +291,12 @@
     </div>
 
     <!-- Webinar-Anmeldung (ActiveCampaign-Formular ID 22) als Modal.
-         Ueberschrift/Untertitel wie im Formular selbst (ActiveCampaign).
          Noch ohne eigenen Oeffnen-Button - vorbereitet wie die anderen
          Formular-Modals, fuer eine spaetere Verknuepfung. -->
-    <div class="modal fade" id="webinarModal" tabindex="-1" aria-labelledby="webinarModalLabel" aria-hidden="true">
+    <div class="modal fade" id="webinarModal" tabindex="-1" aria-label="Formular Webinar" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
             <div class="modal-content">
-                <div class="modal-header">
-                    <div>
-                        <h2 class="h4 mb-1 fw-bold" id="webinarModalLabel">Sichere dir deinen Platz im Webinar!</h2>
-                        <div class="text-secondary">Melde dich jetzt zur Teilnahme an einem MENSCH DENK AN DICH® Webinar an.</div>
-                    </div>
+                <div class="modal-header ac-modal-header">
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                 </div>
                 <div class="modal-body">

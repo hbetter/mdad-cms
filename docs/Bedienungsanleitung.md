@@ -4,7 +4,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.
 
 Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
 
-Stand: 27.12.2026
+Stand: 29.12.2026
 
 ---
 
@@ -521,10 +521,11 @@ Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die
 
 - die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Qualifizierung“) und ihre Texte
 - die **Navigation** und den **Fußbereich**
+- die Seite **„Kontakt“** (sie zeigt vorerst nur die Überschrift, die Formulare folgen)
 - die **Twiggy-Animation** und die **Videos** auf der Startseite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon)
 - **Impressum** und **Datenschutz**
-- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt
+- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt, auch **Titel und Einleitungstext**. Was du dort änderst, erscheint genauso auf der Website
 - die **Terminbuchung** für das Beratungsgespräch – sie läuft über **Microsoft Bookings**
 
 ---
