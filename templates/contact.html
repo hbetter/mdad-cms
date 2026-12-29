@@ -1,14 +1,61 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m %}
 {% block title %}Kontakt – Mensch denk an Dich{% endblock %}
-{% block meta_description %}Kontakt zu MENSCH DENK AN DICH®.{% endblock %}
+{% block meta_description %}Kontakt zu MENSCH DENK AN DICH®: Beratungsgespräch vereinbaren, Zertifizierungstermin wählen, Spielraum oder Inhouse Qualifizierung anfragen, kostenlos mitspielen.{% endblock %}
 {% block content %}
 
-<!-- Kontaktseite. Vorerst nur der Hero; die ActiveCampaign-Formulare folgen. -->
+<!-- Kontaktseite nach der Textvorlage "Kontakte Seite mit CTA V3"
+     (29.12.2026); Texte woertlich uebernommen. Je Formular eine Sektion mit
+     Kicker, ohne Titel. Die Buttons oeffnen die Fenster aus base.html, nur das
+     Newsletter-Formular am Ende steht direkt auf der Seite. -->
 <div class="page-main">
 
   <!-- HERO -->
-  {% call m.section_card(heading="Kontakt", heading_tag='h1', heading_class='display-3 mb-0') %}{% endcall %}
+  {% call m.section_card(heading="Kontakt", heading_tag='h1', heading_class='display-3 mb-3') %}
+          <p class="fs-4 mb-0">Entfalte mit uns die transformative Kraft des Spielens – für organisationale Resilienz und handlungsstarke Unternehmen, die Zukunft machen.</p>
+  {% endcall %}
+
+  <!-- BERATUNGSGESPRAECH: Terminbuchung (Microsoft Bookings) -->
+  {% call m.section_card("Persönliches Beratungsgespräch", id="beratungsgespraech") %}
+          <p class="fs-5 mb-4">Du willst Menschen für Veränderungen gewinnen? Erfahre, wie unsere evidenzbasierte Methode <span class="text-nowrap">play2change©</span> dein Vorhaben spielerisch voranbringt.</p>
+          <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon btn-lg">Beratungsgespräch vereinbaren</a>
+  {% endcall %}
+
+  <!-- SPIELE COACH: AC-Formular 8 -->
+  {% call m.section_card("Spiele Coach Zertifizierung", id="zertifizierung") %}
+          <p class="fs-5 mb-4">Erweitere dein professionelles Repertoire. Mit der preisgekrönten Methode <span class="text-nowrap">play2change©</span> aktivierst du Führungskräfte und Teams mit mehr Leichtigkeit.</p>
+          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleCoachModal">Zertifizierungstermin wählen</button>
+  {% endcall %}
+
+  <!-- SPIELRAUM: AC-Formular 16 -->
+  {% call m.section_card("Dein Anliegen. Dein Spielraum.", id="spielraum") %}
+          <p class="fs-5 mb-4">Bring deine konkrete Herausforderung mit. Erlebe, wie Führungskräfte und Teams mit <span class="text-nowrap">play2change©</span> neue Perspektiven gewinnen und gemeinsam tragfähige Lösungen entwickeln.</p>
+          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spielraumModal">Individuellen Spielraum anfragen</button>
+  {% endcall %}
+
+  <!-- INHOUSE: AC-Formular 24 -->
+  {% call m.section_card("Inhouse Qualifizierung", id="inhouse-qualifizierung") %}
+          <p class="fs-5 mb-4">Verankere Veränderungskompetenz in deinem Unternehmen. Ab fünf Personen qualifizieren wir deine Mitarbeitenden individuell vor Ort als Spiele Coaches.</p>
+          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#inhouseModal">Inhouse Qualifizierung anfragen</button>
+  {% endcall %}
+
+  <!-- SPIELE EVENT: AC-Formular 11 -->
+  {% call m.section_card("Wirkung durch Spielen", id="mitspielen") %}
+          <p class="fs-5 mb-4">Erlebe, wie Spielfreude, soziale Verbundenheit und Offenheit für Neues entstehen – mit unserem evidenzbasierten Playful Game <span class="text-nowrap">MENSCH DENK AN DICH®</span>.</p>
+          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
+  {% endcall %}
+
+  <!-- PLAYLETTER: AC-Formular 14 direkt auf der Seite. Titel und Einleitung des
+       Formulars blendet .ac-inline aus (ac-formulare.css), weil hier Kicker und
+       Text der Sektion stehen. base.html laesst auf dieser Seite das
+       Newsletter-Fenster weg, damit das Formular nur einmal vorkommt. -->
+  {% call m.section_card("Playletter", id="playletter") %}
+          <p class="fs-5 mb-4">Rund um Playful Future: Forschung, Praxiserfahrungen und Impulse für spielerische Transformation – direkt in dein Postfach.</p>
+          <div class="ac-inline">
+            <div class="_form_14"></div>
+            <script src="https://smeo.activehosted.com/f/embed.php?id=14" type="text/javascript" charset="utf-8"></script>
+          </div>
+  {% endcall %}
 
 </div>
 {% endblock %}

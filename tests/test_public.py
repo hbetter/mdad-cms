@@ -182,7 +182,7 @@ def test_sitemap_lists_pages_and_visible_profiles(app, client):
     response = client.get("/sitemap.xml")
     assert response.status_code == 200
     xml = response.get_data(as_text=True)
-    for path in ("/", "/consulting", "/academy", "/lexicon", "/stories", "/community"):
+    for path in ("/", "/consulting", "/academy", "/lexicon", "/stories", "/community", "/contact"):
         assert f"<loc>http://localhost{path}</loc>" in xml, path
     assert xml.count("/community/") == 1
 
@@ -237,15 +237,42 @@ def test_contact_page_shows_title_and_is_linked(client):
     assert 'class="nav-link active" href="/contact" aria-current="page">Kontakt' in navbar
 
 
+def test_contact_page_sections_open_their_forms(client):
+    html = client.get("/contact").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    kickers = ["Persönliches Beratungsgespräch", "Spiele Coach Zertifizierung",
+               "Dein Anliegen. Dein Spielraum.", "Inhouse Qualifizierung",
+               "Wirkung durch Spielen", "Playletter"]
+    positions = [main.index(f'<p class="kicker mb-2">{kicker}</p>') for kicker in kickers]
+    assert positions == sorted(positions)
+    assert "<h2" not in main  # Sektionen ohne Titel
+    for modal in ("bookingModal", "spieleCoachModal", "spielraumModal",
+                  "inhouseModal", "spieleEventModal"):
+        assert main.count(f'data-bs-target="#{modal}"') == 1, modal
+        assert html.count(f'id="{modal}"') == 1, modal
+
+
+def test_newsletter_form_appears_once_per_page(client):
+    # Kontaktseite: direkt auf der Seite, dafuer ohne Newsletter-Fenster
+    html = client.get("/contact").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    assert 'class="_form_14"' in main
+    assert html.count('class="_form_14"') == 1
+    assert 'id="newsletterModal"' not in html
+    html = client.get("/").get_data(as_text=True)
+    assert html.count('class="_form_14"') == 1
+    assert 'id="newsletterModal"' in html
+
+
 def test_form_modals_use_title_from_activecampaign(client):
     # Titel und Einleitung stehen nur im AC-Formular: kein eigener Titel im
     # Modal-Kopf und keine CSS-Regel, die sie im Formular ausblendet.
     html = client.get("/").get_data(as_text=True)
-    for modal in ("spielraum", "spieleCoach", "spieleEvent", "newsletter", "webinar"):
+    for modal in ("spielraum", "spieleCoach", "spieleEvent", "newsletter", "webinar", "inhouse"):
         start = html.index(f'id="{modal}Modal"')
         block = html[start:html.index('class="_form_', start)]
         assert 'aria-label="Formular' in block
         assert "<h2" not in block and "text-secondary" not in block
     css = client.get("/static/css/ac-formulare.css").get_data(as_text=True)
-    assert "_field_html" not in css
+    assert ".modal-body form._form:not(#_) ._field_html" not in css
     assert ".modal-body form._form_" not in css

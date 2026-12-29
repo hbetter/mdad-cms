@@ -157,7 +157,7 @@ Code-Bezeichner sind englisch, sichtbare Inhalte deutsch. Template-Dateinamen, V
 - `/consulting` (Beratung) und `/academy` (Akademie) – Hero, statische Platzhaltersektionen und die jeweils markierten Beiträge und Sektionen
 - `/stories` – Erfolgsgeschichten (Beiträge)
 - `/community` – Kacheln aller Mitglieder mit Profilfoto; ein Klick öffnet das Profil als Modal, `/community/<id>` ist die eigene Detailseite. Profile ohne Foto und gesperrte Konten erscheinen nicht.
-- `/contact` – Kontakt (vorerst nur Überschrift, Formulare folgen)
+- `/contact` – Kontakt mit je einer Sektion pro Formular; das Newsletter-Formular steht direkt auf der Seite
 - `/imprint`, `/privacy` – Impressum, Datenschutz
 - `/sitemap.xml`, `/robots.txt` – für Suchmaschinen
 
@@ -181,7 +181,7 @@ Terminkategorien: Webinar, Probe Spielraum, Spiele Coach Zertifizierung, Spiele 
 
 ## ActiveCampaign-Formulare
 
-Fünf AC-Formulare sind als Bootstrap-Modals in `base.html` eingebunden und von jeder Seite aus aufrufbar: Spielraum (Formular 16), Spiele Coach (8), Spiele Event (11), Newsletter (14) und Webinar (22). Titel und Einleitung kommen aus dem Formular in ActiveCampaign. Der Button „Platz sichern" bei einem Termin öffnet je nach Kategorie das passende Formular. Für Kategorien ohne eigenes Formular springt er zum Kontaktbereich.
+Sechs AC-Formulare sind als Bootstrap-Modals in `base.html` eingebunden und von jeder Seite aus aufrufbar: Spielraum (Formular 16), Spiele Coach (8), Spiele Event (11), Newsletter (14), Webinar (22) und Inhouse Qualifizierung (24). Titel und Einleitung kommen aus dem Formular in ActiveCampaign. Der Button „Platz sichern" bei einem Termin öffnet je nach Kategorie das passende Formular. Für Kategorien ohne eigenes Formular springt er zum Kontaktbereich.
 
 `templates/alle_ac_formulare.html` ist eine Sammelseite ohne Route, die direkt als Datei im Browser geöffnet wird. Sie bindet CSS und JS deshalb mit relativen Pfaden statt mit `url_for()` ein.
 

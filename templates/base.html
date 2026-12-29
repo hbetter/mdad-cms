@@ -273,6 +273,10 @@
         </div>
     </div>
 
+    {# Auf der Kontaktseite steht das Newsletter-Formular direkt auf der Seite.
+       Zweimal dasselbe AC-Formular haette doppelte IDs, das Absenden ginge
+       dann nur in einem der beiden. #}
+    {% if request.endpoint != 'contact' %}
     <!-- Newsletter-Anmeldung (ActiveCampaign-Formular ID 14) als Modal.
          Wird ueber den Hero-Button "Newsletter bestellen" auf der
          Startseite geoeffnet (data-bs-target="#newsletterModal"). -->
@@ -285,6 +289,23 @@
                 <div class="modal-body">
                     <div class="_form_14"></div>
                     <script src="https://smeo.activehosted.com/f/embed.php?id=14" type="text/javascript" charset="utf-8"></script>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Inhouse Qualifizierung (ActiveCampaign-Formular ID 24) als Modal.
+         Geoeffnet von der Kontaktseite. -->
+    <div class="modal fade" id="inhouseModal" tabindex="-1" aria-label="Formular Inhouse Qualifizierung" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header ac-modal-header">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="_form_24"></div>
+                    <script src="https://smeo.activehosted.com/f/embed.php?id=24" type="text/javascript" charset="utf-8"></script>
                 </div>
             </div>
         </div>

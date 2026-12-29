@@ -38,9 +38,20 @@ Die Anmeldung läuft für alle über `/login`; danach landen Admins in der Admin
 
 **Die Navigationsleiste** passt sich an: Gäste sehen rechts auf allen Seiten den Call-to-Action „Gratis spielen“ (Spiele-Event-Formular; steht in `templates/base.html`). Zum Login führt der Link „Anmelden“ im Footer. „Kontakt“ führt zur Kontaktseite (`/contact`). Unter 1200 px Breite ist das Menü eingeklappt (Menü-Icon), damit Logo, Menüpunkte und Call-to-Action in eine Zeile passen. Angemeldete sehen dort stattdessen das **Nutzermenü**: ihr Profilfoto bzw. ihre Initialen mit einem Aufklappmenü. Der Menüpunkt der gerade geöffneten Seite (Beratung, Akademie samt „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community samt Profil-Detailseiten, Kontakt) ist rot hervorgehoben.
 
-**Sitemap für Suchmaschinen (`/sitemap.xml`):** listet Startseite, Beratung, Akademie, „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community und die sichtbaren Profile. Bei jeder Änderung am Aufbau der Website `sitemap()` (`cms/views.py`) anpassen (siehe B5). `/robots.txt` (`templates/robots.txt`) verweist auf die Sitemap der jeweils aufgerufenen Domain.
+**Sitemap für Suchmaschinen (`/sitemap.xml`):** listet Startseite, Beratung, Akademie, „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community, Kontakt und die sichtbaren Profile. Bei jeder Änderung am Aufbau der Website `sitemap()` (`cms/views.py`) anpassen (siehe B5). `/robots.txt` (`templates/robots.txt`) verweist auf die Sitemap der jeweils aufgerufenen Domain.
 
-**Kontaktseite (`/contact`, `templates/contact.html`):** zeigt vorerst nur den Kopfbereich mit der Überschrift „Kontakt“; die ActiveCampaign-Formulare folgen. Solange sie leer ist, steht sie nicht in `/sitemap.xml`.
+**Kontaktseite (`/contact`, `templates/contact.html`):** Kopfbereich und sechs Sektionen, jede mit Kicker, Text und Button, ohne Titel. Die Texte stammen aus der Vorlage „Kontakte Seite mit CTA V3“.
+
+| Sektion (Kicker) | Sprungmarke | Button | Öffnet |
+| --- | --- | --- | --- |
+| Persönliches Beratungsgespräch | `#beratungsgespraech` | Beratungsgespräch vereinbaren | Terminbuchung `#bookingModal` |
+| Spiele Coach Zertifizierung | `#zertifizierung` | Zertifizierungstermin wählen | `#spieleCoachModal` (AC 8) |
+| Dein Anliegen. Dein Spielraum. | `#spielraum` | Individuellen Spielraum anfragen | `#spielraumModal` (AC 16) |
+| Inhouse Qualifizierung | `#inhouse-qualifizierung` | Inhouse Qualifizierung anfragen | `#inhouseModal` (AC 24) |
+| Wirkung durch Spielen | `#mitspielen` | Kostenlos mitspielen | `#spieleEventModal` (AC 11) |
+| Playletter | `#playletter` | Absende-Button des Formulars | Formular AC 14 direkt auf der Seite |
+
+Das Newsletter-Formular steht in einem Rahmen mit der Klasse `ac-inline`; `ac-formulare.css` blendet dort Titel und Einleitung des AC-Formulars aus. `base.html` lässt auf dieser Seite `#newsletterModal` weg, weil dasselbe AC-Formular zweimal auf einer Seite doppelte IDs hätte. Ein Button zum Newsletter-Fenster funktioniert dort deshalb nicht.
 
 **Beratung und Akademie** führen in der Navigation direkt zur jeweiligen Seite (oben). Fährt man mit der Maus darüber oder erreicht sie per Tab-Taste, klappt ein Menü auf: oben „Überblick“ (zum Seitenanfang, für alle, die nicht wissen, dass der Menüpunkt selbst anklickbar ist), darunter eine Trennlinie und dann die Kapitel der Seite in derselben Reihenfolge wie auf der Seite (bei Akademie nach einer weiteren Linie zusätzlich „Begriffe verständlich erklärt“). Auf der jeweiligen Seite ist „Überblick“ hervorgehoben. Auf Touch-Geräten und bei eingeklappter Navigation (unter 1200 px) öffnet der erste Tipp das Menü, der zweite die Seite. Gesteuert wird das über die Klasse `nav-hover` (CSS in `custom.css`, kleines Skript in `base.html`). Jeder Kapitel-Eintrag trägt den Kicker der Sektion als Text und springt zu deren `id`. Die Listen stehen in `templates/base.html` (`consulting_chapters`, `academy_chapters`) – ändern sich Kicker, `id` oder Reihenfolge einer Sektion in `consulting.html` bzw. `academy.html`, dort mitziehen.
 
@@ -264,7 +275,7 @@ Beides vergibt das System beim Anlegen automatisch; keins von beiden lässt sich
 
 ### ActiveCampaign-Formulare
 
-Fünf Anmeldeformulare von ActiveCampaign (AC) sind als Fenster in jede Seite eingebunden und lassen sich von überall öffnen:
+Sechs Formulare von ActiveCampaign (AC) sind als Fenster in jede Seite eingebunden und lassen sich von überall öffnen:
 
 | Formular | AC-Nr. | Modal-ID |
 | --- | --- | --- |
@@ -273,8 +284,9 @@ Fünf Anmeldeformulare von ActiveCampaign (AC) sind als Fenster in jede Seite ei
 | Spiele Event | 11 | `#spieleEventModal` |
 | Newsletter | 14 | `#newsletterModal` |
 | Webinar | 22 | `#webinarModal` |
+| Inhouse Qualifizierung | 24 | `#inhouseModal` |
 
-**Titel und Einleitung** kommen aus dem AC-Formular und werden nur in ActiveCampaign gepflegt. Der Kopf des Fensters enthält nur das Schließen-Kreuz (Klasse `ac-modal-header`) und liegt oben rechts über dem Formular, sodass Titel und Kreuz in einer Zeile stehen; beide bleiben beim Scrollen oben sichtbar; `aria-label` am Modal benennt das Fenster für Screenreader. Bis zum 29.12.2026 standen eigene Titel in `base.html`, und `ac-formulare.css` blendete die AC-Titel samt aller HTML-Blöcke der Formulare aus.
+**Titel und Einleitung** kommen aus dem AC-Formular und werden nur in ActiveCampaign gepflegt (Ausnahme: Newsletter-Formular auf der Kontaktseite). Der Kopf des Fensters enthält nur das Schließen-Kreuz (Klasse `ac-modal-header`) und liegt oben rechts über dem Formular, sodass Titel und Kreuz in einer Zeile stehen; beide bleiben beim Scrollen oben sichtbar; `aria-label` am Modal benennt das Fenster für Screenreader. Bis zum 29.12.2026 standen eigene Titel in `base.html`, und `ac-formulare.css` blendete die AC-Titel samt aller HTML-Blöcke der Formulare aus.
 
 Die Angebotskacheln der Indexseite (Sektionen „Kostenfreies Angebot“ und „Kostenpflichtiges Angebot“) öffnen Spiele-Event-, Probe-Spielraum-, Newsletter- und Spiele-Coach-Formular sowie die Terminbuchung; „Weitere Informationen“ führt zur Beratungs- bzw. Akademie-Seite. Das Probe-Spielraum-Formular öffnen die roten Buttons „Probespielraum anfragen“ auf der Indexseite sowie in zwei Sektionen der Beratungs-Seite (Geschäftsführung, Personal/Gesundheit). In der eigenen Sektion „Kostenfreie Angebote“ (ohne Kicker und Titel, Sprungmarke `#kostenfreie-angebote`) unter den Projektpartnern stehen unter dem Satz „Lass uns über dein Vorhaben sprechen …“ drei Buttons nebeneinander: „Beratungsgespräch“ (Terminbuchung), „Gratis spielen“ (Spiele-Event-Formular) und „Newsletter“ (Newsletter-Formular). Das Spiele-Event-Formular öffnet außerdem der Call-to-Action „Gratis spielen“ in der Navigationsleiste aller Seiten (für Gäste). Das Spiele-Coach-Formular öffnen „Platz sichern“ in der Sektion „Kostenpflichtiges Angebot“ der Indexseite sowie „Sichere dir deinen Platz“ in der Sektion „Dein Booster im Veränderungsprozess“ der Akademie-Seite. Daneben öffnet „Erfrage eine Inhouse Schulung*“ das E-Mail-Programm mit einer Nachricht an i.p@mdad.de (Betreff „Anfrage für Inhouse Qualifizierung“). Die Formularinhalte selbst werden in ActiveCampaign gepflegt, nicht im CMS.
 
@@ -565,10 +577,10 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 
 | Template | Inhalt |
 | --- | --- |
-| `base.html` | Hinweisbalken „Nur Ansicht“ samt „Ansicht beenden“ in der Mitglieder-Ansicht (A5), Navbar („Gratis spielen“ für Gäste, sonst Nutzermenü; der Menüpunkt der geöffneten Seite bekommt per `request.endpoint` die Klasse `active` und `aria-current="page"`), Footer mit „Anmelden“, fünf AC-Formular-Modals, Lexikon-Modal |
+| `base.html` | Hinweisbalken „Nur Ansicht“ samt „Ansicht beenden“ in der Mitglieder-Ansicht (A5), Navbar („Gratis spielen“ für Gäste, sonst Nutzermenü; der Menüpunkt der geöffneten Seite bekommt per `request.endpoint` die Klasse `active` und `aria-current="page"`), Footer mit „Anmelden“, sechs AC-Formular-Modals, Lexikon-Modal |
 | `_user_menu.html` | Nutzermenü: Avatar bzw. Initialen mit Dropdown (Mein Profil, Öffentliche Ansicht, Passwort ändern, Meine Artikel und Anleitung für Mitglieder, Administration für Admins, Abmelden); auf dem Handy als Block im aufgeklappten Menü |
 | `index.html`, `consulting.html`, `academy.html`, `stories.html` | Öffentliche Seiten mit festen Abschnitten und Slots für Sektionen |
-| `contact.html` | Kontaktseite, vorerst nur mit Überschrift |
+| `contact.html` | Kontaktseite: je Formular eine Sektion, Newsletter-Formular direkt auf der Seite |
 | `archive.html` | Archiv ausrangierter fester Abschnitte (nicht verlinkt, ohne Slots) |
 | `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel inkl. „Weiterlesen“-Fenster (Text vor `##`); Makro `article_byline` für „von …“ unter Community-Artikeln |
 | `_correspondence.html`, `_richtext_toolbar.html` | Korrespondenz eines Artikels; Werkzeugleiste für Textfelder (Skript `static/js/richtext-toolbar.js`) |
@@ -644,7 +656,7 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 29.12.2026: 402 Tests, Abdeckung 99 %.
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 29.12.2026: 404 Tests, Abdeckung 99 %.
 
 ### Weitere Prüfungen nach Änderungen
 

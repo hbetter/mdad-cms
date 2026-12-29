@@ -521,11 +521,11 @@ Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die
 
 - die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Qualifizierung“) und ihre Texte
 - die **Navigation** und den **Fußbereich**
-- die Seite **„Kontakt“** (sie zeigt vorerst nur die Überschrift, die Formulare folgen)
+- die Seite **„Kontakt“** mit ihren Texten und Buttons
 - die **Twiggy-Animation** und die **Videos** auf der Startseite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon)
 - **Impressum** und **Datenschutz**
-- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt, auch **Titel und Einleitungstext**. Was du dort änderst, erscheint genauso auf der Website
+- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Inhouse Qualifizierung, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt, auch **Titel und Einleitungstext**. Was du dort änderst, erscheint genauso auf der Website. Ausnahme: Beim Newsletter auf der Seite „Kontakt“ stehen Titel und Einleitung fest auf der Seite
 - die **Terminbuchung** für das Beratungsgespräch – sie läuft über **Microsoft Bookings**
 
 ---

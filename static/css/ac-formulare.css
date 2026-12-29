@@ -180,6 +180,21 @@ form._form ._submit:hover {
   margin: 0 !important;   /* AC setzt margin-top: 25px */
 }
 
+/* Formular direkt in einer Sektion (Kontaktseite, Playletter): Die
+   Sektionskarte ist schon der Rahmen; Titel und Einleitung stehen als Kicker
+   und Text in der Sektion, deshalb hier ohne die des AC-Formulars. Weitere
+   HTML-Bloecke (z. B. ein Datenschutzhinweis) bleiben sichtbar. */
+.ac-inline form._form:not(#_) {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.ac-inline form._form:not(#_) ._form-content > ._field_header,
+.ac-inline form._form:not(#_) ._form-content > ._field_header + ._field_html {
+  display: none !important;
+}
+
 /* Titel und Einleitung kommen auch im Modal aus dem AC-Formular (Pflege in
    ActiveCampaign). Der Modal-Kopf enthaelt nur das Schliessen-Kreuz und
    liegt ohne eigene Hoehe oben rechts ueber dem Formular, damit Titel und

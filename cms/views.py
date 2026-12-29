@@ -1441,9 +1441,8 @@ def logout():
 def sitemap():
     pages = []
     # Oeffentliche Seiten fuer Suchmaschinen; neue Seiten hier ergaenzen.
-    # "contact" fehlt, solange die Kontaktseite noch leer ist.
     for endpoint in ("index", "consulting", "academy", "lexicon", "stories",
-                     "members.community"):
+                     "members.community", "contact"):
         pages.append({
             "loc": url_for(endpoint, _external=True),
             "lastmod": datetime.utcnow().date().isoformat(),
