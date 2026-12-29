@@ -303,6 +303,21 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
+  <!-- BEKANNT -->
+  {% call m.section_card("Bekannt aus") %}
+          <div class="row g-4 align-items-center mt-3">
+            <div class="col-12">
+              <img src="{{ url_for('static', filename='img/bekannt-aus-logo-1.webp') }}" alt="Bekannt aus: Human Resources Manager, Coaching Magazin, StartupValley.news, Praxis Kommunikation, care konkret" class="img-fluid w-100">
+            </div>
+            <div class="col-12">
+              <img src="{{ url_for('static', filename='img/bekannt-aus-logo-2.webp') }}" alt="Bekannt aus: gmbhchef, KU Gesundheitsmanagement, Betriebliche Prävention, Health&amp;Care Management, health@work, rbb, Training aktuell" class="img-fluid w-100">
+            </div>
+          </div>
+  {% endcall %}
+  {% with sections=sections_in_slot[5] %}
+  {% include "_sections_list.html" %}
+  {% endwith %}
+
   <!-- KOSTENFREIES ANGEBOT: RISIKOFREI STARTEN - Beratungsgespraech, Spiele
        Event und Newsletter als Kacheln mit kurzer Einleitung und Button. -->
   {% call m.section_card("Kostenfreies Angebot", "Risikofrei starten", id="events") %}
@@ -331,21 +346,6 @@
                 <p class="small mb-3">Neuigkeiten, Termine und Impulse rund um spielerische Veränderung – direkt in dein Postfach.</p>
                 <button type="button" class="btn btn-maroon mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#newsletterModal">Newsletter abonieren</button>
               </div>
-            </div>
-          </div>
-  {% endcall %}
-  {% with sections=sections_in_slot[5] %}
-  {% include "_sections_list.html" %}
-  {% endwith %}
-
-  <!-- BEKANNT -->
-  {% call m.section_card("Bekannt aus") %}
-          <div class="row g-4 align-items-center mt-3">
-            <div class="col-12">
-              <img src="{{ url_for('static', filename='img/bekannt-aus-logo-1.webp') }}" alt="Bekannt aus: Human Resources Manager, Coaching Magazin, StartupValley.news, Praxis Kommunikation, care konkret" class="img-fluid w-100">
-            </div>
-            <div class="col-12">
-              <img src="{{ url_for('static', filename='img/bekannt-aus-logo-2.webp') }}" alt="Bekannt aus: gmbhchef, KU Gesundheitsmanagement, Betriebliche Prävention, Health&amp;Care Management, health@work, rbb, Training aktuell" class="img-fluid w-100">
             </div>
           </div>
   {% endcall %}
@@ -405,8 +405,60 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
+  <!-- EINBLICKE: drei Videos nebeneinander (unter 992 px untereinander),
+       alle als eigene Videodateien in static/video/ -->
+  {% call m.section_card("Einblicke", "Spielend vorankommen") %}
+          <div class="row g-3 g-lg-4">
+            <div class="col-lg-4">
+              <h3 class="fw-semibold mb-2 video-title">Intro der Spieleerfinderin</h3>
+              {# Eigenes Video (static/video/bewerbungsfilm.mp4, 1280x720, 2:13 min,
+                 fuers Web verkleinert aus Berwerbungsfilm.mp4). Laedt erst beim
+                 Abspielen (preload="none"), bis dahin das Standbild. #}
+              <div class="ratio ratio-16x9 video-embed">
+                <video controls playsinline preload="none"
+                       poster="{{ url_for('static', filename='img/bewerbungsfilm-poster.webp') }}"
+                       width="1280" height="720"
+                       aria-label="Video: MENSCH DENK AN DICH® – Dr. Irene Preußner-Moritz stellt das Spiel vor, Spielrunden in Aktion">
+                  <source src="{{ url_for('static', filename='video/bewerbungsfilm.mp4') }}" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <h3 class="fw-semibold mb-2 video-title">Werte ins Spiel bringen</h3>
+              {# Eigenes Video (static/video/melanie-scharf.mp4, 640x360, 1:36 min,
+                 aus Melanie_Scharf.mp4 nur fuer schnellen Start umgepackt).
+                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
+              <div class="ratio ratio-16x9 video-embed">
+                <video controls playsinline preload="none"
+                       poster="{{ url_for('static', filename='img/melanie-scharf-poster.webp') }}"
+                       width="640" height="360"
+                       aria-label="Video: Interview mit Melanie Scharf, Personalentwicklung Diakonie München und Oberbayern – von der ersten Begegnung bis zum Organisationskulturprozess">
+                  <source src="{{ url_for('static', filename='video/melanie-scharf.mp4') }}" type="video/mp4">
+                </video>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <h3 class="fw-semibold mb-2 video-title">Spiele Coach Begeisterung</h3>
+              {# Eigenes Video (static/video/interview-margot-dietz.mp4, 1280x720,
+                 2:30 min, fuers Web verkleinert aus Margot-Dietz.mp4).
+                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
+              <div class="ratio ratio-16x9 video-embed">
+                <video controls playsinline preload="none"
+                       poster="{{ url_for('static', filename='img/interview-margot-dietz-poster.webp') }}"
+                       width="1280" height="720"
+                       aria-label="Video: MENSCH DENK AN DICH® Spiele Coach im Interview – Margot Dietz-Wittstock, Leitung Notaufnahme, über die Zertifizierung">
+                  <source src="{{ url_for('static', filename='video/interview-margot-dietz.mp4') }}" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+  {% endcall %}
+  {% with sections=sections_in_slot[8] %}
+  {% include "_sections_list.html" %}
+  {% endwith %}
+
   <!-- PROJEKTPARTNER: Logos der Projekte mit MENSCH DENK AN DICH
-       (Praesentation "Spiele Event", Okt. 2026), unter den Kundenstimmen;
+       (Praesentation "Spiele Event", Okt. 2026), hinter den Einblicken;
        von der Beratungsseite hierher verschoben -->
   {% call m.section_card("Projektpartner", id="referenzen") %}
           {# Projektpartner-Logos: alle in einer Reihe, bricht responsiv um,
@@ -469,58 +521,6 @@
             </li>
             {% endfor %}
           </ul>
-  {% endcall %}
-  {% with sections=sections_in_slot[8] %}
-  {% include "_sections_list.html" %}
-  {% endwith %}
-
-  <!-- EINBLICKE: drei Videos nebeneinander (unter 992 px untereinander),
-       alle als eigene Videodateien in static/video/ -->
-  {% call m.section_card("Einblicke", "Spielend vorankommen") %}
-          <div class="row g-3 g-lg-4">
-            <div class="col-lg-4">
-              <h3 class="fw-semibold mb-2 video-title">Intro der Spieleerfinderin</h3>
-              {# Eigenes Video (static/video/bewerbungsfilm.mp4, 1280x720, 2:13 min,
-                 fuers Web verkleinert aus Berwerbungsfilm.mp4). Laedt erst beim
-                 Abspielen (preload="none"), bis dahin das Standbild. #}
-              <div class="ratio ratio-16x9 video-embed">
-                <video controls playsinline preload="none"
-                       poster="{{ url_for('static', filename='img/bewerbungsfilm-poster.webp') }}"
-                       width="1280" height="720"
-                       aria-label="Video: MENSCH DENK AN DICH® – Dr. Irene Preußner-Moritz stellt das Spiel vor, Spielrunden in Aktion">
-                  <source src="{{ url_for('static', filename='video/bewerbungsfilm.mp4') }}" type="video/mp4">
-                </video>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <h3 class="fw-semibold mb-2 video-title">Werte ins Spiel bringen</h3>
-              {# Eigenes Video (static/video/melanie-scharf.mp4, 640x360, 1:36 min,
-                 aus Melanie_Scharf.mp4 nur fuer schnellen Start umgepackt).
-                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
-              <div class="ratio ratio-16x9 video-embed">
-                <video controls playsinline preload="none"
-                       poster="{{ url_for('static', filename='img/melanie-scharf-poster.webp') }}"
-                       width="640" height="360"
-                       aria-label="Video: Interview mit Melanie Scharf, Personalentwicklung Diakonie München und Oberbayern – von der ersten Begegnung bis zum Organisationskulturprozess">
-                  <source src="{{ url_for('static', filename='video/melanie-scharf.mp4') }}" type="video/mp4">
-                </video>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <h3 class="fw-semibold mb-2 video-title">Spiele Coach Begeisterung</h3>
-              {# Eigenes Video (static/video/interview-margot-dietz.mp4, 1280x720,
-                 2:30 min, fuers Web verkleinert aus Margot-Dietz.mp4).
-                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
-              <div class="ratio ratio-16x9 video-embed">
-                <video controls playsinline preload="none"
-                       poster="{{ url_for('static', filename='img/interview-margot-dietz-poster.webp') }}"
-                       width="1280" height="720"
-                       aria-label="Video: MENSCH DENK AN DICH® Spiele Coach im Interview – Margot Dietz-Wittstock, Leitung Notaufnahme, über die Zertifizierung">
-                  <source src="{{ url_for('static', filename='video/interview-margot-dietz.mp4') }}" type="video/mp4">
-                </video>
-              </div>
-            </div>
-          </div>
   {% endcall %}
   {% with sections=sections_in_slot[9] %}
   {% include "_sections_list.html" %}

@@ -246,11 +246,11 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | Auszeichnungen | Slot 2 |
 | Kostenpflichtiges Angebot – Durchstarten | Slot 3 |
 | Echter Mehrwert | Slot 4 |
-| Kostenfreies Angebot – Risikofrei starten | Slot 5 |
-| Bekannt aus | Slot 6 |
+| Bekannt aus | Slot 5 |
+| Kostenfreies Angebot – Risikofrei starten | Slot 6 |
 | Referenzen – Kundenstimmen | Slot 7 |
-| Projektpartner | Slot 8 |
-| Einblicke | Slot 9 |
+| Einblicke | Slot 8 |
+| Projektpartner | Slot 9 |
 
 **Beratung** – 5 Slots:
 

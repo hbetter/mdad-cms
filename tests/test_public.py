@@ -258,6 +258,34 @@ def test_contact_page_sections_open_their_forms(client):
         assert html.count(f'id="{modal}"') == 1, modal
 
 
+def test_index_shows_press_logos_before_free_offer(app, client, admin_id):
+    # Slots bleiben von oben nach unten nummeriert: 5 hinter "Bekannt aus",
+    # 6 hinter "Kostenfreies Angebot"
+    for slot in range(4, 8):
+        create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_index=True,
+                       slot_index_index=slot, slot_position_index=1)
+    html = client.get("/").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    markers = ["Echter Mehrwert</p>", "Sektion in Slot 4", "Bekannt aus</p>",
+               "Sektion in Slot 5", "Kostenfreies Angebot</p>", "Sektion in Slot 6",
+               "Referenzen</p>", "Sektion in Slot 7"]
+    positions = [main.index(marker) for marker in markers]
+    assert positions == sorted(positions)
+
+
+def test_index_shows_partners_after_insights(app, client, admin_id):
+    # Slot 8 hinter "Einblicke", 9 hinter "Projektpartner"
+    for slot in range(7, 10):
+        create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_index=True,
+                       slot_index_index=slot, slot_position_index=1)
+    html = client.get("/").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    markers = ["Referenzen</p>", "Sektion in Slot 7", "Einblicke</p>", "Sektion in Slot 8",
+               "Projektpartner</p>", "Sektion in Slot 9"]
+    positions = [main.index(marker) for marker in markers]
+    assert positions == sorted(positions)
+
+
 def test_offer_buttons_lead_to_contact_sections(client):
     def main_of(path):
         html = client.get(path).get_data(as_text=True)
