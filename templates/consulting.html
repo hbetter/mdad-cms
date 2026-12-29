@@ -233,13 +233,13 @@
   {% endwith %}
 
   <!-- KOSTENFREIE ANGEBOTE: eigene Sektion ohne Kicker und Titel, mit den
-       drei Buttons Beratungsgespraech, Gratis spielen und Newsletter. -->
+       drei Buttons Beratungsgespraech, Kostenlos mitspielen und Newsletter. -->
   {% call m.section_card(id="kostenfreie-angebote") %}
           <div class="text-center">
             <h2 class="h4 mb-4">Lass uns über dein Vorhaben sprechen und nutze eines unserer kostenfreien Angebote:</h2>
             <div class="d-flex flex-wrap justify-content-center gap-3">
               <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon btn-lg">Beratungsgespräch</a>
-              <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Gratis spielen</button>
+              <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
               <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#newsletterModal">Newsletter</button>
             </div>
           </div>

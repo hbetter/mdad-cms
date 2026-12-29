@@ -99,7 +99,7 @@
 
   <!-- DEIN BOOSTER: Ausgangslage, Wirkung mit Studie (hervorgehobene Kachel),
        zwei Einstiege (Tabelle der Vorlage als Kacheln) und zwei Zitate.
-       "Inhouse Schulung" oeffnet eine E-Mail mit fertigem Betreff. -->
+       "Inhouse Schulung" oeffnet das Inhouse-Formular (#inhouseModal). -->
   {% call m.section_card("Dein Booster im Veränderungsprozess", "Jede Herausforderung effizient und resilient meistern", id="booster") %}
           <div class="row g-4 g-lg-5 align-items-start mb-4 mb-lg-5">
             <div class="col-lg-7">
@@ -126,7 +126,7 @@
               <div class="card-sm entry-card d-flex flex-column">
                 <h3 class="h5 mb-2">Du verantwortest den Wandel im eigenen Haus</h3>
                 <p class="mb-3">Du bildest eigene Spiele Coaches aus und reagierst damit flexibel auf jede neue Herausforderung.</p>
-                <a href="mailto:i.p@mdad.de?subject=Anfrage%20f%C3%BCr%20Inhouse%20Qualifizierung" class="btn btn-maroon mt-auto align-self-start">Erfrage eine Inhouse Schulung*</a>
+                <button type="button" class="btn btn-maroon mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#inhouseModal">Erfrage eine Inhouse Schulung*</button>
               </div>
             </div>
           </div>

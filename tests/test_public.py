@@ -114,6 +114,12 @@ def test_academy_without_certifications(client):
     assert "TODO" not in academy
 
 
+def test_academy_inhouse_button_opens_form(client):
+    academy = client.get("/academy").get_data(as_text=True)
+    assert 'data-bs-target="#inhouseModal">Erfrage eine Inhouse Schulung*</button>' in academy
+    assert "mailto:i.p@mdad.de" not in academy
+
+
 def test_academy_chapters_and_slots_match_page(app, admin_id, client):
     # Jeder Menueeintrag hat sein Sprungziel, und jeder Slot wird ausgegeben.
     import re
@@ -215,18 +221,18 @@ def test_lexicon_page_contains_structured_data(client):
 @pytest.mark.parametrize("path", ["/", "/consulting", "/academy", "/stories", "/community",
                                   "/lexicon", "/contact", "/imprint", "/privacy"])
 def test_navbar_button_is_the_same_on_all_pages(client, path):
-    # Gaeste sehen oben ueberall "Gratis spielen" (Spiele-Event-Formular);
+    # Gaeste sehen oben ueberall "Kostenlos mitspielen" (Spiele-Event-Formular);
     # der Login bleibt ueber den Footer erreichbar.
     html = client.get(path).get_data(as_text=True)
     navbar = html[html.index("<nav"):html.index("</nav>")]
     assert navbar.count("btn-maroon") == 1
-    assert "#spieleEventModal" in navbar and "Gratis spielen" in navbar
+    assert "#spieleEventModal" in navbar and "Kostenlos mitspielen" in navbar
     assert 'href="/login">Anmelden' in html
 
 
 def test_navbar_button_hidden_when_logged_in(admin_client):
     html = admin_client.get("/").get_data(as_text=True)
-    assert "Gratis spielen" not in html[html.index("<nav"):html.index("</nav>")]
+    assert "Kostenlos mitspielen" not in html[html.index("<nav"):html.index("</nav>")]
 
 
 def test_contact_page_shows_title_and_is_linked(client):

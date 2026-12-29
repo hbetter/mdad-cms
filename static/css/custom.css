@@ -1273,7 +1273,7 @@ body.hide-dev-labels .dev-label {
 }
 
 /* Schmale Smartphones: kleineres Logo, damit Logo, Call-to-Action
-   ("Gratis spielen") und Menue-Icon in eine Zeile passen. */
+   ("Kostenlos mitspielen") und Menue-Icon in eine Zeile passen. */
 @media (max-width: 399.98px) {
     .navbar-logo {
         height: 40px;
