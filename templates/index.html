@@ -232,7 +232,7 @@
   <!-- KOSTENPFLICHTIGES ANGEBOT: DURCHSTARTEN - links Probespielraum im
        Unternehmen ("Spielraum anfragen" -> Kontaktseite #spielraum,
        "Mehr erfahren" -> Beratungs-Seite), rechts Spiele Coach
-       Qualifizierung mit Terminen ("Zertifizierung anfragen" ->
+       Zertifizierung mit Terminen ("Zertifizierung anfragen" ->
        Kontaktseite #zertifizierung,
        "Mehr erfahren" -> Akademie-Seite). -->
   {% call m.section_card("Kostenpflichtiges Angebot", "Durchstarten", id="durchstarten") %}
@@ -252,7 +252,7 @@
               <div class="card-sm h-100 d-flex flex-column">
                 <i class="bi bi-award fs-2 text-purple"></i>
                 <h3 class="h5 mt-2 mb-2">Werde Spiele Coach</h3>
-                <p class="small mb-3">In der zweitägigen Qualifizierung lernst du, das Spiel selbst anzuleiten, und setzt {{ m.lexicon_link("play2change", "play2change©") }} in deinen Prozessen ein.</p>
+                <p class="small mb-3">In der zweitägigen Zertifizierung lernst du, das Spiel selbst anzuleiten, und setzt {{ m.lexicon_link("play2change", "play2change©") }} in deinen Prozessen ein.</p>
                 {{ offer_dates("certification") }}
                 <div class="d-flex flex-wrap gap-2 mt-auto">
                   <a href="{{ url_for('contact', _anchor='zertifizierung') }}" class="btn btn-maroon">Zertifizierung anfragen</a>
@@ -296,7 +296,7 @@
             </div>
           </div>
           <div class="text-center mt-5">
-            <h3 class="h4 mb-0">MENSCH DENK AN DICH<sup>®</sup> ist der Lösungsweg, der alle abholt <br />und Unternehmen resilient macht.</h3>
+            <p class="h4 mb-0">MENSCH DENK AN DICH<sup>®</sup> ist der Lösungsweg, der alle abholt <br />und Unternehmen resilient macht.</p>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[4] %}

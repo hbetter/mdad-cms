@@ -968,7 +968,7 @@ Es gibt Spielvarianten für das Handeln als Führungskraft und für die eigene R
 - Slug: spiele-coach
 - Kategorie: Spielbasierte Methoden
 - Auch: Spielleiterin; Spielleiter
-- Kurz: Für MENSCH DENK AN DICH® qualifizierte Spielleitung, die das Spiel in Teams und Organisationen professionell anleitet.
+- Kurz: Für MENSCH DENK AN DICH® zertifizierte Spielleitung, die das Spiel in Teams und Organisationen professionell anleitet.
 - Siehe auch: mdad; personalentwicklung; weiterbildung
 
-Die Qualifizierung erfolgt in einem zweitägigen, intensiven Training mit Selbstlernphasen sowie Erfahrungs- und Wissensinput. Unternehmen können auch interne Coaches, Beratende, Trainerinnen und Trainer oder Führungskräfte zu Spiele-Coaches ausbilden lassen und so spielerische Methoden dauerhaft in der eigenen Personal- und Organisationsentwicklung verankern.
+Die Zertifizierung erfolgt in einem zweitägigen, intensiven Training mit Selbstlernphasen sowie Erfahrungs- und Wissensinput. Unternehmen können auch interne Coaches, Beratende, Trainerinnen und Trainer oder Führungskräfte zu Spiele-Coaches ausbilden lassen und so spielerische Methoden dauerhaft in der eigenen Personal- und Organisationsentwicklung verankern.

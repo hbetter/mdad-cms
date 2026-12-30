@@ -531,7 +531,7 @@ def upcoming_events_by_category(limit=3):
     # Naechste (noch nicht beendete) Termine je Kategorie, chronologisch und
     # hoechstens `limit` pro Kategorie (None = alle), ohne Filterung nach user_id (die
     # Seiten sind oeffentlich). Genutzt von der Angebotsuebersicht der
-    # Indexseite und dem Kopfbereich der Akademie-Seite, damit
+    # Indexseite und dem Course-Schema der Akademie-Seite, damit
     # Termine nur in der Administration gepflegt werden. Gespeichert wird in
     # UTC ohne Zeitzonenangabe, daher "naive" UTC-Zeit vergleichen.
     now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -613,8 +613,8 @@ def academy():
         .all()
     )
     sections_in_slot = sections_by_slot("academy")
-    # Alle kommenden Termine der Spiele Coach Qualifizierung (Kategorie
-    # "certification") fuer den Kopfbereich und das Course-Schema der Seite.
+    # Alle kommenden Termine der Spiele Coach Zertifizierung (Kategorie
+    # "certification") fuer das Course-Schema der Seite (nicht sichtbar).
     certification_events = upcoming_events_by_category(limit=None).get("certification", [])
     return render_template(
         "academy.html",
@@ -623,13 +623,6 @@ def academy():
         certification_events=certification_events,
         banner=banner,
     )
-
-
-@app.route("/archive")
-def archive():
-    # Archiv ausrangierter fester Sektionen (templates/archive.html).
-    # Bewusst nicht verlinkt und nicht in der Sitemap, noindex im Template.
-    return render_template("archive.html", banner=get_banner_text())
 
 
 @app.route("/login", methods=["GET", "POST"])

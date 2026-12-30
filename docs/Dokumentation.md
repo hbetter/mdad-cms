@@ -47,7 +47,7 @@ Die Anmeldung läuft für alle über `/login`; danach landen Admins in der Admin
 | Persönliches Beratungsgespräch | `#beratungsgespraech` | Beratungsgespräch vereinbaren | Terminbuchung `#bookingModal` |
 | Spiele Coach Zertifizierung | `#zertifizierung` | Zertifizierungstermin wählen | `#spieleCoachModal` (AC 8) |
 | Dein Anliegen. Dein Spielraum. | `#spielraum` | Individuellen Spielraum anfragen | `#spielraumModal` (AC 16) |
-| Inhouse Qualifizierung | `#inhouse-qualifizierung` | Inhouse Qualifizierung anfragen | `#inhouseModal` (AC 24) |
+| Inhouse Zertifizierung | `#inhouse-zertifizierung` | Inhouse Zertifizierung anfragen | `#inhouseModal` (AC 24) |
 | Wirkung durch Spielen | `#mitspielen` | Kostenlos mitspielen | `#spieleEventModal` (AC 11) |
 | Playletter | `#playletter` | Absende-Button des Formulars | Formular AC 14 direkt auf der Seite |
 
@@ -160,11 +160,11 @@ Verkleinert wird mit `ffmpeg -n -i ORIGINAL.mp4 -vf scale=1280:-2 -c:v libx264 -
 
 **Reihenfolge des unteren Teils der Beratungsseite:** Nach „Für Personal- und Gesundheits-Verantwortliche“ (Slot 4 danach) folgt die Sektion „Kostenfreie Angebote“ ohne Kicker und Titel mit dem Satz „Lass uns über dein Vorhaben sprechen und nutze eines unserer kostenfreien Angebote:“ und den Buttons „Beratungsgespräch“, „Kostenlos mitspielen“ und „Newsletter“ (Slot 5 danach), dann „Einblicke“.
 
-**Archiv für feste Abschnitte (`/archive`):** Feste Abschnitte, die von einer Seite genommen werden, landen in `templates/archive.html`, damit Text und Gestaltung erhalten bleiben – derzeit „Der Methodenkoffer“ und „Die Methode“ aus der Akademie sowie, seit dem Neubau der Akademie-Seite (Nov. 2026), die Vorgänger-Fassungen von Hero, „Spiele Coach Qualifizierung“, „Für Unternehmen“, „Für Beratung und Training“ und die Kachel „Playfulness statt Gamification“ sowie (Nov. 2026) die Sektion „Warum play2change©“ mit Vergleichstabelle und (Dez. 2026) sechs Abschnitte der Akademie-Fassung von November 2026 (deren `id`s im Archiv mit Präfix `archiv-`, damit sie nicht mit den Ankern der Akademie verwechselt werden). Die Seite ist nirgends verlinkt, steht nicht in der Sitemap und ist per `noindex` für Suchmaschinen gesperrt; sie ist aber für jeden mit der Adresse erreichbar. Sie hat keine Slots. Wird ein Abschnitt zurückgeholt, ihn samt Kommentar in die Zielseite kopieren, dort den Slot-Include danach ergänzen und `PAGE_SLOT_COUNT` in `views.py` sowie gegebenenfalls das Aufklappmenü in `base.html` anpassen. Umgekehrt beim Archivieren: Abschnitt hierher verschieben, Slots der Seite neu durchnummerieren, `PAGE_SLOT_COUNT` verringern, Menüeintrag entfernen. Achtung: Durch das Neunummerieren rutschen bereits eingereihte Datenbank-Sektionen dieser Seite gegebenenfalls an eine andere Stelle.
+**Entfernte feste Abschnitte** werden samt nur dort genutztem CSS gelöscht, nicht archiviert. Die frühere Archivseite `/archive` gibt es nicht mehr. Beim Entfernen: Slots der Seite neu durchnummerieren, `PAGE_SLOT_COUNT` in `views.py` verringern und den Menüeintrag in `base.html` entfernen.
 
 ## A4 Termine
 
-Jeder Termin hat eine Kategorie, die Symbol und Anmeldeformular bestimmt. Auf der Indexseite erscheinen Termine nicht mehr als eigene Kacheln: Die Angebotskacheln zeigen bei „Spiele Event“ und „Spiele Coach werden“ die nächsten drei noch nicht beendeten Termine der Kategorien `trial` bzw. `certification` (Datum und Untertitel) – als kleines Fenster beim Überfahren des Links „Nächste Termine (Anzahl)“, damit alle Kacheln etwa gleich hoch bleiben; gibt es keinen, steht dort „Neue Termine folgen in Kürze“. Die Akademie-Seite listet im Kopfbereich unter „Nächste Termine“ (`#termine`) alle noch nicht beendeten Termine der Kategorie `certification` mit Datum, Titel, Untertitel und Ort auf (`limit=None`); ohne Termin steht dort „Neue Termine folgen in Kürze“. Dieselben Termine fließen als `CourseInstance` in das `Course`-Schema im Kopf der Seite. Beide Seiten nutzen die Hilfsfunktion `upcoming_events_by_category()` in `views.py`; Termine werden also nur noch in der Administration gepflegt, auf keiner Seite mehr fest im Template. Preis, Dauer, Platzstatus und Inklusivleistungen kennt das Termin-Modell nicht.
+Jeder Termin hat eine Kategorie, die Symbol und Anmeldeformular bestimmt. Auf der Indexseite erscheinen Termine nicht mehr als eigene Kacheln: Die Angebotskacheln zeigen bei „Spiele Event“ und „Spiele Coach werden“ die nächsten drei noch nicht beendeten Termine der Kategorien `trial` bzw. `certification` (Datum und Untertitel) – als kleines Fenster beim Überfahren des Links „Nächste Termine (Anzahl)“, damit alle Kacheln etwa gleich hoch bleiben; gibt es keinen, steht dort „Neue Termine folgen in Kürze“. Die Akademie-Seite zeigt seit dem 29.12.2026 keine Terminliste mehr; alle noch nicht beendeten Termine der Kategorie `certification` (`limit=None`) fließen dort aber weiterhin als `CourseInstance` in das `Course`-Schema im Kopf der Seite (nur für Suchmaschinen). Beide Seiten nutzen die Hilfsfunktion `upcoming_events_by_category()` in `views.py`; Termine werden also nur noch in der Administration gepflegt, auf keiner Seite mehr fest im Template. Preis, Dauer, Platzstatus und Inklusivleistungen kennt das Termin-Modell nicht.
 
 **Felder:** Titel, Untertitel, Kategorie, Ort (Pflicht), Start und Ende. Mit „ganztägig“ entfallen die Uhrzeiten. Alle Zeiten gelten in deutscher Ortszeit.
 
@@ -284,11 +284,11 @@ Sechs Formulare von ActiveCampaign (AC) sind als Fenster in jede Seite eingebund
 | Spiele Event | 11 | `#spieleEventModal` |
 | Newsletter | 14 | `#newsletterModal` |
 | Webinar | 22 | `#webinarModal` |
-| Inhouse Qualifizierung | 24 | `#inhouseModal` |
+| Inhouse Zertifizierung | 24 | `#inhouseModal` |
 
 **Titel und Einleitung** kommen aus dem AC-Formular und werden nur in ActiveCampaign gepflegt (Ausnahme: Newsletter-Formular auf der Kontaktseite). Der Kopf des Fensters enthält nur das Schließen-Kreuz (Klasse `ac-modal-header`) und liegt oben rechts über dem Formular, sodass Titel und Kreuz in einer Zeile stehen; beide bleiben beim Scrollen oben sichtbar; `aria-label` am Modal benennt das Fenster für Screenreader. Bis zum 29.12.2026 standen eigene Titel in `base.html`, und `ac-formulare.css` blendete die AC-Titel samt aller HTML-Blöcke der Formulare aus.
 
-Die Angebotskacheln der Indexseite (Sektionen „Kostenfreies Angebot“ und „Kostenpflichtiges Angebot“) öffnen Spiele-Event- und Newsletter-Formular sowie die Terminbuchung; „Mehr erfahren“ führt zur Beratungs- bzw. Akademie-Seite. „Spielraum anfragen“ (Indexseite und zwei Sektionen der Beratungs-Seite: Geschäftsführung, Personal/Gesundheit) und „Zertifizierung anfragen“ (Indexseite) öffnen kein Formular, sondern führen zu den Sektionen `#spielraum` bzw. `#zertifizierung` der Kontaktseite; erst der Button dort öffnet das Formular. In der eigenen Sektion „Kostenfreie Angebote“ (ohne Kicker und Titel, Sprungmarke `#kostenfreie-angebote`) unter den Projektpartnern stehen unter dem Satz „Lass uns über dein Vorhaben sprechen …“ drei Buttons nebeneinander: „Beratungsgespräch“ (Terminbuchung), „Kostenlos mitspielen“ (Spiele-Event-Formular) und „Newsletter“ (Newsletter-Formular). Das Spiele-Event-Formular öffnet außerdem der Call-to-Action „Kostenlos mitspielen“ in der Navigationsleiste aller Seiten (für Gäste). Das Spiele-Coach-Formular öffnen „Zertifizierungstermin wählen“ auf der Kontaktseite sowie „Sichere dir deinen Platz“ in der Sektion „Dein Booster im Veränderungsprozess“ der Akademie-Seite. Daneben öffnet „Erfrage eine Inhouse Schulung*“ das Formular Inhouse Qualifizierung. Die Formularinhalte selbst werden in ActiveCampaign gepflegt, nicht im CMS.
+Die Angebotskacheln der Indexseite (Sektionen „Kostenfreies Angebot“ und „Kostenpflichtiges Angebot“) öffnen Spiele-Event- und Newsletter-Formular sowie die Terminbuchung; „Mehr erfahren“ führt zur Beratungs- bzw. Akademie-Seite. „Spielraum anfragen“ (Indexseite und zwei Sektionen der Beratungs-Seite: Geschäftsführung, Personal/Gesundheit) und „Zertifizierung anfragen“ (Indexseite) öffnen kein Formular, sondern führen zu den Sektionen `#spielraum` bzw. `#zertifizierung` der Kontaktseite; erst der Button dort öffnet das Formular. In der eigenen Sektion „Kostenfreie Angebote“ (ohne Kicker und Titel, Sprungmarke `#kostenfreie-angebote`) unter den Projektpartnern stehen unter dem Satz „Lass uns über dein Vorhaben sprechen …“ drei Buttons nebeneinander: „Beratungsgespräch“ (Terminbuchung), „Kostenlos mitspielen“ (Spiele-Event-Formular) und „Newsletter“ (Newsletter-Formular). Das Spiele-Event-Formular öffnet außerdem der Call-to-Action „Kostenlos mitspielen“ in der Navigationsleiste aller Seiten (für Gäste). Das Spiele-Coach-Formular öffnet nur „Zertifizierungstermin wählen“, das Formular Inhouse Zertifizierung nur „Inhouse Zertifizierung anfragen“, beide auf der Kontaktseite. Die Buttons der Akademie-Seite öffnen kein Formular, sondern führen zu diesen Sektionen: „Mehr zur Zertifizierung“, „Gehe zu den Zertifizierungsterminen“ und „Mehr zu den offenen Zertifizierungen“ zu `#zertifizierung`, „Gehe zur Inhouse Zertifizierung“ und „Mehr zur Inhouse Zertifizierung“ zu `#inhouse-zertifizierung`. Die Formularinhalte selbst werden in ActiveCampaign gepflegt, nicht im CMS.
 
 ### Terminbuchung Beratungsgespräch
 
@@ -487,7 +487,6 @@ Jede Route hat genau eine von vier Schutzstufen: öffentlich, `login_required` (
 | Route | Methode | Schutz | Datei / Funktion |
 | --- | --- | --- | --- |
 | `/`, `/consulting`, `/academy`, `/stories`, `/contact` | GET | öffentlich | `views.py` |
-| `/archive` | GET | öffentlich, aber nicht verlinkt (`noindex`) | `views.py` |
 | `/lexicon`, `/lexicon/<slug>/preview` | GET | öffentlich | `views.py` |
 | `/imprint`, `/privacy`, `/sitemap.xml`, `/robots.txt`, `/uploads/<pfad>` | GET | öffentlich | `views.py` |
 | `/login` | GET, POST | öffentlich, Limit 10/min, 30/h | `views.login` |
@@ -543,7 +542,7 @@ Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach
 | `visible_profiles_query()` | `members.py` | Profile für die Community: aktives Konto und Foto |
 | `apply_profile_form(profile, user, form, email=None)` | `members.py` | Validiert und übernimmt Profilfelder; genutzt von Profil, Einladung und Admin |
 | `slot_options`, `place_section_in_slot`, `sections_by_slot` | `views.py` | Slot-Logik der Sektionen |
-| `upcoming_events_by_category` | `views.py` | Nächste noch nicht beendete Termine je Kategorie (Indexseite: höchstens drei, Akademie: alle mit `limit=None`) |
+| `upcoming_events_by_category` | `views.py` | Nächste noch nicht beendete Termine je Kategorie (Indexseite: höchstens drei, Course-Schema der Akademie: alle mit `limit=None`) |
 | `images.save_article_image` | `images.py` | Beitragsbild speichern und `image_fit` bestimmen |
 | `mailer.send_mail`, `mailer.is_configured` | `mailer.py` | Mailversand (missing\_settings nennt fehlende Angaben), wirft `MailError` |
 | `change_status`, `add_message`, `notify` | `submissions.py` | Zustandswechsel samt Korrespondenz-Eintrag und E-Mail; einzige Stelle für Übergänge der Artikel |
@@ -551,17 +550,17 @@ Nach dem Login leitet `home_for(user)` Admins nach `/dashboard`, Mitglieder nach
 
 ### Aufbau der Akademie-Seite (`academy.html`)
 
-Neuaufbau im Dezember 2026 nach der Textvorlage der Autorin (`Akademie-Seite-Neuaufbau-v2`). **Die Texte sind wörtlich übernommen** (nur Tippfehler korrigiert) und werden nicht ohne Rücksprache umformuliert. Reihenfolge der festen Sektionen, jeweils mit einem Slot danach (`PAGE_SLOT_COUNT["academy"] = 5`):
+Neuaufbau im Dezember 2026 nach der Textvorlage der Autorin (`Akademie-Seite-Neuaufbau-v2`), überarbeitet am 29.12.2026 nach ihrer Anweisung „Änderungen für Akademie“. **Die Texte sind wörtlich übernommen** (nur Tippfehler korrigiert) und werden nicht ohne Rücksprache umformuliert. Reihenfolge der festen Sektionen, jeweils mit einem Slot danach (`PAGE_SLOT_COUNT["academy"] = 5`):
 
 | # | Sektion (Kicker) | Anker | Inhalt |
 | --- | --- | --- | --- |
-| 1 | Akademie (Hero) | `#termine` (Terminliste) | H1 „Werde Spiele Coach“, links Subline und Einleitung, rechts „Nächste Termine“ mit **allen** kommenden Terminen der Kategorie `certification` (`.date-list`), darunter die Vertrauensleiste mit vier Angaben (`.trust-strip`) |
-| 2 | Dein Booster im Veränderungsprozess | `#booster` | Ausgangslage, daneben hervorgehoben „In nur 90 Minuten …“ mit Studie; zwei Einstiegskacheln (`.entry-card`): „Sichere dir deinen Platz“ (Spiele-Coach-Formular) und „Erfrage eine Inhouse Schulung*“ (Formular Inhouse Qualifizierung); zwei Zitate |
-| 3 | Spielen macht den Unterschied | `#unterschied` | Zweispaltige Einleitung, drei Wirkungen als Kacheln mit Symbol, Aufruf „Überzeuge dich selbst“ |
-| 4 | Stimmen aus der Qualifizierung | `#stimmen` | Drei Zitate; die Überschrift ist ein ganzer Satz und deshalb kleiner gesetzt |
-| 5 | Qualifizierung und Zertifizierung | `#qualifizierung`, `#trainerin` | Inhalte mit Foto der Spielebox, „Dein Lernweg“ (PLAY, EARN, TRANSFER als drei Schritte, `.learning-path`), „Deine Trainerin“ mit Foto und zwei Zitaten |
+| 1 | Akademie (Hero) | – | H1 „Werde Spiele Coach“, links Subline, Einleitung, Aufzählung „Als Spiele Coach“ und Button „Mehr zur Zertifizierung“, rechts Fotoplatzhalter; darunter zwei Jurystimmen (BDVT, BBGM) nebeneinander |
+| 2 | Dein Booster im Veränderungsprozess | `#booster` | Ausgangslage, daneben hervorgehoben „In nur 90 Minuten …“; zwei Kacheln (`.entry-card`), links „Du verantwortest den Wandel im eigenen Haus“, rechts „Du begleitest deine Kunden im Veränderungsprozess“, je mit Fotoplatzhalter, Text, Button und Zitat |
+| 3 | Stimmen aus der Zertifizierung | `#stimmen` | Drei Zitate ohne Überschrift, darunter der Satz zur Playful Future Community |
+| 4 | Zertifizierung | `#zertifizierung` | Inhalte mit Foto der Spielebox, darunter die Buttons „Mehr zur Inhouse Zertifizierung“ und „Mehr zu den offenen Zertifizierungen“ |
+| 5 | Deine Trainerin | `#trainerin` | H2 „Dr. Irene Preußner“, Fotoplatzhalter, persönliche Worte, zwei Zitate |
 
-Danach folgen wie bisher die Beitragskarten mit Häkchen „Akademie“. Die Kapitel 2–5 stehen im Aufklappmenü (`academy_chapters` in `base.html`). Zitate gibt das Makro `quote(text, name, role)` am Anfang von `academy.html` aus. Die Abschnitte der Fassung von November 2026 (Hero, „Für wen ist das?“, „Trainerin“, „Einsatzmöglichkeiten“, „Wissenschaftlich fundiert“, „FAQ“) liegen im Archiv, Anker mit Präfix `archiv-nov-2026-`. Durch den Neuaufbau sind die Slots neu durchnummeriert (5 statt 8); bereits auf der Akademie eingereihte Datenbank-Sektionen in der Administration prüfen, Slots 6–8 werden nicht mehr ausgegeben.
+Danach folgen wie bisher die Beitragskarten mit Häkchen „Akademie“. Die Kapitel 2–5 stehen im Aufklappmenü (`academy_chapters` in `base.html`). Alle Buttons führen zur passenden Sektion der Kontaktseite (siehe Abschnitt zu den Formularen in Teil A). Zitate geben die Makros `quote(text, name, role, nested=False)` (`nested=True`: innerhalb einer Kachel) und `jury_quote(source, award, text)` am Anfang von `academy.html` aus. Die vier Fotoplatzhalter erzeugt `m.photo_placeholder(text, css_class)` aus `_macros.html`; ein Foto ersetzt den Aufruf durch ein `<img>` in einer `.content-figure`. Das bisherige Porträt liegt weiterhin unter `static/img/Irene-web.jpg`. Unter dem Einleitungssatz im Kopfbereich hat auf der ganzen Seite der Fließtext einheitlich die normale Textgröße (16 px), ohne Größenklasse wie `fs-5`.
 
 **Strukturierte Daten:** Im Block `head_extra` steht ein `Course`-Schema (Anbieter: SMEO GmbH, alle kommenden Termine als `CourseInstance`). Das `FAQPage`-Schema ist mit der FAQ-Sektion entfallen. Den Canonical-Link setzt weiterhin `base.html`.
 
@@ -581,11 +580,10 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `_user_menu.html` | Nutzermenü: Avatar bzw. Initialen mit Dropdown (Mein Profil, Öffentliche Ansicht, Passwort ändern, Meine Artikel und Anleitung für Mitglieder, Administration für Admins, Abmelden); auf dem Handy als Block im aufgeklappten Menü |
 | `index.html`, `consulting.html`, `academy.html`, `stories.html` | Öffentliche Seiten mit festen Abschnitten und Slots für Sektionen |
 | `contact.html` | Kontaktseite: je Formular eine Sektion, Newsletter-Formular direkt auf der Seite |
-| `archive.html` | Archiv ausrangierter fester Abschnitte (nicht verlinkt, ohne Slots) |
 | `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel inkl. „Weiterlesen“-Fenster (Text vor `##`); Makro `article_byline` für „von …“ unter Community-Artikeln |
 | `_correspondence.html`, `_richtext_toolbar.html` | Korrespondenz eines Artikels; Werkzeugleiste für Textfelder (Skript `static/js/richtext-toolbar.js`) |
 | `_sections_list.html` | Sektionen eines Slots |
-| `_macros.html` | Makros, u. a. `lexicon_link` für Lexikon-Verweise im Text und `todo` für sichtbare Platzhalter fehlender Inhalte (gelb markiert, `.todo-marker` in `custom.css`) |
+| `_macros.html` | Makros, u. a. `lexicon_link` für Lexikon-Verweise im Text, `photo_placeholder` für noch fehlende Fotos (`.placeholder-media` in `custom.css`) und `todo` für sichtbare Platzhalter fehlender Inhalte (gelb markiert, `.todo-marker` in `custom.css`) |
 | `_flashes.html`, `_password_fields.html`, `_profile_form.html` | Gemeinsame Bausteine des Nutzerbereichs; die Passwortfelder zeigen den Hinweis der Richtlinie, das Profilformular teilen sich Profil, Einladung und Admin-Seiten |
 | `dashboard.html`, `add_*/edit_*.html` | Administration und Formulare für Beiträge, Sektionen, Termine; Export-/Import-Fenster |
 | `account/` | `profile.html`, `password.html`, `_nav.html` (Reiter; „Meine Artikel“ und „Anleitung“ nur für Mitglieder), `articles.html` (Liste), `article_edit.html` (Entwurf/abgelehnt: Formular, Einreichen-Fenster, Vorschau), `article_view.html` (eingereicht/veröffentlicht: Lesen, Zurückziehen), `manual.html` (Anleitung) |
@@ -598,6 +596,10 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `alle_ac_formulare.html` | Sammelseite **ohne Route**, wird als Datei geöffnet; bindet CSS/JS deshalb mit relativen Pfaden statt `url_for()` ein |
 
 **Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, `.termin-title`, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
+
+**Kapitelstruktur:** Text, der nur wie eine Überschrift aussehen soll (Einstiegskacheln und Titel der Fallbeispiele auf der Beratungsseite, Fazit „… ist der Lösungsweg …“ auf der Indexseite), ist ein `<p>` mit Bootstraps Klassen `h4` bis `h6`, kein `<h2>`/`<h3>`.
+
+**Vorübergehend (TEMP-UEBERSCHRIFTEN):** `static/css/heading-markers.css` markiert auf allen Seiten h1 bis h5 mit Rahmen und Ebene, um die Kapitelstruktur zu prüfen. Entfernen: Datei löschen, Block `TEMP-UEBERSCHRIFTEN` in `base.html` und diesen Absatz streichen.
 
 **Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`), die Bedienungsanleitung für Mitarbeiterinnen (`Bedienungsanleitung.md`), die Anleitung für Community-Mitglieder (`Anleitung-Community.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
 
@@ -616,7 +618,7 @@ Code-Bezeichner sind englisch, alles Sichtbare ist deutsch; geändert wird nur n
 - **Zustände der Artikel** nur über `submissions.change_status()` wechseln, damit Korrespondenz und E-Mail nicht fehlen.
 - **Neue Sichtbarkeitsregeln** nur in `visible_fields()` ergänzen, damit es eine einzige Quelle gibt.
 - **Tests mitziehen:** Jede neue Funktion und jede Fehlerbehebung bekommt einen Test in `tests/`; vor dem Commit laufen alle Tests (`docker compose exec web pytest -q`).
-- **Sitemap mitziehen:** Ändert sich der Aufbau der Website (öffentliche Seite neu, entfernt oder umbenannt), jedes Mal `sitemap()` in `cms/views.py` und den Test dazu anpassen. Leere oder nicht verlinkte Seiten (`/archive`) gehören nicht hinein.
+- **Sitemap mitziehen:** Ändert sich der Aufbau der Website (öffentliche Seite neu, entfernt oder umbenannt), jedes Mal `sitemap()` in `cms/views.py` und den Test dazu anpassen. Leere oder nicht verlinkte Seiten gehören nicht hinein.
 - **Dokumentation mitziehen:** Jede Code-Änderung in dieser Datei nachtragen. Ändert sich etwas, das Mitarbeiterinnen sehen oder bedienen (Beschriftungen, Felder, Buttons, Abläufe, Slots und feste Abschnitte der Seiten, Terminkategorien, Nutzerverwaltung), zusätzlich `docs/Bedienungsanleitung.md` anpassen – in einfacher Sprache, mit den Wörtern der Oberfläche, ohne Dateinamen oder Code – und dort das Datum „Stand“ aktualisieren. Betrifft es Mitglieder (Profil, Artikel, Einreichen), ebenso `docs/Anleitung-Community.md`.
 
 ### Arbeiten mit Claude
@@ -656,7 +658,7 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 29.12.2026: 405 Tests, Abdeckung 99 %.
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 30.12.2026: 409 Tests, Abdeckung 99 %.
 
 ### Weitere Prüfungen nach Änderungen
 
@@ -683,6 +685,7 @@ Danach die geänderten Seiten unter http://127.0.0.1:5001 ansehen, auch in schma
 - [ ] Bei mehr als einem gunicorn-Worker den Rate-Limit-Speicher von `memory://` auf Redis umstellen.
 - [ ] Regelmäßige Sicherung von Datenbank-Dump **und** `data/uploads` einrichten; Export-ZIPs wegen der Passwort-Hashes geschützt ablegen.
 - [ ] Alle sichtbaren TODO-Hinweise (`m.todo(` in den Templates) durch echte Inhalte ersetzen oder entfernen. Die Akademie-Seite enthält seit Dezember 2026 keine mehr.
+- [ ] Vier Fotoplatzhalter der Akademie-Seite (`m.photo_placeholder(` in `academy.html`) durch Fotos ersetzen: Kopfbereich, Team mit Spiel, Spiele Coach mit Seminargruppe, Dr. Irene Preußner.
 - [ ] Automatisierte Tests für Login, Einladung, Passwort-Richtlinie, Sichtbarkeit und Slot-Logik ergänzen.
 
 TLS übernimmt Nginx; die App selbst spricht nur HTTP.

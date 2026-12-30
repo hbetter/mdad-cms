@@ -1,5 +1,5 @@
 """Oeffentliche Seiten: Indexseite, Beratung, Akademie, Erfolgsgeschichten,
-Impressum, Datenschutz, Archiv, Lexikon, Sitemap, Community und Uploads."""
+Impressum, Datenschutz, Lexikon, Sitemap, Community und Uploads."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -10,7 +10,7 @@ from conftest import create_article, create_event, create_member, create_section
 
 @pytest.mark.parametrize("path", [
     "/", "/consulting", "/academy", "/stories", "/imprint", "/privacy",
-    "/archive", "/lexicon", "/community", "/contact", "/login", "/password-reset",
+    "/lexicon", "/community", "/contact", "/login", "/password-reset",
 ])
 def test_public_pages_load(client, path):
     response = client.get(path)
@@ -19,6 +19,7 @@ def test_public_pages_load(client, path):
 
 def test_unknown_page_is_404(client):
     assert client.get("/gibt-es-nicht").status_code == 404
+    assert client.get("/archive").status_code == 404  # Archiv abgeschafft
 
 
 def test_articles_appear_only_on_their_pages(app, client, admin_id):
@@ -72,12 +73,11 @@ def test_sections_appear_in_their_slot(app, client, admin_id):
     assert "Ohne Slot" not in client.get("/").get_data(as_text=True)
 
 
-def test_upcoming_events_on_index_and_academy(app, client, admin_id):
+def test_upcoming_events_on_index(app, client, admin_id):
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     # Die Indexseite zeigt in den Angebotskacheln (Kategorien "certification"
     # und "trial") Datum und Untertitel der naechsten Termine.
     create_event(app, admin_id, subtitle="Kommendes Spiele Event", category="trial")
-    create_event(app, admin_id, title="Kommende Zertifizierung", category="certification")
     create_event(app, admin_id, subtitle="Vergangenes Spiele Event", category="trial",
                  starts_at=now - timedelta(days=3), ends_at=now - timedelta(days=2))
 
@@ -86,38 +86,88 @@ def test_upcoming_events_on_index_and_academy(app, client, admin_id):
     assert "Vergangenes Spiele Event" not in index
     assert "Nächste Termine (1)" in index
 
-    academy = client.get("/academy").get_data(as_text=True)
-    assert "Kommende Zertifizierung" in academy
+
+def academy_main(client):
+    html = client.get("/academy").get_data(as_text=True)
+    return html[html.index("<main"):html.index("</main>")]
 
 
-def test_academy_lists_all_upcoming_certifications(app, client, admin_id):
-    # Der Kopfbereich zeigt alle kommenden Zertifizierungen ohne Obergrenze,
-    # aber weder vergangene noch Termine anderer Kategorien.
+def test_academy_course_schema_lists_all_upcoming_certifications(app, client, admin_id):
+    # Die Seite zeigt keine Terminliste mehr; alle kommenden Zertifizierungen
+    # stehen weiterhin im Course-Schema, aber weder vergangene noch Termine
+    # anderer Kategorien.
+    import json
+    import re
     now = datetime.now(timezone.utc).replace(tzinfo=None)
     for day in range(1, 9):
         create_event(app, admin_id, title=f"Zertifizierung {day}", category="certification",
+                     location=f"Ort {day}",
                      starts_at=now + timedelta(days=day), ends_at=now + timedelta(days=day, hours=1))
     create_event(app, admin_id, title="Alte Zertifizierung", category="certification",
                  starts_at=now - timedelta(days=3), ends_at=now - timedelta(days=2))
     create_event(app, admin_id, title="Anderes Webinar", category="webinar")
 
-    academy = client.get("/academy").get_data(as_text=True)
-    positions = [academy.index(f"Zertifizierung {day}</h3>") for day in range(1, 9)]
+    html = client.get("/academy").get_data(as_text=True)
+    schemas = [json.loads(block) for block in
+               re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
+    course = next(schema for schema in schemas if schema.get("@type") == "Course")
+    assert [item["location"]["name"] for item in course["hasCourseInstance"]] == [
+        f"Ort {day}" for day in range(1, 9)]
+
+    main = academy_main(client)
+    assert "Nächste Termine" not in main
+    assert "Zertifizierung 1" not in main
+
+
+def test_academy_buttons_lead_to_contact_sections(client):
+    main = academy_main(client)
+    contact = client.get("/contact").get_data(as_text=True)
+    buttons = {
+        "Mehr zur Zertifizierung": "zertifizierung",
+        "Gehe zur Inhouse Zertifizierung": "inhouse-zertifizierung",
+        "Gehe zu den Zertifizierungsterminen": "zertifizierung",
+        "Mehr zur Inhouse Zertifizierung": "inhouse-zertifizierung",
+        "Mehr zu den offenen Zertifizierungen": "zertifizierung",
+    }
+    for label, anchor in buttons.items():
+        end = main.index(f">{label}</a>")
+        link = main[main.rindex("<a ", 0, end):end]
+        assert f'href="/contact#{anchor}"' in link, label
+        assert contact.count(f'id="{anchor}"') == 1
+    # Formulare oeffnen sich erst auf der Kontaktseite
+    assert "data-bs-target" not in main
+
+
+def test_academy_sections_in_order(client):
+    main = academy_main(client)
+    kickers = ["Akademie", "Dein Booster im Veränderungsprozess",
+               "Stimmen aus der Zertifizierung", "Zertifizierung",
+               "Deine Trainerin"]
+    positions = [main.index(f'<p class="kicker mb-2">{kicker}</p>') for kicker in kickers]
     assert positions == sorted(positions)
-    assert "Alte Zertifizierung" not in academy
-    assert "Anderes Webinar" not in academy
+    assert main.count('class="kicker') == len(kickers)
+    for removed in ("Aus der Sackgasse ins Handeln kommen", "learning-path", "TODO"):
+        assert removed not in main
 
 
-def test_academy_without_certifications(client):
-    academy = client.get("/academy").get_data(as_text=True)
-    assert "Neue Termine folgen in Kürze." in academy
-    assert "TODO" not in academy
+def test_links_and_summary_are_not_headings(client):
+    # Einstiegskacheln, Fallbeispiele und Fazit sehen aus wie Ueberschriften,
+    # zaehlen aber nicht zur Kapitelstruktur
+    consulting = client.get("/consulting").get_data(as_text=True)
+    assert consulting.count('<p class="h6 mb-0">Angebot für') == 2
+    assert consulting.count('<p class="h5 mb-2">XYZ</p>') == 2
+    assert '<p class="h4 mb-0">MENSCH DENK AN DICH' in client.get("/").get_data(as_text=True)
 
 
-def test_academy_inhouse_button_opens_form(client):
-    academy = client.get("/academy").get_data(as_text=True)
-    assert 'data-bs-target="#inhouseModal">Erfrage eine Inhouse Schulung*</button>' in academy
-    assert "mailto:i.p@mdad.de" not in academy
+def test_academy_body_text_has_same_size(client):
+    # Diese Absaetze haben die normale Textgroesse, keine Groessenklasse (fs-5)
+    main = academy_main(client)
+    for text in ("Als Spiele Coach integrierst", "MENSCH DENK AN DICH® gewann 2026",
+                 "Wer kennt das nicht", "Was wäre, wenn", "In nur 90 Minuten",
+                 "<strong>Überzeuge dich selbst",
+                 "140 zertifizierte Spiele Coaches", "Ob du den Wandel"):
+        end = main.index(text)
+        assert "fs-" not in main[main.rindex("<p", 0, end):end], text
 
 
 def test_academy_chapters_and_slots_match_page(app, admin_id, client):
@@ -247,7 +297,7 @@ def test_contact_page_sections_open_their_forms(client):
     html = client.get("/contact").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
     kickers = ["Persönliches Beratungsgespräch", "Spiele Coach Zertifizierung",
-               "Dein Anliegen. Dein Spielraum.", "Inhouse Qualifizierung",
+               "Dein Anliegen. Dein Spielraum.", "Inhouse Zertifizierung",
                "Wirkung durch Spielen", "Playletter"]
     positions = [main.index(f'<p class="kicker mb-2">{kicker}</p>') for kicker in kickers]
     assert positions == sorted(positions)

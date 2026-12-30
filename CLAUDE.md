@@ -35,7 +35,8 @@ Nur in Docker, nichts auf dem Host installieren. Website: http://127.0.0.1:5001
   durchlaufen.
 - Ändert sich der Aufbau der Website (öffentliche Seite neu, entfernt oder umbenannt),
   jedes Mal `sitemap()` in `cms/views.py` (`/sitemap.xml`) und den Test dazu anpassen.
-  Leere oder nicht verlinkte Seiten (`/archive`) gehören nicht hinein.
+  Leere oder nicht verlinkte Seiten gehören nicht hinein.
+- Entfernte Sektionen samt nur dort genutztem CSS löschen, nicht archivieren.
 - Vor Änderungen am Datenbankschema fragen; dann ein wiederholbares Skript wie
   `migrate_article_status.py` schreiben.
 

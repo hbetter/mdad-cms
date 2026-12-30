@@ -47,3 +47,10 @@
 {% macro todo(text) -%}
 <span class="todo-marker"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> TODO: {{ text }}</span>
 {%- endmacro %}
+
+{# Sichtbarer Platzhalter fuer ein noch fehlendes Foto (custom.css
+   .placeholder-media). Spaeter durch ein <img> in einer .content-figure
+   ersetzen. Aufruf: {{ m.photo_placeholder("Foto folgt", "mb-3") }} #}
+{% macro photo_placeholder(text, css_class="") -%}
+<div class="placeholder-media{{ ' ' ~ css_class if css_class }}"><span><i class="bi bi-image" aria-hidden="true"></i>{{ text }}</span></div>
+{%- endmacro %}

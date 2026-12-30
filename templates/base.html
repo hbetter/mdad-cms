@@ -29,6 +29,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/ac-formulare.css') }}">
     {# Seitenspezifische Styles/Head-Elemente (z. B. lexicon.html) #}
     {% block head_extra %}{% endblock %}
+    {# TEMP-UEBERSCHRIFTEN Anfang: voruebergehend h1-h5 markieren #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/heading-markers.css') }}">
+    {# TEMP-UEBERSCHRIFTEN Ende #}
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/favicon.png') }}">
 </head>
@@ -65,9 +68,9 @@
                     ] %}
                     {% set academy_chapters = [
                         ("booster", "Dein Booster im Veränderungsprozess"),
-                        ("unterschied", "Spielen macht den Unterschied"),
-                        ("stimmen", "Stimmen aus der Qualifizierung"),
-                        ("qualifizierung", "Qualifizierung und Zertifizierung"),
+                        ("stimmen", "Stimmen aus der Zertifizierung"),
+                        ("zertifizierung", "Zertifizierung"),
+                        ("trainerin", "Deine Trainerin"),
                     ] %}
                     {# Beratung und Akademie: Der Menuepunkt selbst fuehrt zur Seite
                        (nach oben). Weil das nicht jedem klar ist, steht im
@@ -295,9 +298,9 @@
     </div>
     {% endif %}
 
-    <!-- Inhouse Qualifizierung (ActiveCampaign-Formular ID 24) als Modal.
-         Geoeffnet von der Kontakt- und der Akademie-Seite. -->
-    <div class="modal fade" id="inhouseModal" tabindex="-1" aria-label="Formular Inhouse Qualifizierung" aria-hidden="true">
+    <!-- Inhouse Zertifizierung (ActiveCampaign-Formular ID 24) als Modal.
+         Geoeffnet von der Kontaktseite. -->
+    <div class="modal fade" id="inhouseModal" tabindex="-1" aria-label="Formular Inhouse Zertifizierung" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
             <div class="modal-content">
                 <div class="modal-header ac-modal-header">

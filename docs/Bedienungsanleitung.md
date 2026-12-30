@@ -4,7 +4,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.
 
 Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
 
-Stand: 29.12.2026
+Stand: 30.12.2026
 
 ---
 
@@ -194,11 +194,11 @@ Termine erscheinen automatisch an den passenden Stellen der Website. Du trägst 
 | Kategorie | Wo sie auf der Website erscheinen |
 | --- | --- |
 | **Spiele Event** | Startseite, Angebotskachel „Kostenfreie Teilnahme an einem Spiele Event“ (Link „Nächste Termine“) |
-| **Spiele Coach Zertifizierung** | Startseite, Angebotskachel „Werde Spiele Coach“ **und** Akademie-Seite im Kopfbereich unter „Nächste Termine“ |
+| **Spiele Coach Zertifizierung** | Startseite, Angebotskachel „Werde Spiele Coach“ (Link „Nächste Termine“). Auf der Akademie-Seite sind die Termine nicht zu sehen; dort werden sie nur unsichtbar an Suchmaschinen weitergegeben |
 | **Webinar** | derzeit nur in der Administration |
 | **Probe Spielraum** | derzeit nur in der Administration |
 
-Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Startseite die nächsten drei, auf der Akademie-Seite alle. Gibt es keinen, steht dort „Neue Termine folgen in Kürze“.
+Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Startseite die nächsten drei. Gibt es keinen, steht dort „Neue Termine folgen in Kürze“.
 
 ### Neuen Termin anlegen
 
@@ -268,9 +268,9 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | --- | --- |
 | Kopfbereich „Werde Spiele Coach“ | Slot 1 |
 | Dein Booster im Veränderungsprozess | Slot 2 |
-| Spielen macht den Unterschied | Slot 3 |
-| Stimmen aus der Qualifizierung | Slot 4 |
-| Qualifizierung und Zertifizierung | Slot 5 |
+| Stimmen aus der Zertifizierung | Slot 3 |
+| Zertifizierung | Slot 4 |
+| Deine Trainerin | Slot 5 |
 
 > Werden feste Abschnitte einer Seite umgebaut, können sich diese Nummern verschieben. Bereits eingeschobene Sektionen stehen dann eventuell an einer anderen Stelle. Nach einem Umbau bitte die eigenen Sektionen auf der Website kontrollieren.
 
@@ -519,14 +519,15 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
-- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Qualifizierung“) und ihre Texte
+- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Zertifizierung“) und ihre Texte
+- die **Fotos** in den festen Abschnitten. Auf der Akademie-Seite stehen noch vier gestreifte Platzhalter („Foto folgt“); die Fotos dafür bitte schicken
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
-- die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
+- die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
 - die **Twiggy-Animation** und die **Videos** auf der Startseite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon)
 - **Impressum** und **Datenschutz**
-- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Inhouse Qualifizierung, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt, auch **Titel und Einleitungstext**. Was du dort änderst, erscheint genauso auf der Website. Ausnahme: Beim Newsletter auf der Seite „Kontakt“ stehen Titel und Einleitung fest auf der Seite
+- die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Inhouse Zertifizierung, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt, auch **Titel und Einleitungstext**. Was du dort änderst, erscheint genauso auf der Website. Ausnahme: Beim Newsletter auf der Seite „Kontakt“ stehen Titel und Einleitung fest auf der Seite
 - die **Terminbuchung** für das Beratungsgespräch – sie läuft über **Microsoft Bookings**
 
 ---
