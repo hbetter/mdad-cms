@@ -70,7 +70,7 @@
 
   <!-- HERO: links Text mit Aufzaehlung und Button, rechts das Foto (noch
        Platzhalter), darunter die beiden Jurystimmen nebeneinander. -->
-  {% call m.section_card("Akademie", "Werde Spiele Coach", heading_tag='h1', heading_class='display-3 mb-3') %}
+  {% call m.section_card("Akademie", "Werde Spiele Coach", heading_tag='h1', heading_class='display-5 mb-3') %}
           <p class="fs-4 mb-4">Nutze die preisgekrönte Methode <span class="text-nowrap">play2change©</span>, mit der du Führungskräfte und Teams spielend leicht für jede Herausforderung gewinnst.</p>
           <div class="row g-4 g-lg-5">
             <div class="col-lg-6">
@@ -105,7 +105,8 @@
 
   <!-- DEIN BOOSTER: Ausgangslage, daneben die Wirkung (hervorgehobene Kachel),
        darunter zwei Einstiege als Kacheln mit Foto (noch Platzhalter), Text,
-       Button zur Kontaktseite und Zitat. -->
+       Button zur Kontaktseite und Zitat. .aligned-tiles haelt Titel, Foto,
+       Text, Button und Zitat beider Kacheln auf gleicher Hoehe. -->
   {% call m.section_card("Dein Booster im Veränderungsprozess", "Jede Herausforderung effizient und resilient meistern", id="booster") %}
           <div class="row g-4 g-lg-5 align-items-center mb-4">
             <div class="col-lg-6">
@@ -119,24 +120,20 @@
             </div>
           </div>
           <p class="mb-4 mb-lg-5"><strong>Überzeuge dich selbst:</strong> Bringe mit dem Spiel deine Projekte nach vorn.</p>
-          <div class="row g-3">
-            <div class="col-lg-6">
-              <div class="card-sm entry-card d-flex flex-column">
-                <h3 class="h5 mb-3">Du verantwortest den Wandel im eigenen Haus</h3>
-                {{ m.photo_placeholder("Foto folgt: Team mit Spiel", "mb-3") }}
-                <p class="mb-3 flex-grow-1">Du bist es leid, in ergebnislosen Besprechungen zu sitzen, nichts geht wirklich voran. Die Führungskräfte ducken sich weg, der Change Prozess ist schon lange ins Stocken geraten. <span class="text-nowrap">Play2change©</span> wirkt wie ein Booster im Veränderungsprozess und deine zertifizierten Spiele Coaches reagieren flexibel auf jede neue Herausforderung.</p>
-                <a href="{{ url_for('contact') }}#inhouse-zertifizierung" class="btn btn-maroon align-self-start">Gehe zur Inhouse Zertifizierung</a>
-                {{ quote("Wir haben 2017 mehr als 10 Spiele Coaches qualifiziert, um unsere Unternehmenskultur zu stärken. Das Spiel wurde in allen Teams eingesetzt und hat jeden Einzelnen darin gestärkt, die eigenen Ressourcen und gemeinsame Ansatzpunkte zu finden, und das auch zu tun.", "Sylke Hölscher", "Geschäftsführerin", nested=True) }}
-              </div>
+          <div class="aligned-tiles">
+            <div class="card-sm entry-card">
+              <h3 class="h5 mb-3">Du verantwortest den Wandel im eigenen Haus</h3>
+              {{ m.photo_placeholder("Foto folgt: Team mit Spiel", "mb-3") }}
+              <p class="mb-3">Du bist es leid, in ergebnislosen Besprechungen zu sitzen, nichts geht wirklich voran. Die Führungskräfte ducken sich weg, der Change Prozess ist schon lange ins Stocken geraten. <span class="text-nowrap">Play2change©</span> wirkt wie ein Booster im Veränderungsprozess und deine zertifizierten Spiele Coaches reagieren flexibel auf jede neue Herausforderung.</p>
+              <a href="{{ url_for('contact') }}#inhouse-zertifizierung" class="btn btn-maroon me-auto">Gehe zur Inhouse Zertifizierung</a>
+              {{ quote("Wir haben 2017 mehr als 10 Spiele Coaches qualifiziert, um unsere Unternehmenskultur zu stärken. Das Spiel wurde in allen Teams eingesetzt und hat jeden Einzelnen darin gestärkt, die eigenen Ressourcen und gemeinsame Ansatzpunkte zu finden, und das auch zu tun.", "Sylke Hölscher", "Geschäftsführerin", nested=True) }}
             </div>
-            <div class="col-lg-6">
-              <div class="card-sm entry-card d-flex flex-column">
-                <h3 class="h5 mb-3">Du begleitest deine Kunden im Veränderungsprozess</h3>
-                {{ m.photo_placeholder("Foto folgt: Spiele Coach mit Seminargruppe", "mb-3") }}
-                <p class="mb-3 flex-grow-1">Deine Kunden haben keine Zeit für Analysen und großangelegte Kommunikationskampagnen. Notwendige Veränderungen stehen an, doch wegweisende Entscheidungen fehlen. Mit <span class="text-nowrap">play2change©</span> bringst du die Methode mit, die dich von anderen abhebt und deinen Kunden wirklich voranbringt.</p>
-                <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon align-self-start">Gehe zu den Zertifizierungsterminen</a>
-                {{ quote("Ich arbeite schon seit 2019 mit MENSCH DENK AN DICH® und bin richtig begeistert, es ist meine Geheimwaffe für Spezialsituationen. Wenn wenig Zeit ist und die üblichen Formate nicht den gewünschten Erfolg bringen, macht das Spiel einen Unterschied zu herkömmlichen Formaten.", "Dr. Sigrun Fritz", "BGM Beraterin", nested=True) }}
-              </div>
+            <div class="card-sm entry-card">
+              <h3 class="h5 mb-3">Du begleitest deine Kunden im Veränderungsprozess</h3>
+              {{ m.photo_placeholder("Foto folgt: Spiele Coach mit Seminargruppe", "mb-3") }}
+              <p class="mb-3">Deine Kunden haben keine Zeit für Analysen und großangelegte Kommunikationskampagnen. Notwendige Veränderungen stehen an, doch wegweisende Entscheidungen fehlen. Mit <span class="text-nowrap">play2change©</span> bringst du die Methode mit, die dich von anderen abhebt und deinen Kunden wirklich voranbringt.</p>
+              <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon me-auto">Gehe zu den Zertifizierungsterminen</a>
+              {{ quote("Ich arbeite schon seit 2019 mit MENSCH DENK AN DICH® und bin richtig begeistert, es ist meine Geheimwaffe für Spezialsituationen. Wenn wenig Zeit ist und die üblichen Formate nicht den gewünschten Erfolg bringen, macht das Spiel einen Unterschied zu herkömmlichen Formaten.", "Dr. Sigrun Fritz", "BGM Beraterin", nested=True) }}
             </div>
           </div>
   {% endcall %}

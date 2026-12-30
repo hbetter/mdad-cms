@@ -597,6 +597,10 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 
 **Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, Button-Farben über Bootstraps `--bs-btn-*`-Variablen, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
 
+**Überschriften:** Die h1 von Index-, Beratungs-, Akademie- und Kontaktseite hat dieselbe Größe wie die h2 der Sektionen (`display-5`).
+
+**Kacheln auf gleicher Höhe:** `.aligned-tiles` (`custom.css`, CSS-Subgrid) stellt ab 992 px zwei Kacheln so nebeneinander, dass Titel, Foto, Text, Button und Zitat jeweils auf gleicher Höhe beginnen, auch wenn nur ein Titel umbricht (Akademie, „Dein Booster“). Jede Kachel braucht dafür genau diese fünf Elemente als direkte Kinder.
+
 **Kapitelstruktur:** Text, der nur wie eine Überschrift aussehen soll (Einstiegskacheln und Titel der Fallbeispiele auf der Beratungsseite, Fazit „… ist der Lösungsweg …“ auf der Indexseite), ist ein `<p>` mit Bootstraps Klassen `h4` bis `h6`, kein `<h2>`/`<h3>`.
 
 **Vorübergehend (TEMP-UEBERSCHRIFTEN):** `static/css/heading-markers.css` markiert auf allen Seiten h1 bis h5 mit Rahmen und Ebene, um die Kapitelstruktur zu prüfen. Entfernen: Datei löschen, Block `TEMP-UEBERSCHRIFTEN` in `base.html` und diesen Absatz streichen.

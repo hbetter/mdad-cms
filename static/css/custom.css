@@ -1238,6 +1238,25 @@ footer.site-footer .sustainability-badge-link:hover {
     outline-offset: 2px;
 }
 
+/* Zwei Kacheln nebeneinander, deren 5 Bestandteile (Titel, Foto, Text, Button,
+   Zitat) auf gleicher Hoehe beginnen, auch wenn ein Titel umbricht */
+.aligned-tiles {
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 992px) {
+    .aligned-tiles {
+        grid-template-columns: 1fr 1fr;
+    }
+    .aligned-tiles > .card-sm {
+        display: grid;
+        grid-row: span 5;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+}
+
 /* Hervorgehobene Kachel (Modellvorhaben, Rolle, Termine) */
 .card .card-sm.highlight-card {
     background: #fff;
