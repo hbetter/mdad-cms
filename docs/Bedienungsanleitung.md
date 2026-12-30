@@ -187,18 +187,18 @@ Tipp: Wenn ein Beitrag nur vorübergehend nicht zu sehen sein soll, lösche ihn 
 
 ## 5. Termine
 
-Termine erscheinen automatisch an den passenden Stellen der Website. Du trägst sie nur einmal in der Administration ein.
+Termine trägst du in der Administration ein. Auf der Website sind sie derzeit **nicht sichtbar**: Die Startseite zeigt seit dem 30.12.2026 keine Termine mehr.
 
 ### Wo erscheinen Termine?
 
 | Kategorie | Wo sie auf der Website erscheinen |
 | --- | --- |
-| **Spiele Event** | Startseite, Angebotskachel „Kostenfreie Teilnahme an einem Spiele Event“ (Link „Nächste Termine“) |
-| **Spiele Coach Zertifizierung** | Startseite, Angebotskachel „Werde Spiele Coach“ (Link „Nächste Termine“). Auf der Akademie-Seite sind die Termine nicht zu sehen; dort werden sie nur unsichtbar an Suchmaschinen weitergegeben |
+| **Spiele Event** | derzeit nur in der Administration |
+| **Spiele Coach Zertifizierung** | nicht sichtbar; auf der Akademie-Seite werden sie unsichtbar an Suchmaschinen weitergegeben |
 | **Webinar** | derzeit nur in der Administration |
 | **Probe Spielraum** | derzeit nur in der Administration |
 
-Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Startseite die nächsten drei. Gibt es keinen, steht dort „Neue Termine folgen in Kürze“.
+An Suchmaschinen gehen nur Zertifizierungstermine, die **noch nicht vorbei** sind.
 
 ### Neuen Termin anlegen
 
@@ -209,8 +209,8 @@ Angezeigt werden immer nur Termine, die **noch nicht vorbei** sind: auf der Star
 | Feld | Was du hier einträgst |
 | --- | --- |
 | **Titel** | z. B. „Spiele Coach Zertifizierung“ |
-| **Eventkategorie** | Webinar, Probe Spielraum, Spiele Coach Zertifizierung oder Spiele Event – bestimmt, wo der Termin erscheint (siehe oben) |
-| **Untertitel** | Kurze Ergänzung, z. B. „Online, Teil 1 von 3“ oder „in Berlin“. Erscheint in der Terminliste auf der Startseite. |
+| **Eventkategorie** | Webinar, Probe Spielraum, Spiele Coach Zertifizierung oder Spiele Event (siehe oben) |
+| **Untertitel** | Kurze Ergänzung, z. B. „Online, Teil 1 von 3“ oder „in Berlin“. |
 | **Ganztägig** | Häkchen setzen, wenn es keine Uhrzeiten gibt. Die Uhrzeitfelder verschwinden dann. |
 | **Startdatum / Startzeit** | Beginn |
 | **Enddatum / Endzeit** | Ende. Bei eintägigen Terminen dasselbe Datum wie der Start. |
@@ -226,7 +226,7 @@ An der Terminkachel auf **„Bearbeiten“** bzw. **„Löschen“** klicken.
 
 ### Vergangene Termine aufräumen
 
-Abgelaufene Termine verschwinden von selbst von der Website. In der Administration bleiben sie aber stehen. Zum Aufräumen im Reiter „Termine“ auf **„Vergangene Termine löschen“** klicken; der Button zeigt, wie viele es sind. Alle abgelaufenen Termine werden auf einmal gelöscht.
+Abgelaufene Termine bleiben in der Administration stehen. Zum Aufräumen im Reiter „Termine“ auf **„Vergangene Termine löschen“** klicken; der Button zeigt, wie viele es sind. Alle abgelaufenen Termine werden auf einmal gelöscht.
 
 ---
 
@@ -244,11 +244,11 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | --- | --- |
 | Kopfbereich mit Film | Slot 1 |
 | Auszeichnungen | Slot 2 |
-| Kostenpflichtiges Angebot – Durchstarten | Slot 3 |
-| Echter Mehrwert | Slot 4 |
+| Spielend durchstarten – Mach spielerische Veränderung zu deinem Erfolgsfaktor | Slot 3 |
+| Faktencheck | Slot 4 |
 | Bekannt aus | Slot 5 |
-| Kostenfreies Angebot – Risikofrei starten | Slot 6 |
-| Referenzen – Kundenstimmen | Slot 7 |
+| Kostenfreie Angebote – Der erste Spielzug gehört dir | Slot 6 |
+| Referenzen – Das erzählen unsere Kunden | Slot 7 |
 | Einblicke | Slot 8 |
 | Projektpartner | Slot 9 |
 
@@ -520,7 +520,7 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
 - die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Zertifizierung“) und ihre Texte
-- die **Fotos** in den festen Abschnitten. Auf der Akademie-Seite stehen noch vier gestreifte Platzhalter („Foto folgt“); die Fotos dafür bitte schicken
+- die **Fotos** in den festen Abschnitten. Auf der Startseite stehen noch fünf, auf der Akademie-Seite vier gestreifte Platzhalter („Foto folgt“); die Fotos dafür bitte schicken
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
 - die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
@@ -548,9 +548,7 @@ Es gibt schon einen. Erst beim alten Banner das Häkchen entfernen, dann beim ne
 
 ### Mein Termin erscheint nicht auf der Website.
 
-- Ist die **Kategorie** richtig? Nur „Spiele Event“ und „Spiele Coach Zertifizierung“ erscheinen öffentlich.
-- Liegt das **Enddatum** in der Vergangenheit?
-- Auf der Startseite stehen nur die **nächsten drei** Termine einer Kategorie.
+Das ist richtig so: Termine sind derzeit auf keiner Seite sichtbar (siehe Kapitel 5).
 
 ### Ich sehe in der Administration die Einträge meiner Kollegin nicht.
 

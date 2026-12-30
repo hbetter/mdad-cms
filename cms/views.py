@@ -533,8 +533,7 @@ def home_for(user):
 def upcoming_events_by_category(limit=3):
     # Naechste (noch nicht beendete) Termine je Kategorie, chronologisch und
     # hoechstens `limit` pro Kategorie (None = alle), ohne Filterung nach user_id (die
-    # Seiten sind oeffentlich). Genutzt von der Angebotsuebersicht der
-    # Indexseite und dem Course-Schema der Akademie-Seite, damit
+    # Seiten sind oeffentlich). Genutzt vom Course-Schema der Akademie-Seite, damit
     # Termine nur in der Administration gepflegt werden. Gespeichert wird in
     # UTC ohne Zeitzonenangabe, daher "naive" UTC-Zeit vergleichen.
     now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -562,12 +561,10 @@ def index():
         .all()
     )
     sections_in_slot = sections_by_slot("index")
-    upcoming_by_category = upcoming_events_by_category()
     return render_template(
         "index.html",
         articles=articles,
         sections_in_slot=sections_in_slot,
-        upcoming_by_category=upcoming_by_category,
         banner=banner,
     )
 

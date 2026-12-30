@@ -75,18 +75,32 @@ def test_sections_appear_in_their_slot(app, client, admin_id):
     assert "Ohne Slot" not in client.get("/").get_data(as_text=True)
 
 
-def test_upcoming_events_on_index(app, client, admin_id):
-    now = datetime.now(timezone.utc).replace(tzinfo=None)
-    # Die Indexseite zeigt in den Angebotskacheln (Kategorien "certification"
-    # und "trial") Datum und Untertitel der naechsten Termine.
-    create_event(app, admin_id, subtitle="Kommendes Spiele Event", category="trial")
-    create_event(app, admin_id, subtitle="Vergangenes Spiele Event", category="trial",
-                 starts_at=now - timedelta(days=3), ends_at=now - timedelta(days=2))
-
+def test_index_shows_no_events(app, client, admin_id):
+    # Die Angebotskacheln der Indexseite nennen keine Termine mehr.
+    for category in ("trial", "certification"):
+        create_event(app, admin_id, subtitle=f"Termin {category}", category=category)
     index = client.get("/").get_data(as_text=True)
-    assert "Kommendes Spiele Event" in index
-    assert "Vergangenes Spiele Event" not in index
-    assert "Nächste Termine (1)" in index
+    assert "Termin trial" not in index
+    assert "Termin certification" not in index
+    assert "Nächste Termine" not in index
+    assert "Neue Termine folgen" not in index
+
+
+def test_index_offer_tiles_and_facts(client):
+    html = client.get("/").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    # Je ein Fotoplatzhalter in den zwei oberen und drei kostenfreien Kacheln
+    assert main.count('class="placeholder-media') == 5
+    free = main[main.index("Kostenfreie Angebote</p>"):main.index("Referenzen</p>")]
+    for caption, modal, button in (("Verstehen", "bookingModal", "Gespräch buchen"),
+                                   ("Erleben", "spieleEventModal", "Kostenlos mitspielen"),
+                                   ("Informieren", "newsletterModal", "Playletter abonnieren")):
+        tile = free[free.index(f'<p class="kicker mb-2">{caption}</p>'):]
+        assert tile.index(f'data-bs-target="#{modal}"') < tile.index(button)
+    # Gross stehen nur Zahl, Prozent- und Pluszeichen, die Einheiten im Text
+    assert re.findall(r'<span class="stat-inline">([^<]+)</span>', main) == [
+        "10", "90", "96&nbsp;%", "140", "5000+"]
+    assert "Minuten, die nachweislich wirken" in main
 
 
 def academy_main(client):
@@ -158,7 +172,7 @@ def test_links_and_summary_are_not_headings(client):
     consulting = client.get("/consulting").get_data(as_text=True)
     assert consulting.count('<p class="h6 mb-0">Angebot für') == 2
     assert consulting.count('<p class="h5 mb-2">XYZ</p>') == 2
-    assert '<p class="h4 mb-0">MENSCH DENK AN DICH' in client.get("/").get_data(as_text=True)
+    assert '<p class="h4 mb-0">Wir spielen nicht, um' in client.get("/").get_data(as_text=True)
 
 
 def test_academy_body_text_has_same_size(client):
@@ -386,14 +400,14 @@ def test_contact_page_sections_open_their_forms(client):
 
 def test_index_shows_press_logos_before_free_offer(app, client, admin_id):
     # Slots bleiben von oben nach unten nummeriert: 5 hinter "Bekannt aus",
-    # 6 hinter "Kostenfreies Angebot"
+    # 6 hinter "Kostenfreie Angebote"
     for slot in range(4, 8):
         create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_index=True,
                        slot_index_index=slot, slot_position_index=1)
     html = client.get("/").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
-    markers = ["Echter Mehrwert</p>", "Sektion in Slot 4", "Bekannt aus</p>",
-               "Sektion in Slot 5", "Kostenfreies Angebot</p>", "Sektion in Slot 6",
+    markers = ["Faktencheck</p>", "Sektion in Slot 4", "Bekannt aus</p>",
+               "Sektion in Slot 5", "Kostenfreie Angebote</p>", "Sektion in Slot 6",
                "Referenzen</p>", "Sektion in Slot 7"]
     positions = [main.index(marker) for marker in markers]
     assert positions == sorted(positions)
@@ -419,10 +433,11 @@ def test_offer_buttons_lead_to_contact_sections(client):
 
     spielraum = 'href="/contact#spielraum" class="btn btn-maroon{}">Spielraum anfragen</a>'
     index, consulting, contact = main_of("/"), main_of("/consulting"), main_of("/contact")
-    assert index.count(spielraum.format("")) == 1
+    # Je zweimal: Angebotskachel und unter den Videos der "Einblicke"
+    assert index.count(spielraum.format("")) == 2
     assert consulting.count(spielraum.format(" btn-lg")) == 2
     assert index.count('href="/contact#zertifizierung" class="btn btn-maroon">'
-                       'Zertifizierung anfragen</a>') == 1
+                       'Zertifizierung anfragen</a>') == 2
     for path in ("/consulting", "/academy"):
         assert f'href="{path}" class="btn btn-maroon">Mehr erfahren</a>' in index
     for page in (index, consulting):

@@ -4,30 +4,11 @@
 {% block meta_description %}MENSCH DENK AN DICH® – das preisgekrönte Resilienz-Spiel, ausgezeichnet mit dem Europäischen Trainingspreis (BDVT). Zeit, auch an dich selbst zu denken.{% endblock %}
 {% block content %}
 
-{# Termine einer Kategorie fuer die Angebotskacheln (Sektionen "Kostenfreies
-   Angebot" und "Kostenpflichtiges Angebot"): die naechsten drei noch nicht
-   beendeten Termine aus der Administration (upcoming_by_category in views.py
-   index()) als kleines Fenster (Popover wie bei den Auszeichnungen), damit alle
-   Kacheln etwa gleich hoch bleiben. Ohne Termin: "Neue Termine folgen in Kürze". #}
-{% macro offer_dates(category) %}
-  {% set dates = upcoming_by_category.get(category, []) %}
-  {% if dates %}
-  {% set dates_html %}<ul class="list-unstyled mb-0">{% for item in dates %}<li class="mb-1"><strong>{{ item|eventdaterange }}</strong>{% if item.subtitle %}<br>{{ item.subtitle }}{% endif %}</li>{% endfor %}</ul>{% endset %}
-  <button type="button" class="btn btn-link p-0 small text-start mb-3 offer-dates-toggle"
-          data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="bottom"
-          data-bs-html="true" data-bs-custom-class="info-popover"
-          data-bs-title="Nächste Termine" data-bs-content="{{ dates_html|forceescape }}">
-    <i class="bi bi-calendar-event"></i> Nächste Termine ({{ dates|length }})
-  </button>
-  {% else %}
-  <p class="small text-muted mb-3"><i class="bi bi-calendar-event"></i> Neue Termine folgen in Kürze.</p>
-  {% endif %}
-{% endmacro %}
-
 <div class="page-main">
 
   <!-- HERO: oben ueber die gesamte Breite Kicker, Hauptueberschrift und
-       Einleitung, darunter zentriert der Film zur Methode play2change.
+       Einleitung, darunter zentriert der Film zur Methode play2change und
+       eine kurze Zeile.
        Kicker und Ueberschrift sind hier direkt gesetzt (section_card ohne
        kicker/heading). -->
   {% call m.section_card() %}
@@ -35,12 +16,10 @@
             <div class="col-12">
               <p class="kicker mb-2">Der Hebel für resiliente Unternehmen</p>
               <h1 class="display-5 mb-3">Zukunft spielend gestalten</h1>
-              <p class="fs-4 mb-4">90 Minuten, die einen Unterschied machen</p>
-              <p class="fs-5 mb-0">
-                In nur 90 Minuten heben wir das brachliegende Innovations- und Veränderungspotenzial
-                in jedem Unternehmen. Mit dem mehrfach ausgezeichneten {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }}
-                {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} - {{ m.lexicon_link("evidenzbasiert", "evidenzbasiert") }} und skalierbar.
-              </p>
+              <p class="fs-4 mb-4">90 Minuten, die Veränderung in Bewegung bringen.</p>
+              <p class="fs-5 mb-3">Zukunftsgestaltung ist keine Frage des Glücks, sondern eine erlernbare Kompetenz. (frei nach Otto Scharmer)</p>
+              <p class="fs-5 mb-3">Das wissenschaftlich evaluierte {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} eröffnet einen Raum, in dem Menschen vertraute Denkmuster überwinden, neue Perspektiven einnehmen und gemeinsam ungenutzte Innovations- und Veränderungspotenziale erschließen.</p>
+              <p class="fs-5 mb-0">Die mehrfach ausgezeichnete Methode {{ m.lexicon_link("play2change", "play2change©") }} übersetzt die Kraft des Spielens in konkretes unternehmerisches Handeln. In nur vier Stunden entstehen gemeinsam entwickelte Lösungen und Vereinbarungen für nachhaltige Veränderung.</p>
             </div>
             <div class="col-lg-8 mx-auto">
               {# Eigenes Video (static/video/play2change-film.mp4, 1280x720,
@@ -54,6 +33,9 @@
                   <source src="{{ url_for('static', filename='video/play2change-film.mp4') }}" type="video/mp4">
                 </video>
               </div>
+            </div>
+            <div class="col-12">
+              <p class="h4 text-center mb-0">{{ m.lexicon_link("evidenzbasiert", "Evidenzbasiert") }}. Effizient. Zukunftsweisend.</p>
             </div>
           </div>
   {% endcall %}
@@ -143,19 +125,20 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- KOSTENPFLICHTIGES ANGEBOT: DURCHSTARTEN - links Probespielraum im
+  <!-- SPIELEND DURCHSTARTEN: zwei Kacheln mit Foto (noch Platzhalter) -
+       links Probespielraum im
        Unternehmen ("Spielraum anfragen" -> Kontaktseite #spielraum,
        "Mehr erfahren" -> Beratungs-Seite), rechts Spiele Coach
-       Zertifizierung mit Terminen ("Zertifizierung anfragen" ->
+       Zertifizierung ("Zertifizierung anfragen" ->
        Kontaktseite #zertifizierung,
        "Mehr erfahren" -> Akademie-Seite). -->
-  {% call m.section_card("Kostenpflichtiges Angebot", "Durchstarten", id="durchstarten") %}
+  {% call m.section_card("Spielend durchstarten", "Mach spielerische Veränderung zu deinem Erfolgsfaktor", id="durchstarten") %}
           <div class="row row-cols-1 row-cols-md-2 g-3 offer-grid">
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                <i class="bi bi-house-door fs-2 text-purple"></i>
-                <h3 class="h5 mt-2 mb-2">Hole das Spiel in dein Unternehmen</h3>
-                <p class="small mb-3">In einem firmeninternen {{ m.lexicon_link("spielraum", "Probespielraum") }} erlebt dein Team, wie das Spiel bei euch wirkt.</p>
+                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <h3 class="h5 mb-2">Hole das Spiel in dein Unternehmen</h3>
+                <p class="small mb-3">Erlebe in einem firmeninternen {{ m.lexicon_link("spielraum", "Probespielraum") }}, welches Veränderungs- und Innovationspotenzial das Spiel in deinem Team freisetzt.</p>
                 <div class="d-flex flex-wrap gap-2 mt-auto">
                   <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon">Spielraum anfragen</a>
                   <a href="{{ url_for('consulting') }}" class="btn btn-maroon">Mehr erfahren</a>
@@ -164,10 +147,9 @@
             </div>
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                <i class="bi bi-award fs-2 text-purple"></i>
-                <h3 class="h5 mt-2 mb-2">Werde Spiele Coach</h3>
-                <p class="small mb-3">In der zweitägigen Zertifizierung lernst du, das Spiel selbst anzuleiten, und setzt {{ m.lexicon_link("play2change", "play2change©") }} in deinen Prozessen ein.</p>
-                {{ offer_dates("certification") }}
+                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <h3 class="h5 mb-2">Werde zertifizierter Spiele Coach</h3>
+                <p class="small mb-3">Erweitere deine professionelle Handlungskompetenz und positioniere dich mit einer ausgezeichneten Methode für zukunftsweisende Transformationsprozesse.</p>
                 <div class="d-flex flex-wrap gap-2 mt-auto">
                   <a href="{{ url_for('contact', _anchor='zertifizierung') }}" class="btn btn-maroon">Zertifizierung anfragen</a>
                   <a href="{{ url_for('academy') }}" class="btn btn-maroon">Mehr erfahren</a>
@@ -180,37 +162,37 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- NUTZENVERSPRECHEN -->
-  {% call m.section_card("Echter Mehrwert", "Ein Spiel, in dem alle gewinnen") %}
+  <!-- FAKTENCHECK -->
+  {% call m.section_card("Faktencheck", "Ein Spiel, in dem alle gewinnen") %}
           <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
             <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">Mehr als<span class="stat-inline">9 Jahre</span> erfolgreich mit Spaß im Einsatz</p>
+              <div class="card-sm text-center px-2">
+                <p class="mb-0"><span class="stat-inline">10</span> Jahre erfolgreich im Einsatz</p>
               </div>
             </div>
             <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">In nur<span class="stat-inline">90 min</span> echte Veränderung initiiert</p>
+              <div class="card-sm text-center px-2">
+                <p class="mb-0"><span class="stat-inline">90</span> Minuten, die nachweislich wirken</p>
               </div>
             </div>
             <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">Mit<span class="stat-inline">96 %</span> garantiert positiver Stimmung</p>
+              <div class="card-sm text-center px-2">
+                <p class="mb-0"><span class="stat-inline">96&nbsp;%</span> der Mitspielenden sind positiver gestimmt</p>
               </div>
             </div>
             <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">Mehr als<span class="stat-inline">140 </span> zertifizierte {{ m.lexicon_link("spiele-coach", "Spiele Coaches") }} in DACH</p>
+              <div class="card-sm text-center px-2">
+                <p class="mb-0"><span class="stat-inline">140</span> {{ m.lexicon_link("spiele-coach", "Spiele Coaches") }} in der DACH-Region</p>
               </div>
             </div>
             <div class="col">
-              <div class="card-sm text-center">
-                <p class="mb-0">Mehr als<span class="stat-inline">5000</span> zufriedene Kunden</p>
+              <div class="card-sm text-center px-2">
+                <p class="mb-0"><span class="stat-inline">5000+</span> zufriedene Teilnehmende</p>
               </div>
             </div>
           </div>
           <div class="text-center mt-5">
-            <p class="h4 mb-0">MENSCH DENK AN DICH<sup>®</sup> ist der Lösungsweg, der alle abholt <br />und Unternehmen resilient macht.</p>
+            <p class="h4 mb-0">Wir spielen nicht, um der Realität zu entfliehen. <br />Wir spielen, um sie zu verändern.</p>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[4] %}
@@ -232,33 +214,36 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- KOSTENFREIES ANGEBOT: RISIKOFREI STARTEN - Beratungsgespraech, Spiele
-       Event und Newsletter als Kacheln mit kurzer Einleitung und Button. -->
-  {% call m.section_card("Kostenfreies Angebot", "Risikofrei starten", id="events") %}
+  <!-- KOSTENFREIE ANGEBOTE: DER ERSTE SPIELZUG GEHOERT DIR - Gespraech, Spiele
+       Event und Playletter als Kacheln: Foto (noch Platzhalter), Bildunterschrift
+       als Kicker, Titel, Text und Button. -->
+  {% call m.section_card("Kostenfreie Angebote", "Der erste Spielzug gehört dir", id="events") %}
           <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 offer-grid">
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                <i class="bi bi-chat-dots fs-2 text-purple"></i>
-                <h3 class="h5 mt-2 mb-2">Kostenfreies Beratungsgespräch</h3>
-                <p class="small mb-3">Du willst wissen, was das Spiel in deinem Unternehmen bewirken kann? In einem persönlichen Gespräch klären wir dein Anliegen – unverbindlich und kostenfrei.</p>
-                <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon mt-auto align-self-start">Termin wählen</a>
+                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <p class="kicker mb-2">Verstehen</p>
+                <h3 class="h5 mb-2">Lass uns über dein Anliegen sprechen.</h3>
+                <p class="small mb-3">Finde heraus, wie play2change© dich bei deinen konkreten Veränderungsvorhaben unterstützen kann.</p>
+                <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon mt-auto align-self-start">Gespräch buchen</a>
               </div>
             </div>
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                <i class="bi bi-dice-5 fs-2 text-purple"></i>
-                <h3 class="h5 mt-2 mb-2">Kostenfreie Teilnahme an einem Spiele Event</h3>
-                <p class="small mb-3">Erlebe {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} selbst am Spieltisch und spüre, was das Spiel in 90 Minuten bewegt.</p>
-                {{ offer_dates("trial") }}
-                <button type="button" class="btn btn-maroon mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Platz sichern</button>
+                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <p class="kicker mb-2">Erleben</p>
+                <h3 class="h5 mb-2">Spüre selbst, was Spielen bewirkt.</h3>
+                <p class="small mb-3">Spiele mit und erlebe, wie leicht neue Perspektiven, Verbundenheit und gemeinsame Lösungen entstehen können.</p>
+                <button type="button" class="btn btn-maroon mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
               </div>
             </div>
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                <i class="bi bi-envelope-paper fs-2 text-purple"></i>
-                <h3 class="h5 mt-2 mb-2">Newsletter abonieren</h3>
-                <p class="small mb-3">Neuigkeiten, Termine und Impulse rund um spielerische Veränderung – direkt in dein Postfach.</p>
-                <button type="button" class="btn btn-maroon mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#newsletterModal">Newsletter abonieren</button>
+                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <p class="kicker mb-2">Informieren</p>
+                <h3 class="h5 mb-2">Arbeitswelt neu denken</h3>
+                <p class="small mb-3">Entdecke wissenschaftliche Erkenntnisse, spielerische Impulse und innovative Ansätze für die Arbeitswelt von morgen.</p>
+                <button type="button" class="btn btn-maroon mt-auto align-self-start" data-bs-toggle="modal" data-bs-target="#newsletterModal">Playletter abonnieren</button>
               </div>
             </div>
           </div>
@@ -268,7 +253,7 @@
   {% endwith %}
 
   <!-- KUNDENSTIMMEN -->
-  {% call m.section_card("Referenzen", "Kundenstimmen") %}
+  {% call m.section_card("Referenzen", "Das erzählen unsere Kunden") %}
           <div class="row g-3">
             <div class="col-md-3">
               <div class="card-sm testimonial-card">
@@ -320,7 +305,8 @@
   {% endwith %}
 
   <!-- EINBLICKE: drei Videos nebeneinander (unter 992 px untereinander),
-       alle als eigene Videodateien in static/video/ -->
+       alle als eigene Videodateien in static/video/, darunter zentriert zwei
+       Buttons zur Kontaktseite -->
   {% call m.section_card("Einblicke", "Spielend vorankommen") %}
           <div class="row g-3 g-lg-4">
             <div class="col-lg-4">
@@ -365,6 +351,10 @@
                 </video>
               </div>
             </div>
+          </div>
+          <div class="d-flex flex-wrap justify-content-center gap-3 gap-md-5 mt-5">
+            <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon">Spielraum anfragen</a>
+            <a href="{{ url_for('contact', _anchor='zertifizierung') }}" class="btn btn-maroon">Zertifizierung anfragen</a>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[8] %}

@@ -1382,20 +1382,6 @@ h1, h2, h3, h4, h5, h6,
     margin-bottom: 0;
 }
 
-.offer-dates-toggle {
-    color: var(--sm-dark);
-    font-weight: 600;
-    text-decoration: underline dotted;
-    text-decoration-color: var(--sm-maroon);
-    text-underline-offset: .2em;
-    cursor: help;
-}
-
-.offer-dates-toggle:hover,
-.offer-dates-toggle:focus-visible {
-    color: var(--sm-maroon);
-}
-
 /* Projektpartner-Logos */
 .ref-wall {
     list-style: none;
