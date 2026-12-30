@@ -595,7 +595,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `lexicon.html`, `_lexicon_preview.html`, `_lexicon_entry_text.html` | Lexikonseite und -fenster |
 | `alle_ac_formulare.html` | Sammelseite **ohne Route**, wird als Datei geöffnet; bindet CSS/JS deshalb mit relativen Pfaden statt `url_for()` ein |
 
-**Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, `.termin-title`, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
+**Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, Button-Farben über Bootstraps `--bs-btn-*`-Variablen, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
 
 **Kapitelstruktur:** Text, der nur wie eine Überschrift aussehen soll (Einstiegskacheln und Titel der Fallbeispiele auf der Beratungsseite, Fazit „… ist der Lösungsweg …“ auf der Indexseite), ist ein `<p>` mit Bootstraps Klassen `h4` bis `h6`, kein `<h2>`/`<h3>`.
 

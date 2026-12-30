@@ -1,17 +1,10 @@
-/* =========================================================
-   Design-Tokens / Farben
-   ========================================================= */
+/* === Design-Tokens / Farben === */
 
 :root {
     --brand-red: #e30613;
     --brand-red-dark: #9C0E17;
 
-    /* Farbpalette von smeo-now.de, uebernommen aus der statischen
-       Playful-Future-Seite (playfulfuture-index-v20.html).
-       --sm-maroon / --sm-maroon-bright sind bewusst Aliase auf die
-       bereits vorhandenen --brand-red*-Variablen (identische
-       Hex-Werte), damit nicht zwei parallele Farbdefinitionen
-       gepflegt werden muessen. */
+    /* Farbpalette von smeo-now.de */
     --sm-dark: #281351;
     --sm-purple: #43367B;
     --sm-maroon: var(--brand-red-dark);
@@ -23,21 +16,20 @@
     --sm-ink: #33373D;
     --sm-line: #DADFE8;
     --sm-muted: #6b7078;
+
+    /* Links dunkler als bei Bootstrap: Kontrast 4,5:1 auf #fcfcfc */
+    --bs-link-color: #0b5ed7;
+    --bs-link-color-rgb: 11, 94, 215;
+    --bs-link-hover-color: #084298;
+    --bs-link-hover-color-rgb: 8, 66, 152;
 }
 
-
-/* =========================================================
-   Basis / globale Elemente
-   ========================================================= */
+/* === Basis / globale Elemente === */
 
 body {
     background-color: var(--sm-bg-soft);
     font-family: 'Open Sans', sans-serif;
     color: var(--sm-ink);
-}
-
-h1, h2, h3, .kicker {
-    font-family: 'Open Sans', sans-serif;
 }
 
 h1, h2, h3 {
@@ -57,11 +49,7 @@ h1, h2, h3 {
     color: var(--sm-purple);
 }
 
-/* Semantisches h3 fuer Platzhalter-Videotitel (Shorts-Sektion) ohne
-   optische Aenderung gegenueber dem vorherigen <p>-Tag: Bootstraps
-   h3-Schriftgroesse und die h1/h2/h3-Textfarbe (--sm-dark) werden
-   zurueckgesetzt, .fw-semibold (!important) uebernimmt weiterhin
-   das Schriftgewicht. */
+/* Videotitel: h3 in Textgroesse */
 .video-title {
     font-size: 1rem;
     line-height: 1.5;
@@ -72,22 +60,14 @@ h1, h2, h3 {
     flex-shrink: 0;
 }
 
-/* Bootstrap springt bei 576px/768px auf feste Container-Breiten
-   (540px/720px) - auf Smartphones im Querformat (haeufig 700-930px
-   breit, aber niedrig) bleibt dadurch sehr viel ungenutzter, leerer
-   Rand links/rechts. Betrifft gezielt nur echte Handys im Querformat
-   (kombiniert aus max-width + geringer Bildschirmhoehe), nicht Tablets
-   im Hochformat, die zufaellig im gleichen Breitenbereich liegen. */
+/* Handys im Querformat: volle Breite statt fester Container-Breiten */
 @media (max-width: 991.98px) and (orientation: landscape) and (max-height: 500px) {
     .container {
         max-width: calc(100% - 2rem);
     }
 }
 
-
-/* =========================================================
-   Navigation
-   ========================================================= */
+/* === Navigation === */
 
 .navbar-custom {
     background-color: #ffffff !important;
@@ -100,12 +80,6 @@ h1, h2, h3 {
 .navbar {
     padding-top: 0.25rem;
     padding-bottom: 0.25rem;
-}
-
-.logo {
-    height: 50px;
-    width: auto;
-    display: block;
 }
 
 .navbar-brand {
@@ -122,9 +96,7 @@ h1, h2, h3 {
     width: auto;
 }
 
-/* Logo und Button/Menue-Icon sollen auf JEDER Breite in einer Zeile
-   bleiben (kein Umbruch auf dem Smartphone) - deshalb hier ohne
-   Media-Query, nicht erst ab 1200px. */
+/* Logo und Button auf jeder Breite in einer Zeile */
 .navbar > .container {
     flex-wrap: nowrap;
 }
@@ -155,8 +127,7 @@ h1, h2, h3 {
     color: var(--sm-maroon) !important;
 }
 
-/* Aufklappmenue unterhalb 1200px (navbar-expand-xl) als rechtsbuendige
-   Dropdown-Box statt vollbreiter Zeile (Stand v20 der statischen Seite). */
+/* Unter 1200px: Menue als rechtsbuendige Aufklappbox */
 @media (max-width: 1199.98px) {
     .navbar > .container {
         position: relative;
@@ -184,16 +155,14 @@ h1, h2, h3 {
     }
 }
 
-/* Zwischen 1200 und 1399px ist die ausgeklappte Leiste knapp (Logo, fuenf
-   Menuepunkte, Call-to-Action): Menuepunkte etwas enger. */
+/* Knapper Platz: Menuepunkte enger */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
     .navbar-custom .nav-link {
         padding: 0 .6rem !important;
     }
 }
 
-/* Selektor mit .btn-toggle-group, weil ".btn.text-nowrap" (weiter unten)
-   die Schriftgroesse sonst wieder auf .95rem setzt. */
+/* .btn-toggle-group im Selektor, um .btn.text-nowrap zu ueberstimmen */
 @media (max-width: 576px) {
     .navbar .btn-toggle-group {
         gap: .35rem !important;
@@ -211,14 +180,7 @@ h1, h2, h3 {
     }
 }
 
-
-/* =========================================================
-   Buttons
-   ========================================================= */
-
-.rounded-0 {
-    border-radius: 8px !important;
-}
+/* === Buttons === */
 
 .btn {
     border-radius: 8px !important;
@@ -236,8 +198,6 @@ h1, h2, h3 {
 .btn-primary:hover {
     background-color: var(--brand-red) !important;
     border-color: var(--brand-red) !important;
-    box-shadow: 0 4px 12px rgba(156, 14, 23, 0.3);
-    transform: translateY(-2px);
 }
 
 .btn-outline-primary {
@@ -250,9 +210,7 @@ h1, h2, h3 {
     border-color: var(--brand-red) !important;
 }
 
-/* "Weiterlesen"-Button der Beitragkarten: gleiche Optik wie der
-   "Loeschen"-Button im Bedienfeld (btn-outline-danger), nur in Blau.
-   Eigene Klasse, weil btn-outline-primary oben auf Markenrot umgefaerbt ist. */
+/* "Weiterlesen" in den Beitragskacheln */
 .btn-outline-blue {
     --bs-btn-color: #0b5ed7;
     --bs-btn-border-color: #0b5ed7;
@@ -263,25 +221,14 @@ h1, h2, h3 {
     --bs-btn-active-color: #fff;
     --bs-btn-active-bg: #0a58ca;
     --bs-btn-active-border-color: #0a58ca;
-    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-    --bs-btn-disabled-color: #0b5ed7;
-    --bs-btn-disabled-bg: transparent;
-    --bs-btn-disabled-border-color: #0b5ed7;
-    --bs-gradient: none;
 }
 
 .btn.text-nowrap {
     font-size: 0.95rem;
 }
 
-/* Button-Varianten der statischen Seite. Das pf-Markup verwendet diese
-   Klassennamen direkt (btn-maroon / btn-outline-dark-sm), daher
-   unveraendert uebernommen statt mit btn-primary/btn-outline-primary
-   zusammengelegt. */
+/* Farben ueber Bootstraps Variablen, sonst wird der Button bei Fokus transparent */
 .btn-maroon {
-    /* Bootstrap-Variablen fuer Fokus-/Aktiv-Zustand: ohne sie wird der
-       Button transparent, sobald er den Fokus hat - z. B. nachdem ein von
-       ihm geoeffnetes Modal geschlossen wurde und der Fokus zurueckkehrt. */
     --bs-btn-color: #fff;
     --bs-btn-bg: var(--sm-maroon);
     --bs-btn-border-color: var(--sm-maroon);
@@ -292,82 +239,46 @@ h1, h2, h3 {
     --bs-btn-active-bg: var(--sm-maroon-bright);
     --bs-btn-active-border-color: var(--sm-maroon-bright);
     --bs-btn-focus-shadow-rgb: 156, 14, 23;
-    background-color: var(--sm-maroon);
-    border-color: var(--sm-maroon);
-    color: #fff;
-    font-weight: 700;
-    border-radius: .5rem;
-    transition: box-shadow .3s ease, transform .3s ease, background-color .3s ease, border-color .3s ease;
-}
-
-.btn-maroon:hover {
-    background-color: var(--sm-maroon-bright);
-    border-color: var(--sm-maroon-bright);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(156, 14, 23, .3);
-    transform: translateY(-2px);
-}
-
-/* Schnellzugriff-Buttons im Bedienfeld ("Beitrag hinzufügen", "Termin
-   hinzufügen", "Sektion hinzufügen") in dezenten Regenbogenfarben, damit die drei Aktionen auf
-   einen Blick unterscheidbar sind. Gleiches Hover-/Schatten-Verhalten
-   wie .btn-maroon, nur mit eigener Farbe je Button. */
-.btn-add-article,
-.btn-add-event,
-.btn-add-section {
-    color: #fff;
-    font-weight: 700;
-    border-radius: .5rem;
-    border: none;
-    transition: box-shadow .3s ease, transform .3s ease, background-color .3s ease;
-}
-
-.btn-add-article {
-    background-color: #B25444;
-}
-
-.btn-add-article:hover {
-    background-color: #C96257;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(178, 84, 68, .35);
-    transform: translateY(-2px);
-}
-
-.btn-add-event {
-    background-color: #5E8C61;
-}
-
-.btn-add-event:hover {
-    background-color: #6FA372;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(94, 140, 97, .35);
-    transform: translateY(-2px);
-}
-
-.btn-add-section {
-    background-color: #4F6FA8;
-}
-
-.btn-add-section:hover {
-    background-color: #5E82C4;
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(79, 111, 168, .35);
-    transform: translateY(-2px);
 }
 
 .btn-outline-dark-sm {
-    background-color: transparent;
-    border: 2px solid var(--sm-dark);
-    color: var(--sm-dark);
-    font-weight: 700;
-    border-radius: .5rem;
-    transition: box-shadow .3s ease, transform .3s ease, background-color .3s ease, color .3s ease;
+    --bs-btn-color: var(--sm-dark);
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-color: var(--sm-dark);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--sm-dark);
+    --bs-btn-hover-border-color: var(--sm-dark);
+    --btn-shadow: rgba(40, 19, 81, .25);
 }
 
-.btn-outline-dark-sm:hover {
-    background-color: var(--sm-dark);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(40, 19, 81, .25);
+/* "Hinzufuegen"-Buttons im Bedienfeld, je Inhalt eine Farbe */
+.btn-add-article { --bs-btn-bg: #B25444; --bs-btn-hover-bg: #C96257; --btn-shadow: rgba(178, 84, 68, .35); }
+.btn-add-event { --bs-btn-bg: #5E8C61; --bs-btn-hover-bg: #6FA372; --btn-shadow: rgba(94, 140, 97, .35); }
+.btn-add-section { --bs-btn-bg: #4F6FA8; --bs-btn-hover-bg: #5E82C4; --btn-shadow: rgba(79, 111, 168, .35); }
+
+.btn-add-article,
+.btn-add-event,
+.btn-add-section {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    border: none;
+}
+
+.btn-maroon,
+.btn-outline-dark-sm,
+.btn-add-article,
+.btn-add-event,
+.btn-add-section {
+    font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-maroon:hover,
+.btn-outline-dark-sm:hover,
+.btn-add-article:hover,
+.btn-add-event:hover,
+.btn-add-section:hover {
+    box-shadow: 0 4px 12px var(--btn-shadow, rgba(156, 14, 23, .3));
     transform: translateY(-2px);
 }
 
@@ -377,23 +288,11 @@ h1, h2, h3 {
     font-size: 1.05rem;
 }
 
-
-/* =========================================================
-   Typografie
-   ========================================================= */
-
-.card-title {
-    color: var(--sm-dark);
-}
-
 .modal-title {
     color: var(--brand-red);
 }
 
-
-/* =========================================================
-   Cards / Content-Darstellung
-   ========================================================= */
+/* === Cards / Content-Darstellung === */
 
 .preserve-lines {
     white-space: pre-line;
@@ -410,25 +309,14 @@ h1, h2, h3 {
     transform: translateY(-4px);
 }
 
-.hero-image {
-    max-height: 360px;
-    width: auto;
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(227, 6, 19, 0.15);
-}
-
 .card-img-top {
     aspect-ratio: 1280 / 715;
     object-fit: cover;
     border-radius: 12px 12px 0 0;
 }
 
-/* Beitragsbild oben in der Kachel (Makro article_image in _macros.html).
-   Gleiches Seitenverhaeltnis wie .card-img-top; die Darstellung haengt von
-   Article.image_fit ab (siehe images.py):
-   - cover:   fuellend, Ausschnitt leicht nach oben verschoben (Gesichter)
-   - contain: vollstaendig mit Rand, fuer Logos/Grafiken
-   - blur:    vollstaendig vor unscharfem Hintergrund aus demselben Bild */
+/* Beitragsbild (Makro article_image): cover fuellt, contain zeigt alles mit
+   Rand (Logos), blur zeigt alles vor unscharfem Hintergrund */
 .article-img {
     position: relative;
     aspect-ratio: 1280 / 715;
@@ -467,7 +355,7 @@ h1, h2, h3 {
     object-fit: contain;
 }
 
-/* Vorschau im Bearbeiten-Formular: dort ohne abgerundete Ecken oben */
+/* Vorschau im Bearbeiten-Formular */
 .article-img-preview .article-img {
     border-radius: 0;
 }
@@ -482,6 +370,7 @@ h1, h2, h3 {
 }
 
 .card-title {
+    color: var(--sm-dark);
     font-weight: 600;
     line-height: 1.4;
 }
@@ -496,9 +385,7 @@ h1, h2, h3 {
     margin-bottom: 1rem;
 }
 
-/* dvh statt vh: auf iPhone/iPad ist 100vh hoeher als der sichtbare Bereich,
-   der untere Teil des Modals laege sonst unter der Safari-Leiste. Die
-   vh-Zeile davor bleibt als Rueckfall fuer Browser ohne dvh. */
+/* dvh: auf dem iPhone ist 100vh hoeher als der sichtbare Bereich */
 .modal-dialog-scrollable .modal-content {
     max-height: calc(100vh - 2rem);
     max-height: calc(100dvh - 2rem);
@@ -508,11 +395,8 @@ h1, h2, h3 {
     overflow-y: auto;
 }
 
-/* Liegt zwischen .modal-content und .modal-body/.modal-footer ein <form>
-   (Schnellbearbeitungs-Modals im Bedienfeld), unterbricht es sonst die
-   Flex-Kette von Bootstrap: der Body scrollt nicht, und der Footer mit den
-   Buttons rutscht aus dem sichtbaren Bereich. Das Formular uebernimmt hier
-   deshalb das Flex-Layout von .modal-content. */
+/* <form> zwischen .modal-content und .modal-body: Flex-Layout weiterreichen,
+   sonst scrollt der Inhalt nicht */
 .modal-dialog-scrollable .modal-content > form {
     display: flex;
     flex-direction: column;
@@ -521,10 +405,7 @@ h1, h2, h3 {
     overflow: hidden;
 }
 
-/* Weitere Kartentechnik-Bausteine der statischen Seite: eigenstaendige
-   "card-sm"-Karten sowie die dezente Abgrenzung von Karten innerhalb
-   von Karten. Das Verhalten von .card/.card:hover selbst bleibt
-   bewusst die Flask-Variante (siehe oben). */
+/* Kacheln innerhalb einer Sektion */
 .card-sm {
     border-radius: .75rem;
     background: #fff;
@@ -539,22 +420,17 @@ h1, h2, h3 {
     transform: translateY(-4px);
 }
 
-.card .card-sm,
-.card .termin-card {
+.card .card-sm {
     background: var(--sm-bg-nested);
     box-shadow: none;
     border: 1px solid var(--sm-line);
 }
 
-.card .card-sm:hover,
-.card .termin-card:hover {
+.card .card-sm:hover {
     box-shadow: 0 6px 16px rgba(40, 19, 81, .10);
 }
 
-
-/* =========================================================
-   Badges & Labels
-   ========================================================= */
+/* === Badges & Labels === */
 
 .badge {
     padding: 0.5rem 0.75rem;
@@ -563,33 +439,7 @@ h1, h2, h3 {
     border-radius: 8px;
 }
 
-.badge-primary {
-    background-color: var(--brand-red) !important;
-    color: white !important;
-}
-
-.badge-secondary {
-    background-color: #f0f0f0 !important;
-    color: #333 !important;
-    border: 1px solid #ddd;
-}
-
-/* =========================================================
-   Spacing & Layout Utilities
-   ========================================================= */
-
-.py-lg-6 {
-    padding-top: 4rem;
-    padding-bottom: 4rem;
-}
-
-.gap-5 {
-    gap: 3rem !important;
-}
-
-/* =========================================================
-   Interaktive Elemente
-   ========================================================= */
+/* === Interaktive Elemente === */
 
 .cursor-pointer {
     cursor: pointer;
@@ -600,19 +450,8 @@ h1, h2, h3 {
     opacity: 0.9;
 }
 
+/* === Footer === */
 
-/* =========================================================
-   Footer
-   ========================================================= */
-
-.footer-custom a:hover {
-    color: var(--brand-red) !important;
-    transition: color 0.3s ease;
-}
-
-/* Footer-Variante der statischen Seite (eigene Klasse "site-footer",
-   kollidiert nicht mit footer-custom). Wirkt, sobald die Startseite
-   ihren eigenen Footer-Bereich nutzt. */
 footer.site-footer {
     background: #fff;
     color: var(--sm-ink);
@@ -732,10 +571,7 @@ footer.site-footer .sustainability-badge-link:hover {
     }
 }
 
-
-/* =========================================================
-   Ticker
-   ========================================================= */
+/* === Ticker === */
 
 .ticker {
     width: 100%;
@@ -753,11 +589,7 @@ footer.site-footer .sustainability-badge-link:hover {
     margin: 0;
 }
 
-
-/* =========================================================
-   Playful Future - weitere Bausteine der statischen Seite
-   (playfulfuture-index-v20.html)
-   ========================================================= */
+/* === Playful Future - weitere Bausteine der statischen Seite (playfulfuture-index-v20.html) === */
 
 .placeholder-media {
     background: repeating-linear-gradient(45deg, #ECEAF5, #ECEAF5 12px, #E1DEF0 12px, #E1DEF0 24px);
@@ -778,20 +610,6 @@ footer.site-footer .sustainability-badge-link:hover {
     margin-bottom: .5rem;
 }
 
-.placeholder-media.video-placeholder {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-}
-
-.video-card {
-    display: block;
-}
-
-.video-card:hover .video-placeholder {
-    border-color: var(--sm-maroon);
-    color: var(--sm-maroon);
-}
-
 .video-embed {
     border-radius: .6rem;
     overflow: hidden;
@@ -801,64 +619,15 @@ footer.site-footer .sustainability-badge-link:hover {
     border: 0;
 }
 
-.hero-media {
-    width: 100%;
-    height: 100%;
-    min-height: 320px;
-    max-height: 480px;
-    object-fit: cover;
-    border-radius: .6rem;
-    display: block;
-}
-
-/* Portraetfoto im Kopfbereich der Startseite: rechteckiges Hochformat (3:4),
-   hoechstens 420px breit, damit das Bild neben dem Text nicht zu dominant
-   wird. Die Bildunterschrift steht hochkant am rechten Bildrand, von unten
-   nach oben zu lesen (vertical-rl, um 180 Grad gedreht), unten buendig mit
-   dem Bild. Sie ist absolut positioniert und genau so hoch wie das Bild:
-   ist sie laenger (schmale Smartphones), bricht sie in eine zweite Spalte
-   um, statt ueber das Bild hinauszuragen. Rechts haelt die Figur dafuer
-   2rem frei. */
-.hero-photo {
-    position: relative;
-    width: calc(100% - 2rem);
-    max-width: 420px;
-    margin-right: 2rem;
-}
-
-.hero-photo img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: .6rem;
-    display: block;
-    box-shadow: 0 6px 20px rgba(40, 19, 81, .12);
-}
-
-.hero-photo figcaption {
-    position: absolute;
-    left: 100%;
-    bottom: 0;
-    height: 100%;
-    margin-left: .5rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    font-size: .9rem;
-    line-height: 1.35;
-    color: var(--sm-muted);
-    text-align: start;
-}
-
-.award-logo-frame {
+.award-logo-frame,
+.ref-logo-frame {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 130px;
 }
 
-/* Award-Kacheln und Termine in den Angebotskacheln: Text erscheint als
-   kleines Fenster (Popover, index.html, Initialisierung in base.html) */
+/* Auszeichnungen: Text als Popover (Initialisierung in base.html) */
 .award-card {
     cursor: help;
     border-radius: .6rem;
@@ -907,19 +676,24 @@ footer.site-footer .sustainability-badge-link:hover {
     color: var(--sm-pink);
 }
 
-/* Schmerzpunkte-/Nutzenversprechen-Tabelle */
+/* Tabelle Schmerzpunkt / Loesung / Wirkmechanismus (Beratung) */
 .schmerz-table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.schmerz-table th {
-    text-align: left;
+.schmerz-table th,
+.schmerz-table .painpoint,
+.schmerz-table td::before {
     font-size: .78rem;
     text-transform: uppercase;
     letter-spacing: .03em;
     font-weight: 700;
     color: var(--sm-maroon);
+}
+
+.schmerz-table th {
+    text-align: left;
     padding: 0 1.25rem .9rem;
     border-bottom: 2px solid var(--sm-line);
     white-space: nowrap;
@@ -939,16 +713,10 @@ footer.site-footer .sustainability-badge-link:hover {
 
 .schmerz-table .painpoint {
     display: block;
-    font-size: .78rem;
-    text-transform: uppercase;
-    letter-spacing: .03em;
-    font-weight: 700;
-    color: var(--sm-maroon);
     margin-bottom: .35rem;
 }
 
-/* Unter 768px wird die Tabelle in gestapelte Karten verwandelt, damit
-   sie ohne seitliches Wischen lesbar ist (statt horizontal zu scrollen). */
+/* Unter 768px als gestapelte Kacheln */
 @media (max-width: 767.98px) {
     .schmerz-table thead {
         display: none;
@@ -993,44 +761,12 @@ footer.site-footer .sustainability-badge-link:hover {
         content: attr(data-label);
         display: block;
         font-size: .72rem;
-        text-transform: uppercase;
-        letter-spacing: .03em;
-        font-weight: 700;
         color: var(--sm-muted);
         margin-bottom: .35rem;
     }
 }
 
-.termin-card {
-    border-radius: .75rem;
-    background: #fff;
-    box-shadow: 0 6px 20px rgba(40, 19, 81, .08);
-    padding: 1.75rem 1.5rem;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: .6rem;
-    transition: box-shadow .3s ease, transform .3s ease;
-}
-
-.termin-card:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
-    transform: translateY(-4px);
-}
-
-/* Ueberschrift der oeffentlichen Terminkarte in Portal-Dunkelrot statt
-   dem sonst ueblichen Dunkellila (h1-h3), seit das Kategorie-Badge dort
-   entfernt wurde. */
-.termin-title {
-    color: var(--sm-maroon);
-}
-
-/* Kategorie-Icon dezent im Hintergrund der Terminkarten (oeffentlicher
-   Bereich: .termin-card: Bedienfeld: .dash-termin-card) - macht die
-   Kategorie auch ohne Lesen des Badges auf einen Blick erkennbar. Liegt
-   als grosses, blasses Icon in der oberen rechten Ecke hinter dem
-   eigentlichen Karteninhalt. */
-.termin-card,
+/* Kategorie-Icon blass im Hintergrund der Terminkarten (Bedienfeld) */
 .dash-termin-card {
     position: relative;
     overflow: hidden;
@@ -1048,17 +784,12 @@ footer.site-footer .sustainability-badge-link:hover {
     z-index: 0;
 }
 
-.termin-card > :not(.category-icon-bg),
 .dash-termin-card > :not(.category-icon-bg) {
     position: relative;
     z-index: 1;
 }
 
-/* Kraeftig eingefaerbtes Badge fuer die Zuordnung/Kategorie, die oben auf
-   einer Karte erscheint (Termin-Kategorie im Bedienfeld und im oeffentlichen
-   Bereich, Seiten-Zuordnung bei Beitragkarten/Sektionen im Bedienfeld): bewusst
-   auffaellig im Gegensatz zu den neutralen hellen Pill-Badges wie
-   "Ganztaegig"/"Banner"/"Ohne Zuordnung". */
+/* Zuordnung/Kategorie oben auf einer Karte im Bedienfeld */
 .badge-page-tag {
     display: inline-block;
     font-size: .72rem;
@@ -1071,49 +802,13 @@ footer.site-footer .sustainability-badge-link:hover {
     border-radius: 999px;
 }
 
-/* .termin-card ist eine Flex-Spalte (column) - ohne diese Ausnahme wuerde
-   das Badge durch "align-items: stretch" (Flexbox-Default) auf die volle
-   Kartenbreite gezogen statt kompakt zu bleiben. */
-.termin-card .badge-page-tag {
-    align-self: flex-start;
-}
-
-/* Bereichs-Labels zur gemeinsamen Bearbeitung - am Ende einfach
-   ausblendbar, indem am <body>-Tag die Klasse "hide-dev-labels"
-   ergaenzt wird. */
-.dev-label {
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--sm-purple);
-    opacity: .55;
-    background: #fff;
-    padding: .5rem 0;
-    margin: 0;
-}
-
-body.hide-dev-labels .dev-label {
-    display: none;
-}
-/* Termin-Formular (add_event.html/edit_event.html): das Uhrzeit-Feld wird
-   rein per CSS ausgeblendet, wenn "Ganztaegig" angehakt ist (kein
-   JavaScript). :has() prueft, ob die Checkbox innerhalb des
-   .all-day-toggle-Wrappers angehakt ist; ~ .row trifft die nachfolgenden
-   Datum/Zeit-Zeilen (Start, Ende), .time-field darin ist die jeweilige
-   Zeit-Spalte. Die Datum-Spalte nutzt ebenfalls .col (statt .col-6), damit
-   sie den frei werdenden Platz automatisch ausfuellt, wenn die Zeit-Spalte
-   verschwindet. */
+/* Termin-Formular: "Ganztaegig" blendet die Uhrzeit aus */
 .all-day-toggle:has(#all_day:checked) ~ .row .time-field {
     display: none;
 }
 
-/* Sektions-Formular (add_section.html/edit_section.html/dashboard.html-
-   Modal): die Slot-Auswahl je Seite wird nur angezeigt, wenn die zugehoerige
-   "Anzeigen auf"-Checkbox angehakt ist - ohne JavaScript ueber :has() +
-   allgemeinen Geschwister-Selektor. Selektiert wird ueber das name-Attribut
-   (nicht die id), da auf dashboard.html mehrere Sektions-Modale mit
-   eindeutigen ids, aber gleichem name auf einer Seite stehen koennen. */
+/* Sektions-Formular: Slot-Auswahl nur bei angehakter Seite. Ueber name statt
+   id, weil im Bedienfeld mehrere dieser Formulare stehen. */
 .position-field-on_index,
 .position-field-on_consulting,
 .position-field-on_academy {
@@ -1147,32 +842,14 @@ body.hide-dev-labels .dev-label {
     border-bottom-color: var(--sm-maroon);
 }
 
-/* ============================================================
-   Barrierefreiheit
-   ============================================================ */
+/* === Barrierefreiheit === */
 
-/* Linkfarbe etwas dunkler als Bootstraps #0d6efd: erreicht so auch auf
-   dem fast weissen Seitenhintergrund (#fcfcfc) den Kontrast 4,5:1. */
-:root {
-    --bs-link-color: #0b5ed7;
-    --bs-link-color-rgb: 11, 94, 215;
-    --bs-link-hover-color: #084298;
-    --bs-link-hover-color-rgb: 8, 66, 152;
-}
-
-/* "Zum Inhalt springen": unsichtbar, bis er per Tastatur angesteuert wird */
+/* "Zum Inhalt springen": erscheint bei Tastaturfokus */
 .skip-link {
     position: absolute;
     left: -999px;
     top: 0;
     z-index: 2000;
-    background-color: var(--sm-maroon);
-    border-color: var(--sm-maroon);
-    color: #fff;
-    font-weight: 700;
-}
-.skip-link:hover {
-    color: #fff;
 }
 .skip-link:focus,
 .skip-link:focus-visible {
@@ -1185,10 +862,7 @@ body.hide-dev-labels .dev-label {
     outline: none;
 }
 
-/* Schliessen-Kreuz der Modals: oben rechts statt vertikal mittig im Kopf
-   (bei mehrzeiligen Titeln rutschte es sonst nach unten) und als runder,
-   umrandeter Button in Markenfarbe, damit es nicht uebersehen wird.
-   Hover/Fokus: gefuellt mit weissem Kreuz. */
+/* Schliessen-Kreuz: runder Button oben rechts */
 .modal-header {
     align-items: flex-start;
     gap: 1rem;
@@ -1222,24 +896,14 @@ body.hide-dev-labels .dev-label {
     box-shadow: 0 0 0 .25rem rgba(156, 14, 23, .3);
 }
 
-/* Beitrags-Modals stehen in _articles_list.html direkt in der Kachel-Zeile
-   (.row g-3) und erben dadurch den Grid-Abstand von ".row > *" (seitliches
-   Padding, margin-top). Auf dem Smartphone war das Vollbild-Modal deshalb
-   verschoben und fuellte den Bildschirm nicht aus. */
+/* Beitragsfenster stehen in einer .row: Grid-Abstaende aufheben */
 .row > .modal {
     padding-left: 0;
     padding-right: 0;
     margin-top: 0;
 }
 
-/* Vollbild-Modals auf dem Smartphone (modal-fullscreen-sm-down: Beitraege
-   und Formulare). Hoehe in dvh ("dynamic viewport height") statt 100% bzw.
-   100vh: Auf dem iPhone ist 100vh bzw. die Hoehe eines fixierten Elements
-   groesser als der sichtbare Bereich zwischen Adress- und Werkzeugleiste.
-   Die letzten Zeilen lagen dann unter der Leiste von Safari und federten
-   beim Hochziehen sofort wieder dorthin zurueck. 100dvh ist immer genau der
-   sichtbare Bereich; aeltere Browser ohne dvh nutzen die 100%-Zeile davor.
-   env(safe-area-inset-bottom) haelt Abstand zum Home-Balken. */
+/* Vollbild-Fenster auf dem Smartphone: dvh = sichtbarer Bereich */
 @media (max-width: 575.98px) {
     .modal:has(.modal-fullscreen-sm-down) {
         height: 100%;
@@ -1254,21 +918,14 @@ body.hide-dev-labels .dev-label {
     .modal-fullscreen-sm-down .modal-body {
         overscroll-behavior: contain;
     }
-    /* Safari auf dem iPhone legt seine schwebende untere Leiste ueber den
-       unteren Rand des Vollbild-Modals. Ohne Zusatzabstand endet der Text
-       genau unter dieser Leiste: die letzten Zeilen erscheinen nur beim
-       Hochziehen und federn danach zurueck. 5rem Luft am Textende reichen,
-       damit die letzte Zeile ueber der Leiste stehen bleibt.
-       Nicht bei Formularen: deren Absende-Button klebt per sticky am
-       unteren Rand (ac-formulare.css), zusaetzlicher Abstand liesse dort
-       eine Luecke unter dem Button. */
+    /* Luft unter dem Text, sonst verdeckt ihn Safaris untere Leiste. Nicht bei
+       Formularen, deren Absende-Button dort klebt (ac-formulare.css). */
     .modal-fullscreen-sm-down .modal-body:not(:has(form._form)) {
         padding-bottom: calc(var(--bs-modal-padding, 1rem) + max(5rem, env(safe-area-inset-bottom, 0px)));
     }
 }
 
-/* Schmale Smartphones: kleineres Logo, damit Logo, Call-to-Action
-   ("Kostenlos mitspielen") und Menue-Icon in eine Zeile passen. */
+/* Schmale Smartphones: kleineres Logo */
 @media (max-width: 399.98px) {
     .navbar-logo {
         height: 40px;
@@ -1281,9 +938,7 @@ body.hide-dev-labels .dev-label {
     }
 }
 
-/* Lexikon-Verweise im Fliesstext (Makro lexicon_link) und Lexikon-Modal
-   (base.html). Die Eintragsklassen spiegeln lexicon.css, das nur auf der
-   Lexikonseite geladen wird. */
+/* Lexikon-Verweise im Fliesstext und Lexikon-Fenster (Eintraege wie lexicon.css) */
 .lexicon-link {
     color: inherit;
     text-decoration: underline dotted;
@@ -1330,9 +985,7 @@ body.hide-dev-labels .dev-label {
     cursor: pointer;
 }
 
-/* Aufklappmenues in der Navigation (Beratung, Akademie, Nutzermenue): Schrift und Farben wie die
-   Menuepunkte, Hover/aktiv in Markenfarbe. Unter 1200px (eingeklappte
-   Navigation) erscheint es eingerueckt innerhalb der Aufklappbox. */
+/* Aufklappmenues in der Navigation */
 .navbar-custom .dropdown-menu {
     --bs-dropdown-link-color: var(--sm-dark);
     --bs-dropdown-link-hover-color: var(--sm-maroon);
@@ -1355,12 +1008,8 @@ body.hide-dev-labels .dev-label {
     }
 }
 
-/* Beratung/Akademie (.nav-hover in base.html): kein Bootstrap-Klick-Toggle,
-   sondern Oeffnen beim Ueberfahren mit der Maus oder bei Tastatur-Fokus
-   (ab 1200px, ausgeklappte Navigation). Der unsichtbare Streifen (::before)
-   ueberbrueckt den Abstand zwischen Menuepunkt und Liste, damit das Menue
-   beim Hinunterfahren nicht zuklappt. Klasse "open" setzt das Skript in
-   base.html bei Touch bzw. eingeklappter Navigation. */
+/* Beratung/Akademie: oeffnet bei Maus oder Tastaturfokus, .open setzt base.html
+   bei Touch. ::before ueberbrueckt den Abstand zwischen Menuepunkt und Liste. */
 .navbar-nav .nav-hover.open > .dropdown-menu {
     display: block;
 }
@@ -1377,6 +1026,9 @@ body.hide-dev-labels .dev-label {
         top: -.8rem;
         height: .8rem;
     }
+    .navbar-nav .nav-hover:focus-within > .dropdown-menu {
+        display: block;
+    }
 }
 
 @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
@@ -1385,22 +1037,24 @@ body.hide-dev-labels .dev-label {
     }
 }
 
-@media (min-width: 1200px) {
-    .navbar-nav .nav-hover:focus-within > .dropdown-menu {
-        display: block;
-    }
+/* === Nutzerbereich und Community (members.py, admin.py) === */
+.user-avatar,
+.profile-photo {
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
-/* ---------------------------------------------------------------------
-   Nutzerbereich und Community (members.py, admin.py)
-   --------------------------------------------------------------------- */
+.user-menu-toggle:focus-visible,
+.users-table .sort-button:focus-visible {
+    outline: 2px solid var(--sm-maroon);
+    outline-offset: 2px;
+}
+
 /* Nutzermenue in der Menueleiste (_user_menu.html) */
 .user-avatar {
     width: 34px;
     height: 34px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
 }
 .user-avatar-initials {
     display: inline-flex;
@@ -1416,10 +1070,6 @@ body.hide-dev-labels .dev-label {
     padding: .15rem .25rem;
     border: 0;
     color: var(--sm-dark);
-}
-.user-menu-toggle:focus-visible {
-    outline: 2px solid var(--sm-maroon);
-    outline-offset: 2px;
 }
 .user-menu {
     min-width: 15rem;
@@ -1462,9 +1112,6 @@ body.hide-dev-labels .dev-label {
 .profile-photo {
     width: 140px;
     height: 140px;
-    border-radius: 50%;
-    object-fit: cover;
-    flex-shrink: 0;
 }
 .profile-photo-empty {
     display: flex;
@@ -1496,8 +1143,7 @@ body.hide-dev-labels .dev-label {
     box-shadow: 0 .5rem 1.25rem rgba(40, 19, 81, .12) !important;
     color: var(--sm-ink);
 }
-/* Lange Woerter (Position, Organisation) in schmalen Kacheln mit
-   Trennstrich umbrechen statt mitten im Wort ohne Kennzeichnung */
+/* Lange Woerter mit Trennstrich umbrechen */
 .community-tile .card-body {
     hyphens: auto;
 }
@@ -1526,10 +1172,6 @@ body.hide-dev-labels .dev-label {
     align-items: center;
     gap: .3rem;
     white-space: nowrap;
-}
-.users-table .sort-button:focus-visible {
-    outline: 2px solid var(--sm-maroon);
-    outline-offset: 2px;
 }
 .users-table .sort-icon::before {
     content: "\2195"; /* Pfeil hoch/runter */
@@ -1570,10 +1212,7 @@ body.hide-dev-labels .dev-label {
     border-color: var(--sm-maroon);
 }
 
-
-/* =========================================================
-   Unterseiten Beratung und Akademie (consulting.html, academy.html)
-   ========================================================= */
+/* === Unterseiten Beratung und Akademie (consulting.html, academy.html) === */
 
 /* Bilder im Inhalt (Grafiken aus dem Spielebuch) */
 .content-figure img {
@@ -1589,7 +1228,7 @@ body.hide-dev-labels .dev-label {
     margin-top: .6rem;
 }
 
-/* Einstiegskarten im Hero der Beratungsseite (Sprung zu den beiden Faellen) */
+/* Einstiegskachel */
 .entry-card {
     border-left: 4px solid var(--sm-maroon) !important;
 }
@@ -1628,68 +1267,12 @@ body.hide-dev-labels .dev-label {
     flex-shrink: 0;
 }
 
-/* Nummerierte Schrittfolge */
-.step-list {
-    list-style: none;
-    counter-reset: step;
-    padding-left: 0;
-}
-
-.step-list li {
-    counter-increment: step;
-    position: relative;
-    padding-left: 3rem;
-    margin-bottom: 1.1rem;
-    min-height: 2.2rem;
-}
-
-.step-list li:last-child {
-    margin-bottom: 0;
-}
-
-.step-list li::before {
-    content: counter(step);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 50%;
-    background: var(--sm-maroon);
-    color: #fff;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Referenzliste */
-.reference-list {
-    padding-left: 1.1rem;
-}
-
-.reference-list li {
-    margin-bottom: .45rem;
-}
-
-.reference-list li::marker {
-    color: var(--sm-maroon);
-}
-
-/* Sprungziele der Unterkapitel (Aufklappmenues Beratung/Akademie):
-   Abstand oben, damit die Ueberschrift nicht unter der klebenden
-   Navigationsleiste verschwindet. */
+/* Sprungziele nicht unter der festen Navigationsleiste */
 .page-main section[id] {
     scroll-margin-top: 110px;
 }
 
-/* Silbentrennung in Ueberschriften: Lange deutsche Woerter (z. B.
-   "Veraenderungsprozess", "Fuehrungskraefteentwicklung") werden bei
-   schmalen Fenstern an Silbengrenzen getrennt statt ueber den Rand zu
-   laufen. Funktioniert ueber lang="de" in base.html mit dem Woerterbuch des
-   Browsers. hyphenate-limit-chars: nur Woerter ab 8 Zeichen, mindestens
-   4 Zeichen vor und 3 nach dem Trennstrich. overflow-wrap als Rueckfall
-   fuer Browser ohne deutsches Trennwoerterbuch. */
+/* Silbentrennung in Ueberschriften: erst ab 8 Zeichen */
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6,
 .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
@@ -1699,9 +1282,7 @@ h1, h2, h3, h4, h5, h6,
     overflow-wrap: break-word;
 }
 
-/* Terminbuchung (Modal #bookingModal, base.html): Microsoft-Bookings-Seite
-   im iframe. Am Desktop eine feste Hoehe, auf dem Smartphone (Vollbild-
-   Modal) fuellt der iframe den Platz zwischen Kopf und Fuss. */
+/* Terminbuchung (Microsoft Bookings im iframe) */
 .booking-frame {
     display: block;
     width: 100%;
@@ -1722,11 +1303,6 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
-
-/* =========================================================
-   Akademie-Neubau (Nov. 2026): TODO-Hinweise, Ablauf-Schritte
-   ========================================================= */
-
 /* Sichtbarer Platzhalter fuer fehlende Inhalte (Makro m.todo) */
 .todo-marker {
     display: inline;
@@ -1742,7 +1318,7 @@ h1, h2, h3, h4, h5, h6,
     box-decoration-break: clone;
 }
 
-/* Nummerierte Schritte (Akademie, "Ablauf in Schritten") */
+/* Nummerierte Schritte */
 .step-list {
     list-style: none;
     counter-reset: step;
@@ -1773,9 +1349,8 @@ h1, h2, h3, h4, h5, h6,
     justify-content: center;
 }
 
-.step-list h4 {
-    color: var(--sm-dark);
-    font-weight: 800;
+.step-list li:last-child {
+    margin-bottom: 0;
 }
 
 .offer-dates-toggle {
@@ -1792,7 +1367,7 @@ h1, h2, h3, h4, h5, h6,
     color: var(--sm-maroon);
 }
 
-/* Projektpartner-Logos (index.html, #referenzen): eine Reihe, bricht um */
+/* Projektpartner-Logos */
 .ref-wall {
     list-style: none;
     margin: 1.5rem 0 0;
@@ -1813,9 +1388,6 @@ h1, h2, h3, h4, h5, h6,
 
 .ref-logo-frame {
     height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .ref-logo {
@@ -1825,19 +1397,12 @@ h1, h2, h3, h4, h5, h6,
     object-fit: contain;
 }
 
-
-
-
 @media (max-width: 575.98px) {
     .ref-wall { gap: 1.25rem .75rem; }
     .ref-item { width: calc(33.333% - .5rem); }
 }
 
-
-/* Bedienungsanleitung in der Administration (/admin/manual, Inhalt aus
-   docs/Bedienungsanleitung.md). Breite regelt das Template (zentrierte
-   Spalte col-lg-9); Sprungziele rutschen nicht unter die feste
-   Navigationsleiste. */
+/* Bedienungsanleitung und Anleitung fuer Mitglieder */
 .manual h1 {
     font-size: 1.75rem;
     margin-bottom: 1rem;
@@ -1900,10 +1465,7 @@ h1, h2, h3, h4, h5, h6,
     }
 }
 
-/* ------------------------------------------------------------------
-   Artikel der Community (submissions.py): Korrespondenz, Werkzeugleiste,
-   Autorenzeile
-   ------------------------------------------------------------------ */
+/* === Artikel der Community (submissions.py): Korrespondenz, Werkzeugleiste, Autorenzeile === */
 .correspondence-entry {
     border-left: 3px solid var(--bs-border-color);
     padding: 0.25rem 0 0.25rem 0.85rem;
@@ -1923,13 +1485,10 @@ h1, h2, h3, h4, h5, h6,
 .richtext-toolbar .btn { line-height: 1.2; }
 .article-byline-link { color: inherit; }
 .article-preview { --bs-gutter-x: 0; }
-/* Vorschau fuer Mitglieder: Breite einer normalen Kachel, unabhaengig von
-   der (noch nicht festgelegten) Breite des Beitrags */
+/* Vorschau in Breite einer normalen Kachel */
 .article-preview-narrow > [class*="col-"] { flex: 0 0 auto; width: 100%; max-width: 24rem; }
 
-/* =========================================================
-   Akademie-Seite (Neuaufbau Dezember 2026)
-   ========================================================= */
+/* === Akademie-Seite (Neuaufbau Dezember 2026) === */
 
 .testimonial-name {
     color: var(--sm-dark);
