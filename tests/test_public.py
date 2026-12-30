@@ -202,6 +202,19 @@ def test_trainer_photo_on_academy(app, client):
     assert os.path.isfile(os.path.join(app.static_folder, "img/irene-im-publikum.webp"))
 
 
+@pytest.mark.parametrize("path", ["/", "/consulting", "/academy", "/contact"])
+def test_large_images_are_webp(app, client, path):
+    """Alle eingebundenen Bilder existieren; ab 90 KB nur als WebP."""
+    html = client.get(path).get_data(as_text=True)
+    images = set(re.findall(r'<img[^>]+src="/static/([^"?]+)', html))
+    assert images
+    for name in images:
+        file = os.path.join(app.static_folder, name)
+        assert os.path.isfile(file), name
+        if not name.endswith((".webp", ".svg")):
+            assert os.path.getsize(file) < 90_000, name
+
+
 def test_film_on_index(app, client):
     """Film im Kopfbereich der Indexseite; er startet nur auf Klick (mit Ton)."""
     index = client.get("/").get_data(as_text=True)

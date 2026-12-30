@@ -596,7 +596,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `lexicon.html`, `_lexicon_preview.html`, `_lexicon_entry_text.html` | Lexikonseite und -fenster |
 | `alle_ac_formulare.html` | Sammelseite **ohne Route**, wird als Datei geöffnet; bindet CSS/JS deshalb mit relativen Pfaden statt `url_for()` ein |
 
-**Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, Button-Farben über Bootstraps `--bs-btn-*`-Variablen, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
+**Statische Dateien (`static/`):** `bootstrap.min.css`, `bootstrap.bundle.min.js`, `custom.css` (Hausstil, Kartenoptik, Button-Farben über Bootstraps `--bs-btn-*`-Variablen, automatische Silbentrennung in Überschriften über `hyphens: auto` mit `lang="de"` u. a.), `lexicon.css`, `ac-formulare.css`/`ac-formulare.js` (Styling der AC-Formulare) sowie feste Bilder in `static/img/` (Kunden-Logos der Beratungsseite in `static/img/referenzen/`). Fotos und größere Bilder werden als verkleinerte WebP-Fassung eingebunden, nicht als große PNG- oder JPG-Datei; die Auszeichnungs-Logos der Indexseite sind höchstens 520 px hoch (Anzeige: 130 px). Hochgeladene Bilder liegen nicht hier, sondern in `data/uploads`.
 
 **Überschriften:** Die h1 von Index-, Beratungs-, Akademie- und Kontaktseite hat dieselbe Größe wie die h2 der Sektionen (`display-5`).
 
