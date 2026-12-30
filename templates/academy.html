@@ -189,13 +189,15 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- DEINE TRAINERIN: Name als Titel, links Foto (noch Platzhalter),
+  <!-- DEINE TRAINERIN: Name als Titel, links Foto,
        rechts persoenliche Worte, darunter zwei Zitate. -->
   {% call m.section_card("Deine Trainerin", "Dr. Irene Preußner", id="trainerin") %}
           <div class="row g-4 mt-3 mb-4 mb-lg-5">
             <div class="col-md-4">
               <figure class="content-figure mb-0">
-                {{ m.photo_placeholder("Foto folgt") }}
+                {# Web-Fassung von Irene_im_Publikum.jpg, rechts beschnitten (1200x946, WebP) #}
+                <img src="{{ url_for('static', filename='img/irene-im-publikum.webp') }}" alt="Dr. Irene Preußner spricht vor Publikum und hält eine Karte mit der Aufschrift „Au ja!“ in der Hand" width="1200" height="946" loading="lazy">
+                <figcaption>Foto: Sebastian Höhn</figcaption>
               </figure>
             </div>
             <div class="col-md-8">

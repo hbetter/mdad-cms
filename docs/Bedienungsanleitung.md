@@ -520,7 +520,7 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
 - die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Zertifizierung“) und ihre Texte
-- die **Fotos** in den festen Abschnitten. Auf der Startseite stehen noch fünf, auf der Akademie-Seite vier gestreifte Platzhalter („Foto folgt“); die Fotos dafür bitte schicken
+- die **Fotos** in den festen Abschnitten. Auf der Startseite stehen noch fünf, auf der Akademie-Seite drei gestreifte Platzhalter („Foto folgt“); die Fotos dafür bitte schicken
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
 - die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie

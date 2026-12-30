@@ -557,9 +557,9 @@ Neuaufbau im Dezember 2026 nach der Textvorlage der Autorin (`Akademie-Seite-Neu
 | 2 | Dein Booster im Veränderungsprozess | `#booster` | Ausgangslage, daneben hervorgehoben „In nur 90 Minuten …“; zwei Kacheln (`.entry-card`), links „Du verantwortest den Wandel im eigenen Haus“, rechts „Du begleitest deine Kunden im Veränderungsprozess“, je mit Fotoplatzhalter, Text, Button und Zitat |
 | 3 | Stimmen aus der Zertifizierung | `#stimmen` | Drei Zitate ohne Überschrift, darunter der Satz zur Playful Future Community |
 | 4 | Zertifizierung | `#zertifizierung` | Inhalte, daneben die Twiggy-Animation „Das Spiel spricht selbst“, darunter die Buttons „Mehr zur Inhouse Zertifizierung“ und „Mehr zu den offenen Zertifizierungen“ |
-| 5 | Deine Trainerin | `#trainerin` | H2 „Dr. Irene Preußner“, Fotoplatzhalter, persönliche Worte, zwei Zitate |
+| 5 | Deine Trainerin | `#trainerin` | H2 „Dr. Irene Preußner“, Foto (`static/img/irene-im-publikum.webp`, mit Bildnachweis „Foto: Sebastian Höhn“ darunter), persönliche Worte, zwei Zitate |
 
-Danach folgen wie bisher die Beitragskarten mit Häkchen „Akademie“. Die Kapitel 2–5 stehen im Aufklappmenü (`academy_chapters` in `base.html`). Alle Buttons führen zur passenden Sektion der Kontaktseite (siehe Abschnitt zu den Formularen in Teil A). Zitate geben die Makros `quote(text, name, role, nested=False)` (`nested=True`: innerhalb einer Kachel) und `jury_quote(source, award, text)` am Anfang von `academy.html` aus. Die vier Fotoplatzhalter erzeugt `m.photo_placeholder(text, css_class)` aus `_macros.html`; ein Foto ersetzt den Aufruf durch ein `<img>` in einer `.content-figure`. Unter dem Einleitungssatz im Kopfbereich hat auf der ganzen Seite der Fließtext einheitlich die normale Textgröße (16 px), ohne Größenklasse wie `fs-5`.
+Danach folgen wie bisher die Beitragskarten mit Häkchen „Akademie“. Die Kapitel 2–5 stehen im Aufklappmenü (`academy_chapters` in `base.html`). Alle Buttons führen zur passenden Sektion der Kontaktseite (siehe Abschnitt zu den Formularen in Teil A). Zitate geben die Makros `quote(text, name, role, nested=False)` (`nested=True`: innerhalb einer Kachel) und `jury_quote(source, award, text)` am Anfang von `academy.html` aus. Die drei Fotoplatzhalter erzeugt `m.photo_placeholder(text, css_class)` aus `_macros.html`; ein Foto ersetzt den Aufruf durch ein `<img>` in einer `.content-figure`. Unter dem Einleitungssatz im Kopfbereich hat auf der ganzen Seite der Fließtext einheitlich die normale Textgröße (16 px), ohne Größenklasse wie `fs-5`.
 
 **Strukturierte Daten:** Im Block `head_extra` steht ein `Course`-Schema (Anbieter: SMEO GmbH, alle kommenden Termine als `CourseInstance`). Das `FAQPage`-Schema ist mit der FAQ-Sektion entfallen. Den Canonical-Link setzt weiterhin `base.html`.
 
@@ -687,7 +687,7 @@ Danach die geänderten Seiten unter http://127.0.0.1:5001 ansehen, auch in schma
 - [ ] Bei mehr als einem gunicorn-Worker den Rate-Limit-Speicher von `memory://` auf Redis umstellen.
 - [ ] Regelmäßige Sicherung von Datenbank-Dump **und** `data/uploads` einrichten; Export-ZIPs wegen der Passwort-Hashes geschützt ablegen.
 - [ ] Alle sichtbaren TODO-Hinweise (`m.todo(` in den Templates) durch echte Inhalte ersetzen oder entfernen. Die Akademie-Seite enthält seit Dezember 2026 keine mehr.
-- [ ] Vier Fotoplatzhalter der Akademie-Seite (`m.photo_placeholder(` in `academy.html`) durch Fotos ersetzen: Kopfbereich, Team mit Spiel, Spiele Coach mit Seminargruppe, Dr. Irene Preußner.
+- [ ] Drei Fotoplatzhalter der Akademie-Seite (`m.photo_placeholder(` in `academy.html`) durch Fotos ersetzen: Kopfbereich, Team mit Spiel, Spiele Coach mit Seminargruppe.
 - [ ] Fünf Fotoplatzhalter der Indexseite (`m.photo_placeholder(` in `index.html`) durch Fotos ersetzen: „Hole das Spiel in dein Unternehmen“, „Werde zertifizierter Spiele Coach“, VERSTEHEN, ERLEBEN, INFORMIEREN.
 - [ ] Automatisierte Tests für Login, Einladung, Passwort-Richtlinie, Sichtbarkeit und Slot-Logik ergänzen.
 

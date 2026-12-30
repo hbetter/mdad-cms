@@ -192,6 +192,16 @@ def test_academy_body_text_has_same_size(client):
         assert "fs-" not in main[main.rindex("<p", 0, end):end], text
 
 
+def test_trainer_photo_on_academy(app, client):
+    """Foto mit Bildnachweis in "Deine Trainerin"; drei Platzhalter bleiben."""
+    main = academy_main(client)
+    trainer = main[main.index('id="trainerin"'):]
+    assert "img/irene-im-publikum.webp" in trainer
+    assert "Foto: Sebastian Höhn</figcaption>" in trainer
+    assert main.count('class="placeholder-media') == 3
+    assert os.path.isfile(os.path.join(app.static_folder, "img/irene-im-publikum.webp"))
+
+
 def test_film_on_index(app, client):
     """Film im Kopfbereich der Indexseite; er startet nur auf Klick (mit Ton)."""
     index = client.get("/").get_data(as_text=True)
