@@ -31,7 +31,7 @@
 </svg>
 {% endmacro %}
 <link rel="stylesheet" href="{{ url_for('static', filename='img/twiggy/twiggy.css') }}">
-<section class="mdad-twiggy" data-ratio="1/1" data-intro="3600" data-slot="4400" data-outro="8000"
+<section class="mdad-twiggy" data-ratio="1/1" data-intro="1000" data-slot="2500" data-outro="8000"
          aria-label="Das Spiel spricht selbst – 7 Gründe">
   <div class="row g-0">
     {# Foto mit Twiggy (ab 768 px links, darunter ausgeblendet) #}
@@ -51,15 +51,14 @@
     <div class="col-md-6 order-1 order-md-2 tw-panel">
       <div class="d-flex justify-content-between align-items-start">
         <div>
-          <div class="tw-kicker">Das Spiel spricht selbst</div>
+          <div class="tw-kicker">Der Spielejoker spricht</div>
           <div class="tw-dots" aria-hidden="true"></div>
         </div>
         <img class="tw-logo-sm" src="{{ url_for('static', filename='img/twiggy/twiggy-logo.webp') }}" alt="MENSCH DENK AN DICH®" width="130" height="48">
       </div>
 
+      <h3 class="tw-title">Das sagt Twiggy:</h3>
       <div class="tw-stage">
-        <h3 class="tw-title">Das Spiel<br><span class="accent">spricht selbst.</span>
-          <small>7 Gründe – in seinen eigenen Worten</small></h3>
         <div class="tw-bubble" aria-hidden="true">
           <span class="tw-num">1</span>
           <span class="tw-bubble-text"></span>
@@ -68,6 +67,11 @@
         <div class="tw-mini" aria-hidden="true">
           <img src="{{ url_for('static', filename='img/twiggy/twiggy-body.webp') }}" alt="" width="260" height="481">
           {{ twiggy_face(false) }}
+        </div>
+        {# Schluss: steht an der Stelle der Sprechblase, die Liste bleibt sichtbar #}
+        <div class="tw-outro">
+          <p class="h3">Spielt mit mir.</p>
+          <button type="button" class="btn btn-outline-danger btn-sm tw-replay">Noch einmal abspielen</button>
         </div>
       </div>
 
@@ -82,13 +86,6 @@
         <li><div><span class="tw-n">6</span><span class="tw-t">Ich verwandle Probleme in tragfähige Lösungen.</span></div></li>
         <li><div><span class="tw-n">7</span><span class="tw-t">Ich gebe einen kleinen Anstoß, um wirklich etwas verändern zu wollen.</span></div></li>
       </ol>
-
-      {# Schlussbild: nur das Textfeld verschwimmt #}
-      <div class="tw-outro">
-        <p class="h3">Spielt mit mir.</p>
-        <img src="{{ url_for('static', filename='img/twiggy/twiggy-logo.webp') }}" alt="MENSCH DENK AN DICH®" width="768" height="286">
-        <button type="button" class="btn btn-outline-danger btn-sm tw-replay">Noch einmal abspielen</button>
-      </div>
     </div>
   </div>
 </section>

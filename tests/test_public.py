@@ -217,6 +217,12 @@ def test_twiggy_animation_on_academy(app, client):
     section = main[main.index('id="zertifizierung"'):main.index('id="trainerin"')]
     assert 'class="mdad-twiggy"' in section
     assert section.count('class="tw-t"') == 7
+    # Titel steht ueber der Buehne und bleibt stehen; Schluss auf der Buehne,
+    # ohne Logo, damit die Liste sichtbar bleibt.
+    stage = section.index('class="tw-stage"')
+    assert section.index('class="tw-title"') < stage
+    assert stage < section.index('class="tw-outro"') < section.index('class="tw-list"')
+    assert section.count("twiggy-logo.webp") == 1
     assert "<video" not in main
     assert "spielebox.webp" not in main
 

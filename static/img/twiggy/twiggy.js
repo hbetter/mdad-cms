@@ -83,7 +83,7 @@
     this.timers.forEach(clearTimeout);
     this.timers = [];
     var r = this.root;
-    r.classList.remove("is-running", "is-outro", "is-talking");
+    r.classList.remove("is-outro", "is-talking");
     this.items.forEach(function (li) { li.classList.remove("shown"); });
     this.dotEls.forEach(function (d) { d.classList.remove("on"); });
     this.bubble.classList.remove("is-in", "is-out");
@@ -93,8 +93,6 @@
     this.reset();
     this.started = true;
     var n = this.items.length, slot = this.slot;
-
-    this.at(this.intro - 400, function () { this.root.classList.add("is-running"); });
 
     for (var i = 0; i < n; i++) {
       (function (k) {

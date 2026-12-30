@@ -11,7 +11,6 @@
 .mdad-twiggy {
   --tw-red: #e43028;
   --tw-ink: #2b2d34;
-  --tw-muted: #6e6e76;
   --tw-panel: #faf6f2;
   --tw-off: #e1d4d0;
   font-family: inherit;
@@ -213,7 +212,7 @@
 .mdad-twiggy .tw-dots span.on { background: var(--tw-red); }
 .mdad-twiggy .tw-logo-sm { width: clamp(70px, calc(var(--u) * 20), 140px); height: auto; }
 
-/* Bühne für Titel bzw. aktuelle Sprechblase */
+/* Bühne für die aktuelle Sprechblase, am Ende für den Schluss */
 .mdad-twiggy .tw-stage {
   position: relative;
   min-height: calc(var(--u) * 28);
@@ -221,20 +220,11 @@
 }
 .mdad-twiggy .tw-title {
   font-weight: 700;
-  font-size: clamp(1.2rem, calc(var(--u) * 9), 3.4rem);
+  font-size: clamp(1.05rem, calc(var(--u) * 7), 2.6rem);
   line-height: 1.12;
-  margin: 0;
-  transition: opacity .5s, transform .5s;
+  margin: calc(var(--u) * 2) 0 0;
 }
 .mdad-twiggy .tw-title .accent { color: var(--tw-red); }
-.mdad-twiggy .tw-title small {
-  display: block;
-  margin-top: calc(var(--u) * 1.8);
-  font-weight: 400;
-  font-size: clamp(.8rem, calc(var(--u) * 2.7), 1.25rem);
-  color: var(--tw-muted);
-}
-.mdad-twiggy.is-running .tw-title { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 
 .mdad-twiggy .tw-bubble {
   position: absolute;
@@ -377,25 +367,18 @@
     border-radius: 50%;
     background: radial-gradient(closest-side, rgba(80, 10, 10, .28), transparent);
   }
-  /* Titel am Anfang steht über Twiggy */
-  .mdad-twiggy .tw-title { padding-bottom: calc(var(--tw-mini-h) + 1rem); }
-  /* Schlussbild: Twiggy bleibt scharf stehen, Schriftzug darunter */
-  .mdad-twiggy .tw-mini { z-index: 5; }
-  .mdad-twiggy .tw-panel .tw-outro { justify-content: flex-end; padding-bottom: 2rem; }
+  /* Schluss steht über Twiggy */
+  .mdad-twiggy .tw-outro { bottom: calc(var(--tw-mini-h) + 2rem); }
 }
 
-/* ---------- Schlussbild: nur das Textfeld verschwimmt ---------- */
+/* ---------- Schluss: an der Stelle der Sprechblase ---------- */
 .mdad-twiggy .tw-outro {
   position: absolute;
   inset: 0;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   text-align: center;
-  gap: calc(var(--u) * 3.5);
-  padding: 1.5rem;
-  background: rgba(250, 246, 242, .55);
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
+  gap: calc(var(--u) * 2);
   opacity: 0;
   visibility: hidden;
   transition: opacity 1s ease, visibility 0s 1s;
@@ -403,10 +386,9 @@
 .mdad-twiggy.is-outro .tw-outro { opacity: 1; visibility: visible; transition: opacity 1s ease; }
 .mdad-twiggy .tw-outro .h3 {
   font-weight: 700;
-  font-size: clamp(1.4rem, calc(var(--u) * 7.5), 3.4rem);
+  font-size: clamp(1.05rem, calc(var(--u) * 5), 2rem);
   margin: 0;
 }
-.mdad-twiggy .tw-outro img { width: min(80%, calc(var(--u) * 62), 420px); height: auto; }
 .mdad-twiggy .tw-replay {
   font-size: .9rem;
   border-radius: 2rem;
@@ -424,4 +406,8 @@
   .mdad-twiggy .tw-eye-glint,
   .mdad-twiggy.is-talking .tw-mouth-open { animation: none !important; }
   .mdad-twiggy .tw-list li { opacity: 1 !important; transform: none !important; }
+}
+/* ohne Sprechblasen braucht die Bühne neben dem Foto keinen Platz */
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .mdad-twiggy .tw-stage { min-height: 0; }
 }
