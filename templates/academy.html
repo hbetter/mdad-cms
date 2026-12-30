@@ -71,10 +71,10 @@
   <!-- HERO: links Text mit Aufzaehlung und Button, rechts das Foto (noch
        Platzhalter), darunter die beiden Jurystimmen nebeneinander. -->
   {% call m.section_card("Akademie", "Werde Spiele Coach", heading_tag='h1', heading_class='display-5 mb-3') %}
-          <p class="fs-4 mb-4">Nutze die preisgekrönte Methode <span class="text-nowrap">play2change©</span>, mit der du Führungskräfte und Teams spielend leicht für jede Herausforderung gewinnst.</p>
+          <p class="fs-4 mb-4">Nutze die preisgekrönte Methode <span class="text-nowrap">{{ m.lexicon_link("play2change", "play2change©") }}</span>, mit der du Führungskräfte und Teams spielend leicht für jede Herausforderung gewinnst.</p>
           <div class="row g-4 g-lg-5">
             <div class="col-lg-6">
-              <p class="mb-4">Als Spiele Coach integrierst du das evidenzbasierte Resilienzspiel {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} flexibel in deine Angebote und bringst damit jedes Vorhaben spielend voran.</p>
+              <p class="mb-4">Als {{ m.lexicon_link("spiele-coach", "Spiele Coach") }} integrierst du das {{ m.lexicon_link("evidenzbasiert", "evidenzbasierte") }} {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} flexibel in deine Angebote und bringst damit jedes Vorhaben spielend voran.</p>
               <p class="mb-4">MENSCH DENK AN DICH® gewann 2026 den NewWork Business Award in der Kategorie Leadership und Training. Und gehört damit in eine Reihe von Innovationen, die für Vielfalt, Kreativität und Exzellenz stehen.</p>
               <p class="fw-semibold mb-3">Als Spiele Coach</p>
               <ul class="icon-list mb-4">
@@ -82,7 +82,7 @@
                 <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>aktivierst brachliegendes Innovationspotenzial</span></li>
                 <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ermöglichst neue Perspektiven bei Führung und Teams</span></li>
                 <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>gestaltest den Wandel mit mehr Leichtigkeit</span></li>
-                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>stärkst du die Widerstandsfähigkeit ganzer Unternehmen</span></li>
+                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>stärkst du die {{ m.lexicon_link("organisationale-resilienz", "Widerstandsfähigkeit ganzer Unternehmen") }}</span></li>
               </ul>
               <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon btn-lg">Mehr zur Zertifizierung</a>
             </div>
@@ -124,7 +124,7 @@
             <div class="card-sm entry-card">
               <h3 class="h5 mb-3">Du verantwortest den Wandel im eigenen Haus</h3>
               {{ m.photo_placeholder("Foto folgt: Team mit Spiel", "mb-3") }}
-              <p class="mb-3">Du bist es leid, in ergebnislosen Besprechungen zu sitzen, nichts geht wirklich voran. Die Führungskräfte ducken sich weg, der Change Prozess ist schon lange ins Stocken geraten. <span class="text-nowrap">Play2change©</span> wirkt wie ein Booster im Veränderungsprozess und deine zertifizierten Spiele Coaches reagieren flexibel auf jede neue Herausforderung.</p>
+              <p class="mb-3">Du bist es leid, in ergebnislosen Besprechungen zu sitzen, nichts geht wirklich voran. Die Führungskräfte ducken sich weg, der {{ m.lexicon_link("change-management", "Change Prozess") }} ist schon lange ins Stocken geraten. <span class="text-nowrap">Play2change©</span> wirkt wie ein Booster im Veränderungsprozess und deine zertifizierten Spiele Coaches reagieren flexibel auf jede neue Herausforderung.</p>
               <a href="{{ url_for('contact') }}#inhouse-zertifizierung" class="btn btn-maroon me-auto">Gehe zur Inhouse Zertifizierung</a>
               {{ quote("Wir haben 2017 mehr als 10 Spiele Coaches qualifiziert, um unsere Unternehmenskultur zu stärken. Das Spiel wurde in allen Teams eingesetzt und hat jeden Einzelnen darin gestärkt, die eigenen Ressourcen und gemeinsame Ansatzpunkte zu finden, und das auch zu tun.", "Sylke Hölscher", "Geschäftsführerin", nested=True) }}
             </div>
@@ -155,7 +155,7 @@
               {{ quote('Besonders beeindruckt hat mich der Ansatz "Play2change", mit dem Irene in der Trainerbranche bereits mehrere Preise gewonnen hat. Dieses Konzept zeigt deutlich, wie sie spielerische Elemente nutzt, um nachhaltige Veränderungen zu initiieren und zu implementieren.', "Christoph Heiser", "Berater in Baden-Württemberg") }}
             </div>
           </div>
-          <p class="mt-4 mb-0">140 zertifizierte Spiele Coaches in der DACH-Region sind von der Magie des Spielens überzeugt – werde auch du Teil der Playful Future Community.</p>
+          <p class="mt-4 mb-0">140 zertifizierte Spiele Coaches in der DACH-Region sind von der Magie des Spielens überzeugt – werde auch du Teil der {{ m.lexicon_link("playful-future", "Playful Future") }} Community.</p>
   {% endcall %}
   {% with sections=sections_in_slot[3] %}
   {% include "_sections_list.html" %}
@@ -170,8 +170,8 @@
               <p class="fw-semibold mb-3">Die 2-tägige Zertifizierung beinhaltet:</p>
               <ul class="icon-list mb-4">
                 <li><i class="bi bi-stars" aria-hidden="true"></i><span>eine Lernumgebung, die die Magie des Spielens entfaltet und dich begeistern wird,</span></li>
-                <li><i class="bi bi-people" aria-hidden="true"></i><span>praxisnahes Lernen in einer kleinen Gruppe, in der du zielgruppenspezifische Spielräume kreierst und gestaltet</span></li>
-                <li><i class="bi bi-lightning-charge" aria-hidden="true"></i><span>Kompetenz und Selbstwirksamkeit, um das ganze Potential der Methode play2change anzuwenden,</span></li>
+                <li><i class="bi bi-people" aria-hidden="true"></i><span>praxisnahes Lernen in einer kleinen Gruppe, in der du zielgruppenspezifische {{ m.lexicon_link("spielraum", "Spielräume") }} kreierst und gestaltet</span></li>
+                <li><i class="bi bi-lightning-charge" aria-hidden="true"></i><span>Kompetenz und {{ m.lexicon_link("selbstwirksamkeit", "Selbstwirksamkeit") }}, um das ganze Potential der Methode play2change anzuwenden,</span></li>
                 <li><i class="bi bi-book" aria-hidden="true"></i><span>ein umfangreiches Spielebuch, in dem du nach der Zertifizierung alles nachlesen kannst, was du für deine Praxis brauchst.</span></li>
               </ul>
               <p class="mb-0">Im Anschluss erhältst du die einzigartige Spielebox MENSCH DENK AN DICH® und wirst Teil einer spannenden Community für Playful Future.</p>

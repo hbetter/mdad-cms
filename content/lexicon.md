@@ -972,3 +972,82 @@ Es gibt Spielvarianten für das Handeln als Führungskraft und für die eigene R
 - Siehe auch: mdad; personalentwicklung; weiterbildung
 
 Die Zertifizierung erfolgt in einem zweitägigen, intensiven Training mit Selbstlernphasen sowie Erfahrungs- und Wissensinput. Unternehmen können auch interne Coaches, Beratende, Trainerinnen und Trainer oder Führungskräfte zu Spiele-Coaches ausbilden lassen und so spielerische Methoden dauerhaft in der eigenen Personal- und Organisationsentwicklung verankern.
+
+## Soziale Verbundenheit
+
+- Slug: soziale-verbundenheit
+- Kategorie: Psychologie in der Arbeitswelt
+- Kurz: Das Gefühl, dazuzugehören und von anderen gesehen und unterstützt zu werden.
+- Siehe auch: intrinsische-motivation; teamgeist; psychologische-sicherheit
+
+Soziale Eingebundenheit zählt in der Selbstbestimmungstheorie von Deci und Ryan zu den psychologischen Grundbedürfnissen. Im Team fördert sie Vertrauen, Motivation und die Bereitschaft, Veränderungen gemeinsam zu tragen.
+
+## Ko-Kreation
+
+- Slug: ko-kreation
+- Kategorie: Transformation & Wandel
+- Auch: Co-Creation
+- Kurz: Gemeinsames Entwickeln von Ideen und Lösungen, bei dem die Beteiligten auf Augenhöhe mitgestalten.
+- Siehe auch: partizipation; psychologische-sicherheit; innovationskultur
+
+Ko-Kreation geht über das Einholen von Meinungen hinaus: Die Beteiligten erarbeiten das Ergebnis zusammen. Voraussetzung ist psychologische Sicherheit, damit auch unfertige Ideen ausgesprochen werden.
+
+## Organisationale Resilienz
+
+- Slug: organisationale-resilienz
+- Kategorie: Transformation & Wandel
+- Kurz: Die Fähigkeit einer Organisation, Krisen und Veränderungen zu bewältigen, handlungsfähig zu bleiben und daraus zu lernen.
+- Siehe auch: resilienz; resilienzfoerderung; lernende-organisation
+
+Sie ist mehr als die Summe widerstandsfähiger Einzelner. Führung, Zusammenarbeit, Strukturen und Kultur wirken zusammen.
+
+## Kraftquellen der Resilienz
+
+- Slug: kraftquellen
+- Kategorie: Spielbasierte Methoden
+- Auch: 7 Kraftquellen
+- Kurz: Sieben Haltungen, mit denen im Spiel MENSCH DENK AN DICH® Lösungen für Herausforderungen gefunden werden.
+- Siehe auch: mdad; resilienzfaktoren; resilienz
+
+<!-- Offen: Sind die 7 Kraftquellen dieselben wie die „7 Schlüssel“ auf mensch-denk-an-dich.de/das-spiel/? -->
+
+Zu den sieben gehören Positiv Denken, Gelassenheit, Lösungsorientiert, Netzwerken, Glaube an eigene Stärke, Eigenverantwortung und Nach vorne schauen.
+
+## Kulturwandel
+
+- Slug: kulturwandel
+- Kategorie: Transformation & Wandel
+- Kurz: Bewusste Veränderung der Werte, Haltungen und Verhaltensweisen, die ein Unternehmen prägen.
+- Siehe auch: unternehmenskultur; change-management; partizipation
+
+Kultur lässt sich nicht verordnen. Sie verändert sich, wenn Führungskräfte neues Verhalten vorleben und Mitarbeitende es selbst erproben und mitgestalten.
+
+## Spielraum
+
+- Slug: spielraum
+- Kategorie: Spielbasierte Methoden
+- Auch: Probespielraum
+- Kurz: Geschützter Rahmen, in dem Führungskräfte und Teams mit MENSCH DENK AN DICH® an einem eigenen Anliegen arbeiten.
+- Siehe auch: mdad; play2change; probehandeln
+
+Ausgangspunkt ist eine konkrete Herausforderung aus dem Arbeitsalltag. Im Spiel entstehen neue Perspektiven und gemeinsam entwickelte Lösungen.
+
+## Evidenzbasiert
+
+- Slug: evidenzbasiert
+- Kategorie: Spielbasierte Methoden
+- Kurz: Auf überprüfbare wissenschaftliche Erkenntnisse gestützt statt nur auf Erfahrung oder Meinung.
+- Siehe auch: mdad; play2change
+
+<!-- Offen: Jahr der Studie klären (Akademie-Seite: 2022, bisherige Website: 2021). -->
+
+Bei MENSCH DENK AN DICH® bezieht sich das auf eine Evaluationsstudie, die die Stimmung vor und nach dem Spiel verglichen hat.
+
+## Playful Future
+
+- Slug: playful-future
+- Kategorie: Spielbasierte Methoden
+- Kurz: Erklärung folgt.
+- Siehe auch: playfulness; play2change
+
+<!-- Offen: Text fehlt noch, kommt von SMEO. -->

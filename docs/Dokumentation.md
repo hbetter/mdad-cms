@@ -298,6 +298,8 @@ Alle Buttons zum kostenfreien Beratungsgespräch (Sektion „Kostenfreie Angebot
 
 Die Seite „Begriffe verständlich erklärt“ (im Code weiterhin „Lexikon“, Adresse `/lexicon`, Menü Akademie) listet Begriffe zu Gesundheit, Resilienz und Wandel alphabetisch, mit Kategorien und einer Liste „Häufig gesucht“. Die Inhalte stehen nicht in der Datenbank, sondern in der Datei `content/lexicon.md`; Änderungen dort sind nach dem Speichern sofort sichtbar. Der Aufbau ist am Anfang der Datei beschrieben: je Begriff ein Abschnitt `## Begriff` mit den Feldern Slug, Kategorie, Auch, Kurz und Siehe auch, danach der Text. Verweise im Fließtext öffnen den Eintrag als Fenster – mit der Maus erst, wenn sie 0,5 Sekunden ruhig auf dem Begriff steht (jede Bewegung startet die Wartezeit neu, einstellbar über `HOVER_DELAY` im Skript in `base.html`), auf Touch-Geräten und per Tastatur durch Antippen bzw. Enter; dessen Button „Auf der Übersichtsseite ansehen“ springt zum Eintrag auf der Seite.
 
+Verlinkt sind Begriffe in den festen Texten von Startseite, Beratung, Akademie und Kontakt (Makro `lexicon_link`), in der Regel nur beim ersten Vorkommen je Seite. Nicht verlinkt werden Überschriften, Buttons, wörtliche Zitate und die Popover der Auszeichnungen. Kommt ein Begriff ins Lexikon oder ändert sich ein Text, die Links mitpflegen; `test_lexicon_links_point_to_existing_terms` prüft je Seite, welche Einträge verlinkt sind und dass es sie gibt. Der Eintrag „Playful Future“ ist noch leer (Platzhalter „Erklärung folgt.“); offene Punkte zu einzelnen Einträgen stehen als Kommentar „Offen: …“ in `content/lexicon.md`.
+
 ### Export und Import
 
 Beiträge, Termine, Sektionen und **Nutzer mit Profil** lassen sich als CSV-Dateien sichern und wieder einspielen, etwa vor einem Neuaufbau der Datenbank oder zwischen Entwicklung und Produktion. Nicht enthalten sind Einladungen und die Portalkonfiguration (SMTP-Daten, Passwort-Richtlinie).
@@ -638,7 +640,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | Datei | Prüft |
 | --- | --- |
 | `conftest.py` | gemeinsame Hilfen: Test-Datenbank, Upload-Ordner, Mail-Ersatz, angemeldete Test-Clients (Admin, Mitglied), Testdaten |
-| `test_public.py` | öffentliche Seiten, Zuordnung der Beiträge zu den Seiten, Banner, Sektionen in Slots, kommende Termine, Uploads, Sitemap, Lexikon-Vorschau, Kontaktseite, Formulartitel aus ActiveCampaign |
+| `test_public.py` | öffentliche Seiten, Zuordnung der Beiträge zu den Seiten, Banner, Sektionen in Slots, kommende Termine, Uploads, Sitemap, Lexikon-Vorschau, Lexikon-Verweise in den Seitentexten, Kontaktseite, Formulartitel aus ActiveCampaign |
 | `test_auth.py` | Anmelden/Abmelden, gesperrte Konten, Zugriffsrechte (Gast → Login, Mitglied → 403), CSRF-Schutz, Rate-Limiter, Passwort-Richtlinie |
 | `test_articles.py` | Beiträge anlegen, bearbeiten, löschen, Banner-Regel, Bilder und `image_fit`, fremde Beiträge, zu große Uploads |
 | `test_sections.py` | Sektionen anlegen, bearbeiten, löschen, Slot-Platzierung und -Nummerierung, Hoch-/Querformat-Zuschnitt |
@@ -662,7 +664,7 @@ docker compose exec web pytest --cov              # mit Testabdeckung, Bericht i
 
 **Wie die Tests laufen:** Die App entsteht beim Import von `views.py` (es gibt keine App-Factory). `tests/conftest.py` setzt deshalb vor dem Import `DATABASE_URL` auf eine SQLite-Datei in einem temporären Ordner und `SECRET_KEY` auf einen Testwert; ein Sicherheitsriegel bricht ab, falls doch eine andere Datenbank eingestellt ist. Vor jedem Test werden alle Tabellen gelöscht und neu angelegt, jeder Test beginnt also leer. Hochgeladene Bilder landen in einem temporären Ordner je Test, Mails werden statt per SMTP in einer Liste gesammelt (Fixture `outbox`). CSRF-Schutz und Rate-Limiter sind abgeschaltet und werden in `test_auth.py` gezielt eingeschaltet geprüft. Veraltete SQLAlchemy-Aufrufe (`LegacyAPIWarning`, z. B. `Model.query.get()`) und SQLAlchemy-Warnungen lassen die Tests scheitern (`pytest.ini`); für „Datensatz oder 404“ deshalb `db.get_or_404(Model, id)` verwenden. bcrypt rechnet in den Tests mit 4 statt 12 Runden. Während eines Requests darf kein App-Kontext des Tests offen sein (Flask-Login würde sich sonst den angemeldeten Nutzer über Requests hinweg merken); Tests öffnen für Datenbankzugriffe deshalb kurz `with app.app_context():`.
 
-**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 30.12.2026: 409 Tests, Abdeckung 99 %.
+**Testabdeckung** (`.coveragerc`, mit Zweigabdeckung): gemessen wird nur der Anwendungscode in `cms/`. Templates und JavaScript misst coverage nicht; Templates werden indirekt über die aufgerufenen Seiten geprüft. Stand 30.12.2026: 413 Tests, Abdeckung 99 %.
 
 ### Weitere Prüfungen nach Änderungen
 

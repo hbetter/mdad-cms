@@ -1,6 +1,7 @@
 """Oeffentliche Seiten: Indexseite, Beratung, Akademie, Erfolgsgeschichten,
 Impressum, Datenschutz, Lexikon, Sitemap, Community und Uploads."""
 
+import re
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -162,7 +163,7 @@ def test_links_and_summary_are_not_headings(client):
 def test_academy_body_text_has_same_size(client):
     # Diese Absaetze haben die normale Textgroesse, keine Groessenklasse (fs-5)
     main = academy_main(client)
-    for text in ("Als Spiele Coach integrierst", "MENSCH DENK AN DICH® gewann 2026",
+    for text in ("flexibel in deine Angebote", "MENSCH DENK AN DICH® gewann 2026",
                  "Wer kennt das nicht", "Was wäre, wenn", "In nur 90 Minuten",
                  "<strong>Überzeuge dich selbst",
                  "140 zertifizierte Spiele Coaches", "Ob du den Wandel"):
@@ -261,6 +262,31 @@ def test_lexicon_preview(client):
     assert response.status_code == 200
     assert terms[slug]["term"] in response.get_data(as_text=True)
     assert client.get("/lexicon/gibt-es-nicht/preview").status_code == 404
+
+
+@pytest.mark.parametrize("path, expected", [
+    ("/", {"mdad", "resilienz-spiele", "play2change", "spiele-coach",
+           "evidenzbasiert", "spielraum"}),
+    ("/consulting", {"mdad", "resilienz-spiele", "resilienz", "innere-kuendigung",
+                     "intrinsische-motivation", "veraenderungskompetenz", "widerstand",
+                     "selbstwirksamkeit", "psychologische-sicherheit", "fachkraeftemangel",
+                     "transformation", "potenzialentfaltung", "bgm", "burnout", "teamgeist",
+                     "evidenzbasiert", "organisationale-resilienz", "soziale-verbundenheit",
+                     "ko-kreation", "kulturwandel", "kraftquellen"}),
+    ("/academy", {"mdad", "resilienz-spiele", "play2change", "spiele-coach",
+                  "change-management", "selbstwirksamkeit", "evidenzbasiert",
+                  "organisationale-resilienz", "playful-future", "spielraum"}),
+    ("/contact", {"mdad", "play2change", "spiele-coach",
+                  "veraenderungskompetenz", "transformation", "evidenzbasiert",
+                  "organisationale-resilienz", "soziale-verbundenheit", "playful-future"}),
+])
+def test_lexicon_links_point_to_existing_terms(client, path, expected):
+    # Ein unbekannter Slug wuerde im Lexikon-Fenster ins Leere fuehren.
+    from cms.lexicon_data import build_lexicon
+    _groups, terms = build_lexicon()
+    slugs = set(re.findall(r'data-lexicon="([^"]+)"', client.get(path).get_data(as_text=True)))
+    assert slugs == expected
+    assert slugs <= set(terms)
 
 
 def test_lexicon_page_contains_structured_data(client):
