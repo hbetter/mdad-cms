@@ -67,7 +67,7 @@ Die Website ist dabei einige Sekunden nicht erreichbar. Datenbank, hochgeladene 
 | Python-Code, Templates, `content/`, `docs/`, `requirements.txt` | Neubau wie oben |
 | CSS, JavaScript und Bilder in `static/` | Neubau wie oben. Nginx liefert die neuen Dateien zwar sofort aus, ohne Neubau zeigen Browser aber bis zu sieben Tage die alte Fassung |
 | `.env` | Derselbe Befehl, `--build` ist nicht nötig. Beim Datenbankpasswort zuerst „Gut zu wissen“ lesen |
-| Datenbankschema (neue Spalten) | Backup ziehen, Neubau, dann das Migrationsskript ausführen (siehe „Schemaänderungen“) |
+| Datenbankschema (neue Spalten) | Backup ziehen, Neubau, dann das zugehörige Migrationsskript ausführen, falls vorhanden (siehe „Schemaänderungen“) |
 | `equipe-pq/`, `mensch-pflege/` | Nur `git pull`, Nginx liefert sie direkt aus |
 | Dateien in `nginx/` | Änderung nach `/etc/nginx/sites-available/` übertragen, dann `sudo nginx -t && sudo systemctl reload nginx`. Die Datei nicht einfach überschreiben: Certbot kann dort SSL-Zeilen ergänzt haben |
 

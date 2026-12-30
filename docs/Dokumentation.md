@@ -392,7 +392,6 @@ Der Code, den die Website im Betrieb braucht, liegt seit 27.12.2026 im Python-Pa
 | `cms/submissions.py` | Blueprint `submissions`: Artikel der Mitglieder (`/account/articles…`) und deren Prüfung durch Admins (`/admin/submissions…`), Zustandswechsel, Korrespondenz, Benachrichtigungen (A7) |
 | `cms/view_as.py` | Blueprint `view_as`: Ansicht als Mitglied für Admins (A5), nur lesend |
 | `cms/richtext.py` | `clean()`: lässt in Texten von Mitgliedern nur erlaubte Tags durch (stdlib `html.parser`, kein Zusatzpaket) |
-| `migrate_article_status.py` | einmalige Schemaänderung für A7 (siehe B2 „Schemaänderungen“) |
 | `cms/auth.py` | Decorators `admin_required` und `member_required`, Passwort-Richtlinie (`password_policy`, `describe_policy`, `password_problem`) aus der Portalkonfiguration |
 | `cms/extensions.py` | `CSRFProtect` und `Limiter`, getrennt angelegt, damit die Blueprints sie ohne Zirkelimport nutzen |
 | `cms/mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
@@ -468,13 +467,7 @@ Acht Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event` g
 
 ### Schemaänderungen
 
-Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Alternativ eine echte Migration:
-
-**Artikel aus der Community (Dezember 2026):** Die neuen Spalten `article.status`, `submitted_at`, `published_at` legt das Skript `migrate_article_status.py` an (bestehende Beiträge werden `published`, die Website bleibt unverändert); `db.create_all()` darin legt `article_message` an. Mehrfaches Ausführen schadet nicht:
-
-```bash
-docker compose exec web python migrate_article_status.py
-```
+Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Dasselbe gilt für Datenbanken aus der Zeit vor den Community-Artikeln (Spalten `status`, `submitted_at`, `published_at` in `article`). Einmalige Migrationsskripte werden gelöscht, sobald alle Datenbanken aktuell sind; derzeit gibt es keine. Alternativ eine echte Migration:
 
 ```bash
 docker compose exec web flask db init
@@ -685,7 +678,6 @@ Danach die geänderten Seiten unter http://127.0.0.1:5001 ansehen, auch in schma
 - [x] Datenbankpasswort aus `docker-compose.yml` in die `.env` verlegen.
 - [ ] Datenbankpasswort auf dem Server ändern, falls dort noch `flaskpass` gilt (siehe README, „Gut zu wissen“).
 - [ ] Datenschutzerklärung um den Community-Bereich ergänzen: Profile, Fotos, Einladungs- und Passwortmails, Artikel von Mitgliedern mit Namensnennung und Korrespondenz.
-- [ ] `migrate_article_status.py` auf Entwicklungs- und Produktionsdatenbank ausführen (siehe B2 „Schemaänderungen“).
 - [ ] Mailversand in der Portalkonfiguration einrichten und per Testmail prüfen.
 - [ ] Flask im Produktionsmodus (gunicorn) statt Debug-Modus betreiben, sobald der Server fertig ist.
 - [ ] Bei mehr als einem gunicorn-Worker den Rate-Limit-Speicher von `memory://` auf Redis umstellen.
