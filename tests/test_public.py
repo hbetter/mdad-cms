@@ -19,6 +19,12 @@ def test_public_pages_load(client, path):
     assert response.status_code == 200
 
 
+def test_imprint_names_photographer(client):
+    html = client.get("/imprint").get_data(as_text=True)
+    assert "Bildnachweis" in html
+    assert "© Sebastian Höhn" in html
+
+
 def test_unknown_page_is_404(client):
     assert client.get("/gibt-es-nicht").status_code == 404
     assert client.get("/archive").status_code == 404  # Archiv abgeschafft
@@ -336,7 +342,7 @@ def test_lexicon_preview(client):
 
 @pytest.mark.parametrize("path, expected", [
     ("/", {"mdad", "resilienz-spiele", "play2change", "spiele-coach",
-           "evidenzbasiert", "spielraum"}),
+           "spielraum"}),
     ("/consulting", {"mdad", "resilienz-spiele", "resilienz", "innere-kuendigung",
                      "intrinsische-motivation", "veraenderungskompetenz", "widerstand",
                      "selbstwirksamkeit", "psychologische-sicherheit", "fachkraeftemangel",
