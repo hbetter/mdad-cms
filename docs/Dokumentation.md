@@ -598,8 +598,6 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 
 **Kapitelstruktur:** Text, der nur wie eine Überschrift aussehen soll (Einstiegskacheln und Titel der Fallbeispiele auf der Beratungsseite, Fazit „… ist der Lösungsweg …“ auf der Indexseite), ist ein `<p>` mit Bootstraps Klassen `h4` bis `h6`, kein `<h2>`/`<h3>`.
 
-**Vorübergehend (TEMP-UEBERSCHRIFTEN):** `static/css/heading-markers.css` markiert auf allen Seiten h1 bis h5 mit Rahmen und Ebene, um die Kapitelstruktur zu prüfen. Entfernen: Datei löschen, Block `TEMP-UEBERSCHRIFTEN` in `base.html` und diesen Absatz streichen.
-
 **Inhalt vs. Code:** Feste Texte der Seiten stehen in den Templates. Im Ordner `docs/` liegen diese Dokumentation (`Dokumentation.md`), die Bedienungsanleitung für Mitarbeiterinnen (`Bedienungsanleitung.md`), die Anleitung für Community-Mitglieder (`Anleitung-Community.md`) und eine Sicherung der Erfolgsgeschichten-Texte (`erfolgsgeschichten-backup.md`).
 
 **Nicht Teil des CMS:** `equipe-pq/` und `mensch-pflege/` sind eigenständige statische Seiten im selben Repository, die Nginx direkt ausliefert (`nginx/*.conf`).
