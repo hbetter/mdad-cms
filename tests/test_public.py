@@ -183,6 +183,19 @@ def test_film_on_index(app, client):
         assert os.path.isfile(os.path.join(app.static_folder, name)), name
 
 
+def test_videos_get_play_button(client):
+    """Jedes Video steckt in .video-embed und behaelt controls: Darauf baut das
+    Skript in base.html auf, das die Leiste bis zum Start ausblendet."""
+    index = client.get("/").get_data(as_text=True)
+    videos = re.findall(r'<div class="([^"]*)">\s*<video ([^>]*)>', index)
+    assert len(videos) == index.count("<video ") == 4
+    for wrapper, attributes in videos:
+        assert "video-embed" in wrapper.split()
+        assert "controls" in attributes.split()
+        assert "aria-label=" in attributes
+    assert '.video-embed video[controls]' in index
+
+
 def test_twiggy_animation_on_academy(app, client):
     """Animation in der Zertifizierung; alle Dateien aus static/img/twiggy/."""
     academy = client.get("/academy").get_data(as_text=True)

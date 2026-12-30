@@ -393,6 +393,26 @@
         }
     </script>
     <script>
+        // Videos (.video-embed) zeigen bis zum Start nur das Standbild mit
+        // einem Abspielknopf, die Leiste des Browsers erst danach. Ohne
+        // JavaScript bleibt die Leiste sichtbar (Attribut controls im HTML).
+        document.querySelectorAll(".video-embed video[controls]").forEach(function (video) {
+            var button = document.createElement("button");
+            button.type = "button";
+            button.className = "video-play btn border-0 p-0 d-flex align-items-center justify-content-center";
+            button.setAttribute("aria-label", "Abspielen – " + (video.getAttribute("aria-label") || "Video"));
+            button.innerHTML = '<span class="btn btn-maroon lh-1 p-2"><i class="bi bi-play-fill fs-2" aria-hidden="true"></i></span>';
+            video.controls = false;
+            video.after(button);
+            button.addEventListener("click", function () {
+                button.remove();
+                video.controls = true;
+                video.focus();
+                video.play();
+            });
+        });
+    </script>
+    <script>
         // Popover (kleine Fenster beim Ueberfahren/Fokus), z. B. Texte der
         // Award-Kacheln auf der Indexseite: alle [data-bs-toggle="popover"].
         document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (el) {

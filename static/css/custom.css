@@ -619,6 +619,16 @@ footer.site-footer .sustainability-badge-link:hover {
     border: 0;
 }
 
+/* Abspielknopf auf dem Standbild (Skript in base.html) */
+.video-play:hover .btn {
+    background: var(--sm-maroon-bright);
+}
+
+.video-play:focus-visible .btn {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
 .award-logo-frame,
 .ref-logo-frame {
     display: flex;
