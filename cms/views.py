@@ -93,6 +93,9 @@ PORTRAIT_HEIGHT = 1200
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 app = Flask(__name__, root_path=PROJECT_ROOT)
+# Die Twiggy-Animation liegt vollstaendig in static/img/twiggy/, auch ihr HTML.
+# Einbinden in jeder Vorlage mit {% include "twiggy.html" %}.
+app.jinja_loader.searchpath.append(os.path.join(app.static_folder, "img", "twiggy"))
 # Hinter Nginx (nginx/playfulfuture.de.conf): X-Forwarded-Proto/-Host/-For
 # des vorgeschalteten Proxys uebernehmen, damit url_for(..., _external=True)
 # (z. B. sitemap.xml) https://playfulfuture.de statt http:// erzeugt. Ohne

@@ -1,6 +1,7 @@
 """Oeffentliche Seiten: Indexseite, Beratung, Akademie, Erfolgsgeschichten,
 Impressum, Datenschutz, Lexikon, Sitemap, Community und Uploads."""
 
+import os
 import re
 from datetime import datetime, timedelta, timezone
 
@@ -169,6 +170,42 @@ def test_academy_body_text_has_same_size(client):
                  "140 zertifizierte Spiele Coaches", "Ob du den Wandel"):
         end = main.index(text)
         assert "fs-" not in main[main.rindex("<p", 0, end):end], text
+
+
+def test_film_on_index(app, client):
+    """Film im Kopfbereich der Indexseite; er startet nur auf Klick (mit Ton)."""
+    index = client.get("/").get_data(as_text=True)
+    hero = index[index.index("<h1"):index.index("Auszeichnungen</p>")]
+    assert "video/play2change-film.mp4" in hero
+    assert "autoplay" not in hero
+    assert "twiggy" not in index
+    for name in ("video/play2change-film.mp4", "img/play2change-film-poster.webp"):
+        assert os.path.isfile(os.path.join(app.static_folder, name)), name
+
+
+def test_twiggy_animation_on_academy(app, client):
+    """Animation in der Zertifizierung; alle Dateien aus static/img/twiggy/."""
+    academy = client.get("/academy").get_data(as_text=True)
+    main = academy_main(client)
+    section = main[main.index('id="zertifizierung"'):main.index('id="trainerin"')]
+    assert 'class="mdad-twiggy"' in section
+    assert section.count('class="tw-t"') == 7
+    assert "<video" not in main
+    assert "spielebox.webp" not in main
+
+    files = set(re.findall(r'(?:src|href)="/static/([^"?]*twiggy[^"?]*)', academy))
+    assert files == {"img/twiggy/" + name for name in (
+        "twiggy.css", "twiggy.js", "twiggy-body.webp", "twiggy-logo.webp")}
+    with open(os.path.join(app.static_folder, "img/twiggy/twiggy.css"), encoding="utf-8") as f:
+        images = set(re.findall(r'url\("([^"]+)"\)', f.read()))
+    assert images == {"twiggy-bg.webp"}
+    # Der Baustein liegt komplett im Ordner, die Seite bindet ihn nur ein.
+    with open(os.path.join(app.root_path, "templates/academy.html"), encoding="utf-8") as f:
+        template = f.read()
+    assert '{% include "twiggy.html" %}' in template
+    assert "mdad-twiggy" not in template
+    for name in files | {"img/twiggy/twiggy-bg.webp"}:
+        assert os.path.isfile(os.path.join(app.static_folder, name)), name
 
 
 def test_academy_chapters_and_slots_match_page(app, admin_id, client):

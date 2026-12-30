@@ -2,33 +2,7 @@
 {% import "_macros.html" as m %}
 {% block title %}MENSCH DENK AN DICH® – Playful Future{% endblock %}
 {% block meta_description %}MENSCH DENK AN DICH® – das preisgekrönte Resilienz-Spiel, ausgezeichnet mit dem Europäischen Trainingspreis (BDVT). Zeit, auch an dich selbst zu denken.{% endblock %}
-{% block head_extra %}
-{# Twiggy-Animation im Kopfbereich #}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/twiggy.css') }}">
-{% endblock %}
-
 {% block content %}
-
-{# Gesicht von Twiggy fuer die Animation im Kopfbereich (SVG ueber dem
-   Bild twiggy-body.webp): Augen mit Blinzeln, beim Sprechen geoeffneter
-   Mund. Zweimal benoetigt (grosser Twiggy im Foto, kleiner Twiggy auf
-   schmalen Bildschirmen). #}
-{% macro twiggy_face(hidden) %}
-<svg viewBox="0 0 260 481"{% if hidden %} aria-hidden="true"{% endif %}>
-  <g class="tw-pupils">
-    <ellipse class="tw-eye" cx="102.2" cy="55.1" rx="7.2" ry="12.8" fill="#16100e"/>
-    <ellipse class="tw-eye" cx="159" cy="57" rx="8.8" ry="12" fill="#16100e"/>
-    <ellipse class="tw-eye-glint" cx="100.6" cy="49" rx="2.4" ry="3.6" fill="#fff"/>
-    <ellipse class="tw-eye-glint" cx="157.2" cy="51" rx="2.8" ry="3.6" fill="#fff"/>
-  </g>
-  <g class="tw-mouth-open">
-    <ellipse cx="131" cy="137" rx="46" ry="24" fill="#37080c"/>
-    <ellipse cx="131" cy="152" rx="24" ry="9" fill="#cd373c"/>
-  </g>
-  <path d="M66.2 98.6 Q131 146.3 195.8 98.6" fill="none" stroke="#16100e"
-        stroke-width="8.3" stroke-linecap="round"/>
-</svg>
-{% endmacro %}
 
 {# Termine einer Kategorie fuer die Angebotskacheln (Sektionen "Kostenfreies
    Angebot" und "Kostenpflichtiges Angebot"): die naechsten drei noch nicht
@@ -53,10 +27,9 @@
 <div class="page-main">
 
   <!-- HERO: oben ueber die gesamte Breite Kicker, Hauptueberschrift und
-       Einleitung, darunter zentriert die Twiggy-Animation "Das Spiel spricht
-       selbst" (sie hat selbst Bild und Textfeld nebeneinander und braucht
-       die Breite, damit ihre Saetze lesbar bleiben). Kicker und Ueberschrift
-       sind hier direkt gesetzt (section_card ohne kicker/heading). -->
+       Einleitung, darunter zentriert der Film zur Methode play2change.
+       Kicker und Ueberschrift sind hier direkt gesetzt (section_card ohne
+       kicker/heading). -->
   {% call m.section_card() %}
           <div class="row g-4 g-lg-5">
             <div class="col-12">
@@ -69,77 +42,18 @@
                 {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} - {{ m.lexicon_link("evidenzbasiert", "evidenzbasiert") }} und skalierbar.
               </p>
             </div>
-            <div class="col-12">
-              {# Twiggy-Animation (ersetzt das Video): HTML/CSS/JS statt Film,
-                 Gestaltung in static/css/twiggy.css, Ablauf in
-                 static/js/twiggy.js, Bilder in static/img/twiggy/.
-                 Startet, sobald sie ins Bild kommt; bei "Bewegung reduzieren"
-                 stehen alle sieben Saetze sofort da.
-                 Einstellungen am <section>: data-ratio (Seitenverhaeltnis ab
-                 768 px, leer = Hoehe nach Inhalt), data-intro / data-slot /
-                 data-outro (Millisekunden), data-loop="true" (Endlosschleife). #}
-              <section class="mdad-twiggy" data-ratio="" data-intro="3600" data-slot="4400" data-outro="8000"
-                       aria-label="Das Spiel spricht selbst – 7 Gründe">
-                <div class="row g-0">
-                  {# Foto mit Twiggy (ab 768 px links, darunter ausgeblendet) #}
-                  <div class="col-md-6 order-2 order-md-1 d-none d-md-flex">
-                    <div class="tw-photo">
-                      <div class="tw-scene">
-                        <div class="tw-shadow"></div>
-                        <div class="tw-figure">
-                          <img src="{{ url_for('static', filename='img/twiggy/twiggy-body.webp') }}" alt="Twiggy, die Spielfigur von MENSCH DENK AN DICH®" width="260" height="481">
-                          {{ twiggy_face(true) }}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {# Textseite (ab 768 px rechts) #}
-                  <div class="col-md-6 order-1 order-md-2 tw-panel">
-                    <div class="d-flex justify-content-between align-items-start">
-                      <div>
-                        <div class="tw-kicker">Das Spiel spricht selbst</div>
-                        <div class="tw-dots" aria-hidden="true"></div>
-                      </div>
-                      <img class="tw-logo-sm" src="{{ url_for('static', filename='img/twiggy/twiggy-logo.webp') }}" alt="MENSCH DENK AN DICH®" width="130" height="48">
-                    </div>
-
-                    <div class="tw-stage">
-                      <h2 class="tw-title">Das Spiel<br><span class="accent">spricht selbst.</span>
-                        <small>7 Gründe – in seinen eigenen Worten</small></h2>
-                      <div class="tw-bubble" aria-hidden="true">
-                        <span class="tw-num">1</span>
-                        <span class="tw-bubble-text"></span>
-                      </div>
-                      {# kleiner Twiggy unter der Sprechblase (nur unter 768 px) #}
-                      <div class="tw-mini" aria-hidden="true">
-                        <img src="{{ url_for('static', filename='img/twiggy/twiggy-body.webp') }}" alt="" width="260" height="481">
-                        {{ twiggy_face(false) }}
-                      </div>
-                    </div>
-
-                    {# Die sieben Saetze als echter Text (Suchmaschinen,
-                       Screenreader); das Skript blendet sie nacheinander ein. #}
-                    <ol class="tw-list">
-                      <li><div><span class="tw-n">1</span><span class="tw-t">Ich unterbreche festgefahrenes Denken.</span></div></li>
-                      <li><div><span class="tw-n">2</span><span class="tw-t">Ich bringe euch aus euren gewohnten Rollen.</span></div></li>
-                      <li><div><span class="tw-n">3</span><span class="tw-t">Ich mache eure eigenen Ressourcen (wieder) sichtbar.</span></div></li>
-                      <li><div><span class="tw-n">4</span><span class="tw-t">Ich schaffe einen sicheren Raum für das, was unausgesprochen bleibt.</span></div></li>
-                      <li><div><span class="tw-n">5</span><span class="tw-t">Ich ermögliche euch soziale Verbundenheit.</span></div></li>
-                      <li><div><span class="tw-n">6</span><span class="tw-t">Ich verwandle Probleme in tragfähige Lösungen.</span></div></li>
-                      <li><div><span class="tw-n">7</span><span class="tw-t">Ich gebe einen kleinen Anstoß, um wirklich etwas verändern zu wollen.</span></div></li>
-                    </ol>
-
-                    {# Schlussbild: nur das Textfeld verschwimmt #}
-                    <div class="tw-outro">
-                      <p class="h3">Spielt mit mir.</p>
-                      <img src="{{ url_for('static', filename='img/twiggy/twiggy-logo.webp') }}" alt="MENSCH DENK AN DICH®" width="768" height="286">
-                      <button type="button" class="btn btn-outline-danger btn-sm tw-replay">Noch einmal abspielen</button>
-                    </div>
-                  </div>
-                </div>
-              </section>
-              <script src="{{ url_for('static', filename='js/twiggy.js') }}" defer></script>
+            <div class="col-lg-8 mx-auto">
+              {# Eigenes Video (static/video/play2change-film.mp4, 1280x720,
+                 1:56 min, fuers Web verkleinert aus Play2change_Methode.mp4).
+                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
+              <div class="ratio ratio-16x9 video-embed">
+                <video controls playsinline preload="none"
+                       poster="{{ url_for('static', filename='img/play2change-film-poster.webp') }}"
+                       width="1280" height="720"
+                       aria-label="Video: Die Methode play2change© – Spielen, Ernten, Transferieren">
+                  <source src="{{ url_for('static', filename='video/play2change-film.mp4') }}" type="video/mp4">
+                </video>
+              </div>
             </div>
           </div>
   {% endcall %}

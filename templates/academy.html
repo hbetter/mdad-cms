@@ -161,11 +161,11 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- ZERTIFIZIERUNG: Inhalte mit Bild der Spielebox,
+  <!-- ZERTIFIZIERUNG: Inhalte, daneben die Twiggy-Animation,
        darunter die Buttons zu den beiden Sektionen der Kontaktseite. -->
   {% call m.section_card("Zertifizierung", "Profitiere von der Magie des Spielens", heading_class='display-6 mb-3', id="zertifizierung") %}
           <div class="row g-4 g-lg-5 align-items-center mb-4">
-            <div class="col-lg-7">
+            <div class="col-xl-6">
               <p class="mb-4">Ob du den Wandel in deinem Unternehmen verantwortest oder Veränderungen bei deinen Kunden begleitest, als zertifizierter Spiele Coach <strong>erweiterst du deine Handlungskompetenz, steigerst deine Wirksamkeit und positionierst dich als gefragter Experte für transformationale Prozesse.</strong></p>
               <p class="fw-semibold mb-3">Die 2-tägige Zertifizierung beinhaltet:</p>
               <ul class="icon-list mb-4">
@@ -176,10 +176,8 @@
               </ul>
               <p class="mb-0">Im Anschluss erhältst du die einzigartige Spielebox MENSCH DENK AN DICH® und wirst Teil einer spannenden Community für Playful Future.</p>
             </div>
-            <div class="col-lg-5">
-              <figure class="content-figure mb-0">
-                <img src="{{ url_for('static', filename='img/spielebox.webp') }}" alt="Die Spielebox MENSCH DENK AN DICH® mit Spielfeld, Spielfiguren und Karten" width="1000" height="778" loading="lazy">
-              </figure>
+            <div class="col-xl-6">
+              {% include "twiggy.html" %}
             </div>
           </div>
           <div class="d-flex flex-wrap gap-3">

@@ -383,7 +383,7 @@
 
     <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
     <script>
-        // Videos mit autoplay (z. B. Indexseite) bei "Bewegung reduzieren"
+        // Videos mit autoplay bei "Bewegung reduzieren"
         // im Betriebssystem nicht automatisch abspielen.
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
             document.querySelectorAll("video[autoplay]").forEach(function (video) {

@@ -1,8 +1,9 @@
 /* ============================================================
    MENSCH DENK AN DICH® – „Das Spiel spricht selbst“
    Twiggy-Animation als HTML/CSS (ersetzt das Video)
-   Benötigt: Bootstrap 5 (Grid + Utilities). Eingebunden im Kopfbereich
-   der Indexseite (templates/index.html); Bilder in static/img/twiggy/.
+   Benötigt: Bootstrap 5 (Grid + Utilities). Wird von twiggy.html
+   geladen.
+   Alle Dateien der Animation liegen zusammen in static/img/twiggy/.
    Schrift: die der Seite (Open Sans) statt der ursprünglich
    vorgesehenen Poppins.
    ============================================================ */
@@ -19,17 +20,18 @@
   border-radius: 1.25rem;
   overflow: hidden;
   position: relative;
+  container-type: inline-size;   /* Innenabstand des Textfelds richtet sich danach */
 }
 
 /* ---------- Einstellbares Seitenverhältnis (ab 768 px) ----------
    data-ratio="1/1" | "4/3" | "16/9" … am <section>; ohne Angabe
    richtet sich die Höhe nach dem Inhalt. */
 /* Groesse begrenzen: ab 768 px hoechstens 820 px breit (zentriert) und
-   so schmal, dass der Block (Seitenverhaeltnis ohne data-ratio etwa 3:2)
-   samt Navigationsleiste in die Fensterhoehe passt. */
+   so schmal, dass der quadratische Block (data-ratio="1/1") samt
+   Navigationsleiste in die Fensterhoehe passt. */
 @media (min-width: 768px) {
   .mdad-twiggy {
-    max-width: min(820px, calc((100svh - 7rem) * 1.5));
+    max-width: min(820px, max(440px, 100svh - 7rem));
     margin-inline: auto;
   }
 }
@@ -54,7 +56,7 @@
   content: "";
   position: absolute;
   inset: -40px;
-  background: url("../img/twiggy/twiggy-bg.webp") center / cover no-repeat;
+  background: url("twiggy-bg.webp") center / cover no-repeat;
   filter: blur(22px);
 }
 /* Szene im Seitenverhältnis des Originalfotos – Twiggy sitzt darin */
@@ -73,7 +75,7 @@
   left: 0; right: 0;
   top: -42.593%;
   height: 185.185%;
-  background: url("../img/twiggy/twiggy-bg.webp") center / 100% 100% no-repeat;
+  background: url("twiggy-bg.webp") center / 100% 100% no-repeat;
 }
 @media (min-width: 768px) {
   /* feste Höhe: Szene passt sich ein, damit Twiggy nie angeschnitten wird */
@@ -174,7 +176,7 @@
   position: relative;
   container-name: twpanel;
   container-type: inline-size;
-  padding: clamp(1.1rem, 3vw, 2.5rem);
+  padding: clamp(.8rem, 4cqw, 2.5rem);
 }
 /* --u wird an den Kindern festgelegt, damit cqw/cqh sich auf das Textfeld beziehen */
 .mdad-twiggy .tw-panel > * { --u: 1.35cqw; }
@@ -321,6 +323,13 @@
   transition: opacity .45s ease, transform .45s ease;
 }
 .mdad-twiggy.js-ready .tw-list li.shown { opacity: 1; transform: none; }
+
+/* Schmale Spalte (Akademie-Seite ab 1200 px): Liste kompakter, damit der
+   quadratische Block reicht und das Foto keine Kante zeigt */
+@container twpanel (max-width: 270px) {
+  .mdad-twiggy .tw-list { gap: .25rem; }
+  .mdad-twiggy .tw-list li > div { font-size: .6875rem; line-height: 1.25; }
+}
 
 /* ---------- Schmale Bildschirme: kleiner Twiggy direkt unter der Sprechblase ---------- */
 .mdad-twiggy .tw-mini { display: none; }

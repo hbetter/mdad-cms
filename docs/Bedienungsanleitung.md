@@ -242,7 +242,7 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 
 | Fester Abschnitt | danach |
 | --- | --- |
-| Kopfbereich mit Twiggy-Animation | Slot 1 |
+| Kopfbereich mit Film | Slot 1 |
 | Auszeichnungen | Slot 2 |
 | Kostenpflichtiges Angebot – Durchstarten | Slot 3 |
 | Echter Mehrwert | Slot 4 |
@@ -524,7 +524,7 @@ Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
 - die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
-- die **Twiggy-Animation** und die **Videos** auf der Startseite
+- die **Videos** auf der Startseite und die **Twiggy-Animation** auf der Akademie-Seite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon) und die **gepunktet unterstrichenen Begriffe** in den festen Texten von Startseite, Beratung, Akademie und Kontakt. Wer mit der Maus kurz auf einem solchen Begriff bleibt oder ihn antippt, sieht die Erklärung in einem Fenster
 - **Impressum** und **Datenschutz**
 - die **Anmeldeformulare** (Spiele Event, Spiele Coach, Probe-Spielraum, Inhouse Zertifizierung, Newsletter, Webinar) – diese werden in **ActiveCampaign** gepflegt, auch **Titel und Einleitungstext**. Was du dort änderst, erscheint genauso auf der Website. Ausnahme: Beim Newsletter auf der Seite „Kontakt“ stehen Titel und Einleitung fest auf der Seite
