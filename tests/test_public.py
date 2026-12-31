@@ -6,6 +6,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 import pytest
+from PIL import Image
 
 from conftest import create_article, create_event, create_member, create_section
 
@@ -95,9 +96,14 @@ def test_index_shows_no_events(app, client, admin_id):
 def test_index_offer_tiles_and_facts(client):
     html = client.get("/").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
-    # Je ein Fotoplatzhalter in den zwei oberen und drei kostenfreien Kacheln
-    assert main.count('class="placeholder-media') == 5
+    # Alle fuenf Kacheln haben ein Foto, kein Platzhalter mehr
+    assert 'class="placeholder-media' not in main
+    start = main[main.index("Spielend durchstarten</p>"):main.index("Faktencheck</p>")]
+    assert re.findall(r'<img src="/static/([^"?]+)', start) == [
+        "img/verantwortung-wandel.webp", "img/zertifizierter-coach.webp"]
     free = main[main.index("Kostenfreie Angebote</p>"):main.index("Referenzen</p>")]
+    assert re.findall(r'<img src="/static/([^"?]+)', free) == [
+        "img/verstehen.webp", "img/erleben.webp", "img/playletter.webp"]
     for caption, modal, button in (("Verstehen", "bookingModal", "Gespräch buchen"),
                                    ("Erleben", "spieleEventModal", "Kostenlos mitspielen"),
                                    ("Informieren", "newsletterModal", "Playletter abonnieren")):
@@ -193,13 +199,34 @@ def test_academy_body_text_has_same_size(client):
 
 
 def test_trainer_photo_on_academy(app, client):
-    """Foto mit Bildnachweis in "Deine Trainerin"; drei Platzhalter bleiben."""
+    """Foto mit Bildnachweis in "Deine Trainerin"."""
     main = academy_main(client)
     trainer = main[main.index('id="trainerin"'):]
     assert "img/irene-im-publikum.webp" in trainer
     assert "Foto: Sebastian Höhn</figcaption>" in trainer
-    assert main.count('class="placeholder-media') == 3
     assert os.path.isfile(os.path.join(app.static_folder, "img/irene-im-publikum.webp"))
+
+
+def test_photo_in_academy_hero(app, client):
+    """Foto im Kopfbereich im Format 4:3; auf der Seite fehlt kein Foto mehr."""
+    main = academy_main(client)
+    hero = main[main.index("<h1"):main.index('id="booster"')]
+    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/werde-spielecoach.webp"]
+    with Image.open(os.path.join(app.static_folder, "img/werde-spielecoach.webp")) as photo:
+        assert photo.width * 3 == photo.height * 4
+    assert 'class="placeholder-media' not in main
+
+
+def test_photos_in_academy_booster(client):
+    """Je ein Foto in den beiden Kacheln von "Dein Booster"."""
+    main = academy_main(client)
+    booster = main[main.index('id="booster"'):main.index('id="stimmen"')]
+    assert re.findall(r'<img src="/static/([^"?]+)', booster) == [
+        "img/spielfiguren-frauen.webp", "img/kunden-im-veraenderungsprozess.webp"]
+    # Titel unter dem Foto, wie in "Spielend durchstarten" auf der Indexseite
+    assert re.findall(r'</figure>\s*<h3 class="h5 mb-2">([^<]+)</h3>', booster) == [
+        "Du verantwortest den Wandel im eigenen Haus",
+        "Du begleitest deine Kunden im Veränderungsprozess"]
 
 
 @pytest.mark.parametrize("path", ["/", "/consulting", "/academy", "/contact"])
@@ -215,12 +242,35 @@ def test_large_images_are_webp(app, client, path):
             assert os.path.getsize(file) < 90_000, name
 
 
-def test_film_on_index(app, client):
-    """Film im Kopfbereich der Indexseite; er startet nur auf Klick (mit Ton)."""
+def test_photo_in_index_hero(app, client):
+    """Foto im Kopfbereich der Indexseite, als Webfassung im Format 4:3."""
     index = client.get("/").get_data(as_text=True)
     hero = index[index.index("<h1"):index.index("Auszeichnungen</p>")]
-    assert "video/play2change-film.mp4" in hero
-    assert "autoplay" not in hero
+    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/index-spielrunde.webp"]
+    assert "Foto: Sebastian Höhn</figcaption>" in hero
+    with Image.open(os.path.join(app.static_folder, "img/index-spielrunde.webp")) as photo:
+        assert photo.width * 3 == photo.height * 4
+
+
+def test_photo_in_consulting_hero(app, client):
+    """Foto im Kopfbereich der Beratungsseite im Format 4:3."""
+    html = client.get("/consulting").get_data(as_text=True)
+    hero = html[html.index("<h1"):html.index('id="hebel-durch-spiel"')]
+    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/beratung-spielrunde.webp"]
+    with Image.open(os.path.join(app.static_folder, "img/beratung-spielrunde.webp")) as photo:
+        assert photo.width * 3 == photo.height * 4
+
+
+def test_film_on_index(app, client):
+    """Film als erstes Video der "Einblicke", nicht mehr im Kopfbereich; er
+    startet nur auf Klick (mit Ton)."""
+    index = client.get("/").get_data(as_text=True)
+    hero = index[index.index("<h1"):index.index("Auszeichnungen</p>")]
+    assert "<video" not in hero
+    insights = index[index.index("Einblicke</p>"):index.index("Projektpartner</p>")]
+    assert re.findall(r'video/([\w-]+\.mp4)', insights) == [
+        "play2change-film.mp4", "melanie-scharf.mp4", "interview-margot-dietz.mp4"]
+    assert "autoplay" not in insights
     assert "twiggy" not in index
     for name in ("video/play2change-film.mp4", "img/play2change-film-poster.webp"):
         assert os.path.isfile(os.path.join(app.static_folder, name)), name
@@ -231,7 +281,7 @@ def test_videos_get_play_button(client):
     Skript in base.html auf, das die Leiste bis zum Start ausblendet."""
     index = client.get("/").get_data(as_text=True)
     videos = re.findall(r'<div class="([^"]*)">\s*<video ([^>]*)>', index)
-    assert len(videos) == index.count("<video ") == 4
+    assert len(videos) == index.count("<video ") == 3
     for wrapper, attributes in videos:
         assert "video-embed" in wrapper.split()
         assert "controls" in attributes.split()

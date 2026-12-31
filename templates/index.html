@@ -7,8 +7,8 @@
 <div class="page-main">
 
   <!-- HERO: oben ueber die gesamte Breite Kicker, Hauptueberschrift und
-       Einleitung, darunter zentriert der Film zur Methode play2change und
-       eine kurze Zeile.
+       Unterzeile, darunter links die Einleitung und rechts das Foto,
+       zum Schluss zentriert eine kurze Zeile.
        Kicker und Ueberschrift sind hier direkt gesetzt (section_card ohne
        kicker/heading). -->
   {% call m.section_card() %}
@@ -16,22 +16,19 @@
             <div class="col-12">
               <p class="kicker mb-2">Der Hebel für resiliente Unternehmen</p>
               <h1 class="display-5 mb-3">Zukunft spielend gestalten</h1>
-              <p class="fs-4 mb-4">90 Minuten, die Veränderung in Bewegung bringen</p>
+              <p class="fs-4 mb-0">90 Minuten, die Veränderung in Bewegung bringen</p>
+            </div>
+            <div class="col-lg-6">
               <p class="fs-5 mb-3">Das wissenschaftlich evaluierte {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} eröffnet einen Raum, in dem Menschen vertraute Denkmuster überwinden, neue Perspektiven einnehmen und gemeinsam ungenutzte Innovations- und Veränderungspotenziale erschließen.</p>
               <p class="fs-5 mb-0">Die mehrfach ausgezeichnete Methode {{ m.lexicon_link("play2change", "play2change©") }} übersetzt die Kraft des Spielens in konkretes unternehmerisches Handeln. In nur vier Stunden entstehen gemeinsam entwickelte Lösungen und Vereinbarungen für nachhaltige Veränderung.</p>
             </div>
-            <div class="col-lg-8 mx-auto">
-              {# Eigenes Video (static/video/play2change-film.mp4, 1280x720,
-                 1:56 min, fuers Web verkleinert aus Play2change_Methode.mp4).
-                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
-              <div class="ratio ratio-16x9 video-embed">
-                <video controls playsinline preload="none"
-                       poster="{{ url_for('static', filename='img/play2change-film-poster.webp') }}"
-                       width="1280" height="720"
-                       aria-label="Video: Die Methode play2change© – Spielen, Ernten, Transferieren">
-                  <source src="{{ url_for('static', filename='video/play2change-film.mp4') }}" type="video/mp4">
-                </video>
-              </div>
+            <div class="col-lg-6">
+              <figure class="content-figure mb-0">
+                {# Web-Fassung von NeueFotos/bild_index_oben_lange_hose.jpg, auf 4:3
+                   beschnitten (1280x960, WebP) #}
+                <img src="{{ url_for('static', filename='img/index-spielrunde.webp') }}" alt="Teilnehmende sitzen im Kreis auf bunten Sitzwürfeln und unterhalten sich angeregt, vor ihnen liegt das Spielbrett mit Spielfiguren auf dem Boden" width="1280" height="960">
+                <figcaption>Foto: Sebastian Höhn</figcaption>
+              </figure>
             </div>
             <div class="col-12">
               <p class="h4 text-center mb-0">Zukunftsgestaltung ist keine Frage des Glücks, <br>sondern eine erlernbare Kompetenz.</p>
@@ -124,7 +121,7 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- SPIELEND DURCHSTARTEN: zwei Kacheln mit Foto (noch Platzhalter) -
+  <!-- SPIELEND DURCHSTARTEN: zwei Kacheln mit Foto (4:3) -
        links Probespielraum im
        Unternehmen ("Spielraum anfragen" -> Kontaktseite #spielraum,
        "Mehr erfahren" -> Beratungs-Seite), rechts Spiele Coach
@@ -135,7 +132,10 @@
           <div class="row row-cols-1 row-cols-md-2 g-3 offer-grid">
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <figure class="content-figure mb-3">
+                  {# Web-Fassung von NeueFotos/verantwortung_wandel.png (4:3, 1200x900, WebP) #}
+                  <img src="{{ url_for('static', filename='img/verantwortung-wandel.webp') }}" alt="Ein Team sitzt um einen Tisch mit dem Spielbrett von MENSCH DENK AN DICH®, eine Frau steht am Flipchart und hört zu" width="1200" height="900" loading="lazy">
+                </figure>
                 <h3 class="h5 mb-2">Hole das Spiel in dein Unternehmen</h3>
                 <p class="small mb-3">Erlebe in einem firmeninternen {{ m.lexicon_link("spielraum", "Probespielraum") }}, welches Veränderungs- und Innovationspotenzial das Spiel in deinem Team freisetzt.</p>
                 <div class="d-flex flex-wrap gap-2 mt-auto">
@@ -146,7 +146,10 @@
             </div>
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <figure class="content-figure mb-3">
+                  {# Web-Fassung von NeueFotos/werde_zertifizierter_coach.jpeg (4:3, 1200x900, WebP) #}
+                  <img src="{{ url_for('static', filename='img/zertifizierter-coach.webp') }}" alt="Übergabe eines Zertifikats an eine lächelnde Teilnehmerin, drei weitere Personen stehen dabei" width="1200" height="900" loading="lazy">
+                </figure>
                 <h3 class="h5 mb-2">Werde zertifizierter Spiele Coach</h3>
                 <p class="small mb-3">Erweitere deine professionelle Handlungskompetenz und positioniere dich mit einer ausgezeichneten Methode für zukunftsweisende Transformationsprozesse.</p>
                 <div class="d-flex flex-wrap gap-2 mt-auto">
@@ -214,13 +217,16 @@
   {% endwith %}
 
   <!-- KOSTENFREIE ANGEBOTE: DER ERSTE SPIELZUG GEHOERT DIR - Gespraech, Spiele
-       Event und Playletter als Kacheln: Foto (noch Platzhalter), Bildunterschrift
+       Event und Playletter als Kacheln: Foto (4:3), Bildunterschrift
        als Kicker, Titel, Text und Button. -->
   {% call m.section_card("Kostenfreie Angebote", "Der erste Spielzug gehört dir", id="events") %}
           <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 offer-grid">
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <figure class="content-figure mb-3">
+                  {# Web-Fassung von NeueFotos/verstehen.jpg (auf 4:3 beschnitten, 960x720, WebP) #}
+                  <img src="{{ url_for('static', filename='img/verstehen.webp') }}" alt="Dr. Irene Preußner im Gespräch mit einer Besucherin, vor ihr auf dem Tisch das Spiel MENSCH DENK AN DICH®" width="960" height="720" loading="lazy">
+                </figure>
                 <p class="kicker mb-2">Verstehen</p>
                 <h3 class="h5 mb-2">Lass uns über dein Anliegen sprechen.</h3>
                 <p class="small mb-3">Finde heraus, wie play2change© dich bei deinen konkreten Veränderungsvorhaben unterstützen kann.</p>
@@ -229,7 +235,11 @@
             </div>
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <figure class="content-figure mb-3">
+                  {# Web-Fassung von NeueFotos/erleben.jpg (auf 4:3 beschnitten, vergroessert und
+                     nachgeschaerft, 1200x900, WebP) #}
+                  <img src="{{ url_for('static', filename='img/erleben.webp') }}" alt="Blick über die Schulter einer Mitspielerin, die am Spielbrett eine Karte in der Hand hält" width="1200" height="900" loading="lazy">
+                </figure>
                 <p class="kicker mb-2">Erleben</p>
                 <h3 class="h5 mb-2">Spüre selbst, was Spielen bewirkt.</h3>
                 <p class="small mb-3">Spiele mit und erlebe, wie leicht neue Perspektiven, Verbundenheit und gemeinsame Lösungen entstehen können.</p>
@@ -238,7 +248,10 @@
             </div>
             <div class="col">
               <div class="card-sm h-100 d-flex flex-column">
-                {{ m.photo_placeholder("Foto folgt", "mb-3") }}
+                <figure class="content-figure mb-3">
+                  {# Web-Fassung von NeueFotos/playletter.png (4:3, 960x720, WebP) #}
+                  <img src="{{ url_for('static', filename='img/playletter.webp') }}" alt="Zeitung mit dem roten Titelschriftzug „playletter“" width="960" height="720" loading="lazy">
+                </figure>
                 <p class="kicker mb-2">Informieren</p>
                 <h3 class="h5 mb-2">Arbeitswelt neu denken</h3>
                 <p class="small mb-3">Entdecke wissenschaftliche Erkenntnisse, spielerische Impulse und innovative Ansätze für die Arbeitswelt von morgen.</p>
@@ -309,16 +322,16 @@
   {% call m.section_card("Einblicke", "Spielend vorankommen") %}
           <div class="row g-3 g-lg-4">
             <div class="col-lg-4">
-              <h3 class="fw-semibold mb-2 video-title">Intro der Spieleerfinderin</h3>
-              {# Eigenes Video (static/video/bewerbungsfilm.mp4, 1280x720, 2:13 min,
-                 fuers Web verkleinert aus Berwerbungsfilm.mp4). Laedt erst beim
-                 Abspielen (preload="none"), bis dahin das Standbild. #}
+              <h3 class="fw-semibold mb-2 video-title">Die Methode play2change©</h3>
+              {# Eigenes Video (static/video/play2change-film.mp4, 1280x720,
+                 1:56 min, fuers Web verkleinert aus Play2change_Methode.mp4).
+                 Laedt erst beim Abspielen, bis dahin das Standbild. #}
               <div class="ratio ratio-16x9 video-embed">
                 <video controls playsinline preload="none"
-                       poster="{{ url_for('static', filename='img/bewerbungsfilm-poster.webp') }}"
+                       poster="{{ url_for('static', filename='img/play2change-film-poster.webp') }}"
                        width="1280" height="720"
-                       aria-label="Video: MENSCH DENK AN DICH® – Dr. Irene Preußner-Moritz stellt das Spiel vor, Spielrunden in Aktion">
-                  <source src="{{ url_for('static', filename='video/bewerbungsfilm.mp4') }}" type="video/mp4">
+                       aria-label="Video: Die Methode play2change© – Spielen, Ernten, Transferieren">
+                  <source src="{{ url_for('static', filename='video/play2change-film.mp4') }}" type="video/mp4">
                 </video>
               </div>
             </div>

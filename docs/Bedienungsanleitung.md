@@ -4,7 +4,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.
 
 Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
 
-Stand: 30.12.2026
+Stand: 31.12.2026
 
 ---
 
@@ -242,7 +242,7 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 
 | Fester Abschnitt | danach |
 | --- | --- |
-| Kopfbereich mit Film | Slot 1 |
+| Kopfbereich mit Foto | Slot 1 |
 | Auszeichnungen | Slot 2 |
 | Spielend durchstarten – Mach spielerische Veränderung zu deinem Erfolgsfaktor | Slot 3 |
 | Faktencheck | Slot 4 |
@@ -520,7 +520,7 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
 - die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Zertifizierung“) und ihre Texte
-- die **Fotos** in den festen Abschnitten. Auf der Startseite stehen noch fünf, auf der Akademie-Seite drei gestreifte Platzhalter („Foto folgt“); die Fotos dafür bitte schicken
+- die **Fotos** in den festen Abschnitten. Neue Fotos bitte schicken, am besten in voller Größe und im Querformat
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
 - die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie

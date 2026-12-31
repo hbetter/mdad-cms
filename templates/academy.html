@@ -16,15 +16,18 @@
               </figure>
 {% endmacro %}
 
-{# Jurystimme als Kachel: Die Quelle steht als Zeile ueber dem Zitat. #}
+{# Jurystimme als kompakte Kachel: oben das Zitatsymbol und daneben die Quelle,
+   darunter das Zitat. #}
 {% macro jury_quote(source, award, text) %}
-<figure class="card-sm testimonial-card mb-0">
-                <figcaption class="mb-3">
-                  <span class="d-block small text-muted">{{ source }}</span>
-                  <span class="d-block fw-semibold testimonial-name">{{ award }}</span>
+<figure class="card-sm testimonial-card py-3 mb-0">
+                <figcaption class="d-flex align-items-center gap-3 mb-2">
+                  <i class="bi bi-quote" aria-hidden="true"></i>
+                  <span>
+                    <span class="d-block small text-muted">{{ source }}</span>
+                    <span class="d-block fw-semibold testimonial-name">{{ award }}</span>
+                  </span>
                 </figcaption>
-                <i class="bi bi-quote" aria-hidden="true"></i>
-                <blockquote class="fst-italic mt-2 mb-0">{{ text }}</blockquote>
+                <blockquote class="fst-italic mb-0">{{ text }}</blockquote>
               </figure>
 {% endmacro %}
 
@@ -68,29 +71,32 @@
      Kapitel-Anker und Reihenfolge auch in base.html (academy_chapters) pflegen. -->
 <div class="page-main">
 
-  <!-- HERO: links Text mit Aufzaehlung und Button, rechts das Foto (noch
-       Platzhalter), darunter die beiden Jurystimmen nebeneinander. -->
+  <!-- HERO: links Text mit Aufzaehlung und Button, rechts das Foto,
+       darunter die beiden Jurystimmen nebeneinander. -->
   {% call m.section_card("Akademie", "Werde Spiele Coach", heading_tag='h1', heading_class='display-5 mb-3') %}
-          <p class="fs-4 mb-4">Nutze die preisgekrönte Methode <span class="text-nowrap">{{ m.lexicon_link("play2change", "play2change©") }}</span>, mit der du Führungskräfte und Teams spielend leicht für jede Herausforderung gewinnst.</p>
+          <p class="fs-4 mb-3">Nutze die preisgekrönte Methode <span class="text-nowrap">{{ m.lexicon_link("play2change", "play2change©") }}</span>, mit der du Führungskräfte und Teams spielend leicht für jede Herausforderung gewinnst.</p>
           <div class="row g-4 g-lg-5">
             <div class="col-lg-6">
-              <p class="mb-4">Als {{ m.lexicon_link("spiele-coach", "Spiele Coach") }} integrierst du das {{ m.lexicon_link("evidenzbasiert", "evidenzbasierte") }} {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} flexibel in deine Angebote und bringst damit jedes Vorhaben spielend voran.</p>
-              <p class="mb-4">MENSCH DENK AN DICH® gewann 2026 den NewWork Business Award in der Kategorie Leadership und Training. Und gehört damit in eine Reihe von Innovationen, die für Vielfalt, Kreativität und Exzellenz stehen.</p>
-              <p class="fw-semibold mb-3">Als Spiele Coach</p>
+              <p class="mb-3">Als {{ m.lexicon_link("spiele-coach", "Spiele Coach") }} integrierst du das {{ m.lexicon_link("evidenzbasiert", "evidenzbasierte") }} {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} flexibel in deine Angebote und bringst damit jedes Vorhaben spielend voran.</p>
+              <p class="mb-3">MENSCH DENK AN DICH® gewann 2026 den NewWork Business Award in der Kategorie Leadership und Training. Und gehört damit in eine Reihe von Innovationen, die für Vielfalt, Kreativität und Exzellenz stehen.</p>
+              <p class="fw-semibold mb-2">Als Spiele Coach</p>
               <ul class="icon-list mb-4">
-                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>verwandelst du Spielfreude in Veränderungskraft</span></li>
-                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>aktivierst brachliegendes Innovationspotenzial</span></li>
-                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ermöglichst neue Perspektiven bei Führung und Teams</span></li>
-                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>gestaltest den Wandel mit mehr Leichtigkeit</span></li>
-                <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>stärkst du die {{ m.lexicon_link("organisationale-resilienz", "Widerstandsfähigkeit ganzer Unternehmen") }}</span></li>
+                <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>verwandelst du Spielfreude in Veränderungskraft</span></li>
+                <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>aktivierst brachliegendes Innovationspotenzial</span></li>
+                <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>ermöglichst neue Perspektiven bei Führung und Teams</span></li>
+                <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>gestaltest den Wandel mit mehr Leichtigkeit</span></li>
+                <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>stärkst du die {{ m.lexicon_link("organisationale-resilienz", "Widerstandsfähigkeit ganzer Unternehmen") }}</span></li>
               </ul>
-              <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon btn-lg">Mehr zur Zertifizierung</a>
+              <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon">Mehr zur Zertifizierung</a>
             </div>
-            <div class="col-lg-6">
-              {{ m.photo_placeholder("Foto folgt", "h-100") }}
+            <div class="col-lg-6 d-flex justify-content-center align-items-center">
+              <figure class="content-figure mb-0">
+                {# Web-Fassung von NeueFotos/werde_spielecoach_retuschiert.png (4:3, 1280x960, WebP) #}
+                <img src="{{ url_for('static', filename='img/werde-spielecoach.webp') }}" alt="Sieben Personen sitzen im Gespräch um einen Tisch mit dem Spielbrett von MENSCH DENK AN DICH®, vorn steht die Eule des Europäischen Trainingspreises" width="1280" height="960">
+              </figure>
             </div>
           </div>
-          <div class="row row-cols-1 row-cols-lg-2 g-3 mt-4">
+          <div class="row row-cols-1 row-cols-lg-2 g-3 mt-3">
             <div class="col">
               {{ jury_quote("Aus der Jury des BDVT zum", "EUROPÄISCHEN TRAININGSPREIS (2024)", "Eine ausgeklügelte Methode, um gruppendynamische Prozesse anzustoßen und Menschen zu befähigen, sich auf Veränderungen einzulassen. Dieser agile Ansatz zielt darauf ab, Gruppendynamiken nachhaltig zu beeinflussen, indem die Teilnehmenden spielerisch in den Prozess der Lösungsfindung eingebunden sind.") }}
             </div>
@@ -104,8 +110,8 @@
   {% endwith %}
 
   <!-- DEIN BOOSTER: Ausgangslage, daneben die Wirkung (hervorgehobene Kachel),
-       darunter zwei Einstiege als Kacheln mit Foto (noch Platzhalter), Text,
-       Button zur Kontaktseite und Zitat. .aligned-tiles haelt Titel, Foto,
+       darunter zwei Einstiege als Kacheln mit Foto (3:2), Titel, Text,
+       Button zur Kontaktseite und Zitat. .aligned-tiles haelt Foto, Titel,
        Text, Button und Zitat beider Kacheln auf gleicher Hoehe. -->
   {% call m.section_card("Dein Booster im Veränderungsprozess", "Effizient und resilient Zukunft machen", id="booster") %}
           <div class="row g-4 g-lg-5 align-items-center mb-4">
@@ -122,15 +128,22 @@
           <p class="mb-4 mb-lg-5"><strong>Überzeuge dich selbst:</strong> Bringe mit dem Spiel deine Projekte nach vorn.</p>
           <div class="aligned-tiles">
             <div class="card-sm entry-card">
-              <h3 class="h5 mb-3">Du verantwortest den Wandel im eigenen Haus</h3>
-              {{ m.photo_placeholder("Foto folgt: Team mit Spiel", "mb-3") }}
+              <figure class="content-figure mb-3">
+                {# Web-Fassung von NeueFotos/frauen.png (3:2, 1200x800, WebP), oben beschnitten #}
+                <img src="{{ url_for('static', filename='img/spielfiguren-frauen.webp') }}" alt="Vier lachende Frauen halten rote Spielfiguren von MENSCH DENK AN DICH® in die Kamera" width="1200" height="800" loading="lazy">
+              </figure>
+              <h3 class="h5 mb-2">Du verantwortest den Wandel im eigenen Haus</h3>
               <p class="mb-3">Du bist es leid, in ergebnislosen Besprechungen zu sitzen, nichts geht wirklich voran. Die Führungskräfte ducken sich weg, der {{ m.lexicon_link("change-management", "Change Prozess") }} ist schon lange ins Stocken geraten. <span class="text-nowrap">Play2change©</span> wirkt wie ein Booster im Veränderungsprozess und deine zertifizierten Spiele Coaches reagieren flexibel auf jede neue Herausforderung.</p>
               <a href="{{ url_for('contact') }}#inhouse-zertifizierung" class="btn btn-maroon me-auto">Gehe zur Inhouse Zertifizierung</a>
               {{ quote("Wir haben 2017 mehr als 10 Spiele Coaches qualifiziert, um unsere Unternehmenskultur zu stärken. Das Spiel wurde in allen Teams eingesetzt und hat jeden Einzelnen darin gestärkt, die eigenen Ressourcen und gemeinsame Ansatzpunkte zu finden, und das auch zu tun.", "Sylke Hölscher", "Geschäftsführerin", nested=True) }}
             </div>
             <div class="card-sm entry-card">
-              <h3 class="h5 mb-3">Du begleitest deine Kunden im Veränderungsprozess</h3>
-              {{ m.photo_placeholder("Foto folgt: Spiele Coach mit Seminargruppe", "mb-3") }}
+              <figure class="content-figure mb-3">
+                {# Web-Fassung von NeueFotos/Kunden im Veränderungsprozess.jpg (unten auf 3:2
+                   beschnitten, vergroessert und nachgeschaerft, 1200x800, WebP) #}
+                <img src="{{ url_for('static', filename='img/kunden-im-veraenderungsprozess.webp') }}" alt="Eine Trainerin steht am Flipchart und spricht zu einer Runde am Tisch, auf dem das Spiel MENSCH DENK AN DICH® liegt" width="1200" height="800" loading="lazy">
+              </figure>
+              <h3 class="h5 mb-2">Du begleitest deine Kunden im Veränderungsprozess</h3>
               <p class="mb-3">Deine Kunden haben keine Zeit für Analysen und großangelegte Kommunikationskampagnen. Notwendige Veränderungen stehen an, doch wegweisende Entscheidungen fehlen. Mit <span class="text-nowrap">play2change©</span> bringst du die Methode mit, die dich von anderen abhebt und deinen Kunden wirklich voranbringt.</p>
               <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon me-auto">Gehe zu den Zertifizierungsterminen</a>
               {{ quote("Ich arbeite schon seit 2019 mit MENSCH DENK AN DICH® und bin richtig begeistert, es ist meine Geheimwaffe für Spezialsituationen. Wenn wenig Zeit ist und die üblichen Formate nicht den gewünschten Erfolg bringen, macht das Spiel einen Unterschied zu herkömmlichen Formaten.", "Dr. Sigrun Fritz", "BGM Beraterin", nested=True) }}
