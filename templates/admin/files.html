@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Dateien – Administration{% endblock %}
+{% block head_extra %}<meta name="robots" content="noindex">{% endblock %}
+{# Bereich "Dateien" (files.py): PDFs und Bilder fuer Beitragstexte #}
+{% block content %}
+<div class="container py-3">
+    {% include "admin/_nav.html" %}
+    <h1 class="h3 mb-3">Dateien</h1>
+    {% include "_flashes.html" %}
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+            <h2 class="h5 mb-3">Dateien hochladen</h2>
+            <p class="mb-3">PDF-Dateien und Bilder, die in Beitragstexten verlinkt oder gezeigt werden.
+                PDFs behalten ihren Namen; Bilder werden auf höchstens 1600 Pixel verkleinert und als WebP gespeichert.
+                Zusammen höchstens {{ max_mb }} MB pro Hochladen.</p>
+            <form method="POST" action="{{ url_for('files.upload') }}" enctype="multipart/form-data" style="max-width: 36rem;">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="files">Dateien auswählen</label>
+                    <input type="file" class="form-control" id="files" name="files" multiple
+                           accept=".pdf,.png,.jpg,.jpeg,.gif,.webp">
+                </div>
+                <button type="submit" class="btn btn-maroon px-4">Hochladen</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <h2 class="h5 mb-3">Vorhandene Dateien</h2>
+            {% if files %}
+            <p class="small text-secondary">In einem Beitrag einfügen: einen PDF-Link mit der Adresse aus der Spalte „Im Text“;
+                ein Bild als eigene Zeile wie angegeben, auf Wunsch mit Bildunterschrift nach dem senkrechten Strich.</p>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">Datei</th>
+                            <th scope="col">Im Text</th>
+                            <th scope="col">Größe</th>
+                            <th scope="col">Verwendet</th>
+                            <th scope="col"><span class="visually-hidden">Aktion</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for f in files %}
+                        <tr>
+                            <td><a href="{{ url_for('files.public_file', filename=f.name) }}" target="_blank" rel="noopener">{{ f.name }}</a></td>
+                            <td>
+                                {% set snippet = ("[[bild: " ~ f.name ~ " | Bildunterschrift]]") if f.is_image else url_for('files.public_file', filename=f.name) %}
+                                <input type="text" class="form-control form-control-sm font-monospace" value="{{ snippet }}" readonly
+                                       aria-label="Zum Einfügen in den Text: {{ f.name }}" onfocus="this.select()">
+                            </td>
+                            <td class="small text-nowrap">{{ f.size|filesizeformat }}</td>
+                            <td class="small">{% if f.usage %}{{ f.usage }} Beitrag{% if f.usage != 1 %}e{% endif %}{% else %}–{% endif %}</td>
+                            <td class="text-end">
+                                <form method="POST" action="{{ url_for('files.delete') }}" class="d-inline"
+                                      onsubmit="return confirm('Datei „{{ f.name }}“ endgültig löschen?{% if f.usage %} Sie wird noch in Beiträgen verwendet.{% endif %}');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="name" value="{{ f.name }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Löschen</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="mb-0 text-muted">Noch keine Dateien hochgeladen.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

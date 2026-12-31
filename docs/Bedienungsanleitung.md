@@ -91,9 +91,10 @@ Wenn du angemeldet bist, siehst du oben rechts dein Profilbild oder deine Initia
 
 ## 3. Die Administration im Überblick
 
-Oben findest du eine Leiste mit sechs Bereichen:
+Oben findest du eine Leiste mit sieben Bereichen:
 
 - **Inhalte** – Beiträge, Termine und Sektionen der Website
+- **Dateien** – PDFs und Bilder, die du in Beitragstexten verlinkst oder zeigst (siehe Kapitel 4)
 - **Einreichungen** – Artikel von Community-Mitgliedern prüfen und veröffentlichen (siehe Kapitel 8). Eine rote Zahl zeigt, wie viele auf dich warten.
 - **Nutzer** – alle Konten (siehe Kapitel 7)
 - **Einladungen** – neue Mitglieder einladen (siehe Kapitel 7)
@@ -114,7 +115,7 @@ Gut zu wissen:
 
 ## 4. Beiträge (Kacheln)
 
-Ein Beitrag ist eine Kachel mit Titel, Text und optional einem Bild. Ein Beitrag kann auf mehreren Seiten gleichzeitig erscheinen.
+Ein Beitrag ist eine Kachel mit Titel, Text und optional einem Bild. Ein Beitrag kann auf mehreren Seiten gleichzeitig erscheinen. Außerdem hat jeder Beitrag eine **eigene Seite** mit dem ganzen Text. Dorthin kommt man mit einem Klick auf die Kachel oder auf „Weiterlesen“.
 
 ### Neuen Beitrag anlegen
 
@@ -140,7 +141,7 @@ Lange Texte machen die Kacheln unübersichtlich. Deshalb kannst du den Text teil
 
 - Schreibe **`##`** an die Stelle, an der die Kachel aufhören soll.
 - Auf der Kachel steht dann nur der Text **vor** `##`, darunter ein Link **„Weiterlesen“**.
-- Wer auf „Weiterlesen“ klickt, sieht den **ganzen** Text in einem Fenster.
+- Wer auf „Weiterlesen“ oder auf die Kachel klickt, sieht den **ganzen** Text auf der eigenen Seite des Beitrags. (In der Administration öffnet sich zur Kontrolle weiterhin ein Fenster.)
 
 Beispiel:
 
@@ -159,6 +160,30 @@ Tipp: `##` nach ein bis drei Sätzen setzen.
 - **Link:** `<a href="https://www.beispiel.de">Linktext</a>`
 
 Mehr Gestaltung ist nicht vorgesehen. Bitte nichts anderes in spitzen Klammern eintippen.
+
+### Die eigene Seite des Beitrags
+
+- Die Adresse steht im Formular **„Bearbeiten“** unter dem Titel, zum Beispiel `/stories/playfulness-vs-gamification`.
+- Die Adresse entsteht beim Anlegen aus dem Titel und **bleibt danach gleich**, auch wenn du den Titel später änderst. So funktionieren Links auf den Beitrag weiter.
+- Auf der Seite stehen Titel, Datum, Bild und der ganze Text.
+- Alte Adressen der früheren Website (zum Beispiel `mensch-denk-an-dich.de/playfulness-vs-gamification/`) führen automatisch zur neuen Seite des Beitrags.
+
+### PDFs und weitere Bilder im Text (Bereich „Dateien“)
+
+Ein Beitrag hat ein Bild für die Kachel. Für **weitere Bilder** im Text und für **PDF-Dateien** gibt es den Bereich **„Dateien“** in der Leiste oben.
+
+1. **Administration → Dateien**: Dateien auswählen und auf **„Hochladen“** klicken. Mehrere auf einmal sind möglich. PDFs behalten ihren Namen; Bilder werden automatisch verkleinert.
+2. In der Liste steht neben jeder Datei, was du in den Text schreibst. Ein Klick in das Feld markiert es, dann kopieren.
+3. **PDF verlinken:** im Text einen Link mit dieser Adresse setzen, zum Beispiel
+   `<a href="/files/Artikel.pdf">Artikel als PDF</a>`
+4. **Bild zeigen:** eine **eigene Zeile** in den Text schreiben, zum Beispiel
+   `[[bild: foto.webp | Bildunterschrift]]`
+   Die Bildunterschrift nach dem senkrechten Strich ist freiwillig. Das Bild erscheint nur auf der eigenen Seite des Beitrags, nicht auf der Kachel.
+
+Gut zu wissen:
+
+- Eine Datei mit einem Namen, den es schon gibt, wird nicht überschrieben. Lösche zuerst die alte Datei.
+- In der Spalte **„Verwendet“** siehst du, in wie vielen Beiträgen eine Datei vorkommt. Löschst du eine verwendete Datei, funktioniert der Link dort nicht mehr; das Bild verschwindet einfach.
 
 ### Bilddarstellung
 
@@ -511,7 +536,8 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 
 - **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter. Artikel aus der Community sind in jedem Zustand enthalten (auch Entwürfe und Einreichungen), samt Verfasserin und Datum der Einreichung und Veröffentlichung. Nicht enthalten ist die Korrespondenz zu den Artikeln.
   **Achtung:** Die Datei enthält persönliche Daten aller Mitglieder. Sie darf nicht per E-Mail verschickt oder in gemeinsamen Ordnern abgelegt werden.
-- **Import** spielt eine solche Sicherung wieder ein. Jeder Import legt Beiträge, Termine und Sektionen **neu** an – zweimal importieren bedeutet also alles doppelt.
+- Der Export enthält auch alle Dateien aus dem Bereich **„Dateien“**.
+- **Import** spielt eine solche Sicherung wieder ein. Jeder Import legt Beiträge, Termine und Sektionen **neu** an. Termine und Sektionen sind nach zweimaligem Import doppelt. Bei Beiträgen lehnt die Website einen zweiten Import ab, solange es die Beiträge noch gibt, weil jede Beitrags-Adresse nur einmal vorkommen darf.
 
 ---
 

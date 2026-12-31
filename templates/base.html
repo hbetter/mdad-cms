@@ -536,13 +536,15 @@
         })();
     </script>
     <script>
-        // Beitragskacheln (_articles_list.html): Klick auf die Kachel oeffnet
-        // das Beitragsfenster. Bewusst kein role="button" auf der Kachel -
-        // per Tastatur geht das ueber den "Weiterlesen"-Button; Kacheln ohne
-        // "##" zeigen ihren Text ohnehin vollstaendig.
+        // Beitragskacheln: Klick auf die Kachel fuehrt zur Detailseite
+        // (data-article-href, oeffentliche Listen) oder oeffnet das
+        // Beitragsfenster (data-article-modal, Administration und Vorschau).
+        // Bewusst kein role="button" auf der Kachel - per Tastatur geht das
+        // ueber "Weiterlesen".
         document.addEventListener("click", function (event) {
-            var card = event.target.closest("[data-article-modal]");
+            var card = event.target.closest("[data-article-href], [data-article-modal]");
             if (!card || event.target.closest("a, button, input, select, textarea, label")) { return; }
+            if (card.dataset.articleHref) { window.location.href = card.dataset.articleHref; return; }
             var modal = document.querySelector(card.dataset.articleModal);
             if (modal) { bootstrap.Modal.getOrCreateInstance(modal).show(); }
         });

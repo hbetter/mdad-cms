@@ -1,6 +1,9 @@
+import re
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import UserMixin
 from datetime import datetime, timezone
+from sqlalchemy import event
+from sqlalchemy.orm import Session
 
 db = SQLAlchemy()
 
@@ -144,8 +147,25 @@ STATUS_LABELS = {
 }
 
 
+# Adresse eines Beitrags: /stories/<slug>. Kleinbuchstaben, Ziffern und
+# Bindestriche; entsteht beim Anlegen aus dem Titel und aendert sich danach
+# nicht mehr (alte Links bleiben gueltig). Importierte Beitraege behalten den
+# Slug aus der CSV-Datei (z. B. den WordPress-Slug).
+SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+SLUG_MAX_LENGTH = 200
+_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
+
+
+def slugify(text):
+    """Titel -> Slug: Umlaute umschreiben, alles andere zu Bindestrichen."""
+    text = (text or "").lower().translate(_UMLAUTS)
+    text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+    return text[:SLUG_MAX_LENGTH].rstrip("-") or "beitrag"
+
+
 class Article(db.Model):
     id = db.Column(db.Integer, primary_key=True)
+    slug = db.Column(db.String(SLUG_MAX_LENGTH), unique=True, nullable=False)
     status = db.Column(db.String(20), nullable=False, default=STATUS_PUBLISHED,
                        server_default=STATUS_PUBLISHED)
     submitted_at = db.Column(db.DateTime)
@@ -189,6 +209,36 @@ class Article(db.Model):
     def is_community(self):
         """Von einem Mitglied verfasst (nicht von einer Admin)."""
         return self.author is not None and not self.author.is_admin
+
+
+def unique_slug(connection, base, taken=()):
+    """Freier Slug zu base: base, base-2, base-3, ... (Datenbank und taken)."""
+    candidate, number = base, 1
+    while candidate in taken or connection.execute(
+        db.select(Article.id).where(Article.slug == candidate)
+    ).first():
+        number += 1
+        suffix = f"-{number}"
+        candidate = base[:SLUG_MAX_LENGTH - len(suffix)].rstrip("-") + suffix
+    return candidate
+
+
+@event.listens_for(Article, "before_insert")
+def _assign_slug(mapper, connection, target):
+    # Jeder neue Beitrag bekommt einen Slug, egal wo er angelegt wird
+    # (Administration, Mitglieder, CSV-Import, Tests). Neue Slugs derselben
+    # Sitzung merken, damit gleiche Titel in einem Rutsch nicht kollidieren.
+    session = db.inspect(target).session
+    pending = session.info.setdefault("new_article_slugs", set()) if session else set()
+    if not target.slug:
+        target.slug = unique_slug(connection, slugify(target.title), pending)
+    pending.add(target.slug)
+
+
+@event.listens_for(Session, "after_flush_postexec")
+def _forget_slugs(session, _flush_context):
+    # Nach dem Speichern stehen die neuen Slugs in der Datenbank.
+    session.info.pop("new_article_slugs", None)
 
 
 # Art eines Korrespondenz-Eintrags: jeder Zustandswechsel und jede Bearbeitung

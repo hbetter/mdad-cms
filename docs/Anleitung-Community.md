@@ -4,7 +4,7 @@ Willkommen in der MENSCH DENK AN DICH® Community! Diese Anleitung erklärt, wie
 
 Du findest sie jederzeit unter **„Mein Profil“** im Reiter **„Anleitung“**.
 
-Stand: 19.12.2026
+Stand: 31.12.2026
 
 ---
 
@@ -118,7 +118,7 @@ Absätze machst du einfach mit der Eingabetaste. Andere Formatierungen als die d
 Auf der Website steht dein Artikel als **Kachel**. Ist der Text lang, setze den Trenner **„Weiterlesen ab hier“** (`##`) nach den ersten ein bis drei Sätzen:
 
 - Der Text **vor** `##` steht auf der Kachel.
-- Darunter erscheint der Knopf **„Weiterlesen“**. Er öffnet ein Fenster mit dem ganzen Text.
+- Darunter erscheint der Knopf **„Weiterlesen“**. Er führt zur eigenen Seite deines Artikels mit dem ganzen Text. In der Vorschau beim Schreiben öffnet sich stattdessen ein Fenster.
 - Ohne `##` steht der ganze Text auf der Kachel.
 
 ### Bild

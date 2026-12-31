@@ -3,7 +3,9 @@ Sektionen (Section) sowie Nutzer mit Profil (User + Profile).
 
 Ein Export-/Import-Ordner enthaelt bis zu vier CSV-Dateien (articles.csv,
 sections.csv, events.csv, users.csv) sowie die darin per Dateiname
-referenzierten Bilder und Profilfotos im selben Ordner. Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8
+referenzierten Bilder und Profilfotos im selben Ordner. Der Unterordner
+files/ enthaelt den Bereich "Dateien" (PDFs und Bilder fuer Beitragstexte,
+siehe files.py). Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8
 mit BOM (damit Excel Umlaute korrekt anzeigt). Datum/Uhrzeit in lokaler Zeit
 (Europe/Berlin) als "JJJJ-MM-TT HH:MM"; gespeichert wird wie in der Administration in UTC.
 
@@ -31,10 +33,11 @@ from PIL import Image, ImageOps
 from flask import current_app
 
 from cms.models import (
-    db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER, STATUS_LABELS,
-    STATUS_PUBLISHED,
+    db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER, SLUG_MAX_LENGTH,
+    SLUG_PATTERN, STATUS_LABELS, STATUS_PUBLISHED,
     VISIBILITY_CHOICES, VISIBILITY_MEMBERS,
 )
+from cms import files as file_area
 from cms import images as image_tools
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -48,6 +51,7 @@ SECTION_FILE = "sections.csv"
 EVENT_FILE = "events.csv"
 USER_FILE = "users.csv"
 FILES = (ARTICLE_FILE, SECTION_FILE, EVENT_FILE, USER_FILE)
+FILES_DIR = file_area.SUBFOLDER  # Unterordner "files/" (Bereich "Dateien")
 
 # Spaltenreihenfolge der CSV-Dateien. "id" wird nur zur Orientierung
 # exportiert und beim Import ignoriert (es werden immer neue Datensaetze
@@ -57,6 +61,7 @@ FILES = (ARTICLE_FILE, SECTION_FILE, EVENT_FILE, USER_FILE)
 # "status" (leer = published), "submitted_at" und "published_at" wie im
 # Modell; "author" = Nutzername der Verfasserin (leer = die importierende
 # Person). Die Korrespondenz (ArticleMessage) wird nicht uebertragen.
+# "slug" = Adresse /stories/<slug>; leer = aus dem Titel erzeugen.
 # Sektionen: "image_orientation" ist wie im Upload-Formular kein Modellfeld:
 # leer = Bild unveraendert uebernehmen, "landscape"/"portrait" = wie beim
 # Upload in der Administration zuschneiden und als WebP speichern.
@@ -64,7 +69,7 @@ ARTICLE_COLUMNS = [
     "id", "title", "description", "body", "image_filename", "image_fit",
     "on_index", "on_consulting", "on_academy", "on_stories", "is_banner",
     "order_number", "col_size", "updated_at",
-    "status", "submitted_at", "published_at", "author",
+    "status", "submitted_at", "published_at", "author", "slug",
 ]
 SECTION_PAGES = ("index", "consulting", "academy")
 SECTION_COLUMNS = [
@@ -345,7 +350,7 @@ def export_to_dir(target_dir):
          _format_bool(c.on_academy), _format_bool(c.on_stories),
          _format_bool(c.is_banner), c.order_number, c.col_size,
          _format_datetime(c.updated_at), c.status, _format_datetime(c.submitted_at),
-         _format_datetime(c.published_at), c.author.username if c.author else ""]
+         _format_datetime(c.published_at), c.author.username if c.author else "", c.slug]
         for c in articles
     ])
     images.update(c.image_filename for c in articles if c.image_filename)
@@ -412,8 +417,18 @@ def export_to_dir(target_dir):
         else:
             warnings.append(f"Profilfoto „{stored}“ fehlt in data/uploads und wurde nicht exportiert.")
 
+    # Bereich "Dateien": unveraendert in den Unterordner files/
+    copied_files = 0
+    source_files = os.path.join(upload_folder, FILES_DIR)
+    if os.path.isdir(source_files):
+        for name in sorted(os.listdir(source_files)):
+            if file_area.valid_name(name) and os.path.isfile(os.path.join(source_files, name)):
+                os.makedirs(os.path.join(target_dir, FILES_DIR), exist_ok=True)
+                shutil.copy2(os.path.join(source_files, name), os.path.join(target_dir, FILES_DIR, name))
+                copied_files += 1
+
     counts = {"articles": len(articles), "sections": len(sections), "events": len(events),
-              "users": len(users), "images": copied, "photos": copied_photos}
+              "users": len(users), "images": copied, "photos": copied_photos, "files": copied_files}
     return counts, warnings
 
 
@@ -554,6 +569,7 @@ def _parse_articles(path, images, errors):
                 raise ValueError("Banner ist nur bei veröffentlichten Beiträgen möglich")
             parsed.append({
                 "line": line, "status": status, "author": _text(row, "author"),
+                "slug": _parse_slug(row),
                 "submitted_at": _parse_datetime(row["submitted_at"]) if _text(row, "submitted_at") else None,
                 "published_at": _parse_datetime(row["published_at"]) if _text(row, "published_at") else None,
                 "title": title, "body": body,
@@ -751,6 +767,8 @@ def import_from_dir(source_dir, user):
     events = _parse_events(os.path.join(source_dir, EVENT_FILE), errors) if EVENT_FILE in present else []
     users = _parse_users(os.path.join(source_dir, USER_FILE), images, errors) if USER_FILE in present else []
     _check_authors(articles, users, errors)
+    _check_slugs(articles, errors)
+    new_files = _check_files(source_dir, errors)
     if errors:
         raise CsvImportError(errors)
 
@@ -818,7 +836,7 @@ def import_from_dir(source_dir, user):
                 # Neu angelegt, kein Zustandswechsel: daher nicht ueber
                 # submissions.change_status() (keine Korrespondenz, keine Mail).
                 status=c["status"], submitted_at=c["submitted_at"],
-                published_at=c["published_at"],
+                published_at=c["published_at"], slug=c["slug"],
             ))
 
         new_sections = []
@@ -855,6 +873,13 @@ def import_from_dir(source_dir, user):
                 user_id=user.id,
             ))
 
+        # Bereich "Dateien": neue Dateien unveraendert kopieren
+        os.makedirs(os.path.join(images.upload_folder, FILES_DIR), exist_ok=True)
+        for name in new_files:
+            shutil.copyfile(os.path.join(source_dir, FILES_DIR, name),
+                            os.path.join(images.upload_folder, FILES_DIR, name))
+            images.created.append(f"{FILES_DIR}/{name}")
+
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -870,14 +895,61 @@ def import_from_dir(source_dir, user):
 
     return {"articles": len(articles), "sections": len(sections), "events": len(events),
             "users": new_users, "users_updated": updated_users,
-            "images": sum(1 for n in images.created if not n.startswith("avatars/")),
-            "photos": sum(1 for n in images.created if n.startswith("avatars/"))}
+            "images": sum(1 for n in images.created if not n.startswith(("avatars/", f"{FILES_DIR}/"))),
+            "photos": sum(1 for n in images.created if n.startswith("avatars/")),
+            "files": sum(1 for n in images.created if n.startswith(f"{FILES_DIR}/"))}
 
 
 def _find_user(name):
     """Konto zu einem Nutzernamen oder einer E-Mail-Adresse (Spalte "author")."""
     with db.session.no_autoflush:
         return User.query.filter(db.or_(User.username == name, User.email == name.lower())).first()
+
+
+def _parse_slug(row):
+    slug = _text(row, "slug")
+    if slug and (len(slug) > SLUG_MAX_LENGTH or not SLUG_PATTERN.match(slug)):
+        raise ValueError(f"slug „{slug}“ ist ungültig (nur Kleinbuchstaben, Ziffern und Bindestriche)")
+    return slug
+
+
+def _check_slugs(articles, errors):
+    # Ein Slug darf weder doppelt in der CSV noch schon in der Datenbank stehen.
+    seen = {}
+    for c in articles:
+        slug = c["slug"]
+        if not slug:
+            continue
+        if slug in seen:
+            errors.append(f"{ARTICLE_FILE} Zeile {c['line']}: slug „{slug}“ steht schon in Zeile {seen[slug]}")
+        elif Article.query.filter_by(slug=slug).first():
+            errors.append(f"{ARTICLE_FILE} Zeile {c['line']}: slug „{slug}“ gibt es schon (leer lassen = aus dem Titel erzeugen)")
+        seen.setdefault(slug, c["line"])
+
+
+def _check_files(source_dir, errors):
+    """Dateien aus files/ pruefen. Liefert die Namen, die neu kopiert werden;
+    gleichnamige Dateien mit gleichem Inhalt werden uebersprungen."""
+    folder = os.path.join(source_dir, FILES_DIR)
+    if not os.path.isdir(folder):
+        return []
+    target = os.path.join(_upload_folder(), FILES_DIR)
+    new = []
+    for name in sorted(os.listdir(folder)):
+        src = os.path.join(folder, name)
+        if name.startswith(".") or not os.path.isfile(src):
+            continue
+        if not file_area.valid_name(name):
+            errors.append(f"{FILES_DIR}/{name}: ungültiger Dateiname oder Dateityp")
+            continue
+        existing = os.path.join(target, name)
+        if os.path.exists(existing):
+            with open(src, "rb") as a, open(existing, "rb") as b:
+                if a.read() != b.read():
+                    errors.append(f"{FILES_DIR}/{name}: eine andere Datei mit diesem Namen gibt es schon im Bereich „Dateien“")
+            continue
+        new.append(name)
+    return new
 
 
 def _check_authors(articles, users, errors):
@@ -911,6 +983,8 @@ def format_counts(counts, verb="Importiert"):
     parts.append(f"{counts['images']} Bilder")
     if "photos" in counts:
         parts[-1] += f" und {counts['photos']} Profilfotos"
+    if counts.get("files"):
+        parts.append(f"{counts['files']} Datei{'' if counts['files'] == 1 else 'en'} im Bereich „Dateien“")
     return f"{verb}: " + ", ".join(parts)
 
 

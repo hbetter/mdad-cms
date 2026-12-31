@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“); am 29.12.2026: Kontaktseite `/contact`, `/sitemap.xml` vervollständigt, `/robots.txt` ergänzt, Formulartitel aus ActiveCampaign (A6), Buttons „Spielraum anfragen“ und „Zertifizierung anfragen“ führen zur Kontaktseite, „Bekannt aus“ steht auf der Indexseite vor „Kostenfreies Angebot“ (Slots 5 und 6 getauscht), „Projektpartner“ hinter „Einblicke“ (Slots 8 und 9 getauscht); am 30.12.2026: Texte und Kacheln der Indexseite überarbeitet, Termine dort entfernt; am 31.12.2026: CSV-Export/-Import der Beiträge mit Zustand, Einreichungs- und Veröffentlichungsdatum und Verfasserin (A6). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“); am 29.12.2026: Kontaktseite `/contact`, `/sitemap.xml` vervollständigt, `/robots.txt` ergänzt, Formulartitel aus ActiveCampaign (A6), Buttons „Spielraum anfragen“ und „Zertifizierung anfragen“ führen zur Kontaktseite, „Bekannt aus“ steht auf der Indexseite vor „Kostenfreies Angebot“ (Slots 5 und 6 getauscht), „Projektpartner“ hinter „Einblicke“ (Slots 8 und 9 getauscht); am 30.12.2026: Texte und Kacheln der Indexseite überarbeitet, Termine dort entfernt; am 31.12.2026: CSV-Export/-Import der Beiträge mit Zustand, Einreichungs- und Veröffentlichungsdatum und Verfasserin (A6), danach eigene Seiten für Beiträge (`/stories/<slug>`, Umleitung alter WordPress-Adressen), der Bereich „Dateien“ für PDFs und Bilder im Text (`files.py`) und Spalte `slug` sowie Ordner `files/` im CSV-Transfer (A6). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committe
 | Sektion | `Section` | `sections.csv` |
 | Termin | `Event` | `events.csv` |
 | Profil | `Profile` | – |
-| Artikel aus der Community (Beitrag eines Mitglieds) | `Article` mit `status`, Korrespondenz `ArticleMessage` | `articles.csv` (nur veröffentlichte) |
+| Artikel aus der Community (Beitrag eines Mitglieds) | `Article` mit `status`, Korrespondenz `ArticleMessage` | `articles.csv` (alle Zustände, mit `author`) |
 | Einreichungen | Blueprint `submissions` | – |
 | Administration (früher „Bedienfeld“ bzw. „Dashboard“) | Route `/dashboard` | – |
 
@@ -38,7 +38,7 @@ Die Anmeldung läuft für alle über `/login`; danach landen Admins in der Admin
 
 **Die Navigationsleiste** passt sich an: Gäste sehen rechts auf allen Seiten den Call-to-Action „Kostenlos mitspielen“ (Spiele-Event-Formular; steht in `templates/base.html`). Zum Login führt der Link „Anmelden“ im Footer. „Kontakt“ führt zur Kontaktseite (`/contact`). Unter 1200 px Breite ist das Menü eingeklappt (Menü-Icon), damit Logo, Menüpunkte und Call-to-Action in eine Zeile passen. Angemeldete sehen dort stattdessen das **Nutzermenü**: ihr Profilfoto bzw. ihre Initialen mit einem Aufklappmenü. Der Menüpunkt der gerade geöffneten Seite (Beratung, Akademie samt „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community samt Profil-Detailseiten, Kontakt) ist rot hervorgehoben.
 
-**Sitemap für Suchmaschinen (`/sitemap.xml`):** listet Startseite, Beratung, Akademie, „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community, Kontakt und die sichtbaren Profile. Bei jeder Änderung am Aufbau der Website `sitemap()` (`cms/views.py`) anpassen (siehe B5). `/robots.txt` (`templates/robots.txt`) verweist auf die Sitemap der jeweils aufgerufenen Domain.
+**Sitemap für Suchmaschinen (`/sitemap.xml`):** listet Startseite, Beratung, Akademie, „Begriffe verständlich erklärt“, Erfolgsgeschichten, Community, Kontakt, die Seiten der veröffentlichten Beiträge und die sichtbaren Profile. Bei jeder Änderung am Aufbau der Website `sitemap()` (`cms/views.py`) anpassen (siehe B5). `/robots.txt` (`templates/robots.txt`) verweist auf die Sitemap der jeweils aufgerufenen Domain.
 
 **Kontaktseite (`/contact`, `templates/contact.html`):** Kopfbereich und sechs Sektionen, jede mit Kicker, Text und Button, ohne Titel. Die Texte stammen aus der Vorlage „Kontakte Seite mit CTA V3“.
 
@@ -66,7 +66,7 @@ Das Newsletter-Formular steht in einem Rahmen mit der Klasse `ac-inline`; `ac-fo
 
 Auf dem Handy steht das Nutzermenü als eigener Block im aufgeklappten Hauptmenü.
 
-**Die Administration** hat oben die Reiter Inhalte, Einreichungen (mit roter Zahl der offenen Einreichungen, siehe A7), Nutzer, Einladungen, Portalkonfiguration und Bedienungsanleitung. Unter „Inhalte“ gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Jeder Reiter hat einen eigenen Button zum Hinzufügen; daneben stehen **Export** und **Import**.
+**Die Administration** hat oben die Reiter Inhalte, Dateien (PDFs und Bilder für Beitragstexte, siehe unten), Einreichungen (mit roter Zahl der offenen Einreichungen, siehe A7), Nutzer, Einladungen, Portalkonfiguration und Bedienungsanleitung. Unter „Inhalte“ gibt es drei Reiter: **Beiträge**, **Termine** und **Sektionen**. Jeder Reiter hat einen eigenen Button zum Hinzufügen; daneben stehen **Export** und **Import**.
 
 - Der zuletzt gewählte Reiter wird gemerkt und lässt sich direkt verlinken: `/dashboard#articles`, `#events`, `#sections`.
 - Ein Klick auf eine Kachel öffnet ein Schnellbearbeitungs-Fenster für die Platzierung auf den öffentlichen Seiten (Tickboxen, Reihenfolge, Slot).
@@ -78,7 +78,7 @@ Mitglieder haben keinen Zugang zur Administration; sie erhalten dort die Fehlers
 
 ## A2 Beiträge
 
-Ein Beitrag ist eine Kachel im Raster einer Seite; er kann gleichzeitig auf mehreren Seiten erscheinen und hat optional ein Bild und einen „Weiterlesen“-Text.
+Ein Beitrag ist eine Kachel im Raster einer Seite; er kann gleichzeitig auf mehreren Seiten erscheinen und hat optional ein Bild und einen „Weiterlesen“-Text. Jeder veröffentlichte Beitrag hat außerdem eine eigene Seite `/stories/<slug>` (siehe unten), auch ohne Häkchen „Erfolgsgeschichten“.
 
 **Beitrag anlegen:** Administration → Inhalte → Reiter Beiträge → Hinzufügen. Die Felder:
 
@@ -94,7 +94,15 @@ Ein Beitrag ist eine Kachel im Raster einer Seite; er kann gleichzeitig auf mehr
 | Bild | PNG, JPG, GIF oder WebP, höchstens 16 MB |
 | Bilddarstellung | Automatisch, Füllend (`cover`), Vollständig (`contain`) oder Unscharfer Hintergrund (`blur`) |
 
-**Anreißer mit `##`:** Nur der Text vor `##` steht auf der Kachel; der vollständige Text erscheint nach Klick auf „Weiterlesen“ in einem Fenster. Ohne `##` steht der ganze Text auf der Kachel. Tipp: `##` nach ein bis drei Sätzen setzen.
+**Anreißer mit `##`:** Nur der Text vor `##` steht auf der Kachel; der vollständige Text erscheint auf der Seite des Beitrags (Klick auf die Kachel oder „Weiterlesen“). In der Administration und in den Vorschauen der Mitglieder öffnet sich stattdessen weiter ein Fenster. Ohne `##` steht der ganze Text auf der Kachel. Tipp: `##` nach ein bis drei Sätzen setzen.
+
+**Seite eines Beitrags (`/stories/<slug>`, `story_detail.html`):** Titel (h1), Veröffentlichungsdatum (`published_at`, Ortszeit), Autorenzeile bei Community-Artikeln, Untertitel, Beitragsbild und ganzer Text ohne `##`; Meta-Beschreibung aus dem Untertitel, sonst aus dem Anreißer. Nur für veröffentlichte Beiträge, sonst 404. Der **Slug** (`Article.slug`, eindeutig) entsteht beim Anlegen aus dem Titel (`slugify()`: Kleinbuchstaben, Umlaute als ae/oe/ue/ss, sonst Bindestriche; bei Gleichstand `-2`, `-3` …) und ändert sich danach nicht mehr, auch nicht bei neuem Titel. Vergeben wird er in einem `before_insert`-Listener in `models.py`, egal wo der Beitrag entsteht; der CSV-Import übernimmt einen Slug aus der Datei. Das Bearbeiten-Formular zeigt die Adresse. Beiträge der Admins bekommen beim Anlegen `published_at`.
+
+**Alte WordPress-Adressen:** `/<slug>` und `/<slug>/` leiten per 301 auf `/stories/<slug>` um, `/journal` und `/journal/` auf `/stories`. Umgesetzt im 404-Handler (`legacy_article_redirect`), nicht als Route: Feste Seiten und Methoden-Fehler (z. B. `GET /logout` → 405) bleiben so unberührt; umgeleitet wird nur ein Slug eines veröffentlichten Beitrags, alles andere bleibt 404. Alte PDF-Adressen (`/wp-content/uploads/…`) werden bewusst nicht umgeleitet.
+
+**Bereich „Dateien“ (`files.py`, Administration → Dateien):** PDFs und Bilder für Beitragstexte, abgelegt in `data/uploads/files/`, öffentlich unter `/files/<name>`. Kein Datenbankfeld; die Liste entsteht aus dem Ordner und zeigt, in wie vielen Beitragstexten der Name vorkommt. PDFs behalten ihren (bereinigten) Dateinamen und müssen mit `%PDF` beginnen; Bilder werden auf höchstens 1600 px verkleinert und als WebP gespeichert. Vorhandene Namen werden nicht überschrieben. Erlaubt sind nur Namen aus Buchstaben, Ziffern, `.`, `_`, `-` mit Endung pdf, png, jpg, jpeg, gif oder webp.
+
+**Bilder im Text:** eigene Zeile `[[bild: <dateiname> | <Bildunterschrift>]]` (Bildunterschrift optional). Die Seite des Beitrags und die Lese-Fenster zeigen daraus ein Bild mit Bildunterschrift (Filter `article_body`), Kacheln und Anreißer blenden die Zeile aus (Filter `article_teaser`). Angezeigt werden nur vorhandene Bilder aus „Dateien“; die Bildunterschrift wird maskiert. Für Mitglieder ändert sich nichts: `richtext.clean()` erlaubt weiter kein `<img>`.
 
 **Textformat:** Zeilenumbrüche bleiben erhalten. HTML wie `<strong>`, `<em>` und `<a href="…">` wird dargestellt.
 
@@ -325,6 +333,8 @@ Regeln beim Import:
 - Format: Semikolon als Trenner, UTF-8 mit BOM, Ja/Nein als `1`/`0`, Zeiten als `JJJJ-MM-TT HH:MM` in deutscher Ortszeit.
 - Reihenfolgenummern der Beiträge werden in 10er-Schritten neu vergeben; importierte Beiträge stehen hinter den vorhandenen.
 - Höchstens ein Banner, und nur wenn noch keiner existiert; nur bei veröffentlichten Beiträgen.
+- **Slug:** Spalte `slug` (Adresse `/stories/<slug>`). Leer = aus dem Titel erzeugen. Ein ungültiger, in der Datei doppelter oder schon vorhandener Slug ist ein Fehler; ein Export lässt sich deshalb nicht ein zweites Mal in dieselbe Datenbank einspielen, solange die Beiträge noch da sind.
+- **Dateien:** Der Unterordner `files/` (im ZIP, im hochgeladenen Ordner oder auf der Kommandozeile) wird in den Bereich „Dateien“ kopiert. Gleichnamige Dateien mit gleichem Inhalt werden übersprungen, mit anderem Inhalt sind sie ein Fehler. Der Export legt alle Dateien aus „Dateien“ in `files/`.
 - **Beiträge in jedem Zustand:** Der Export enthält auch Entwürfe, Einreichungen und abgelehnte Artikel, mit den Spalten `status` (`draft`, `submitted`, `rejected`, `published`), `submitted_at`, `published_at` und `author` (Nutzername der Verfasserin). Beim Import gehört ein Beitrag dem Konto aus `author` (vorhanden oder in derselben `users.csv`), sonst der importierenden Admin; ein unbekanntes Konto ist ein Fehler. Leeres `status` bedeutet „veröffentlicht“, ältere Exporte ohne diese Spalten lassen sich also weiter einspielen. Die Korrespondenz wird nicht übertragen; der Import erzeugt keine Korrespondenz-Einträge und verschickt keine E-Mails.
 - HTML im Text wird bereinigt: Nur Fett, Kursiv und Links bleiben; Absätze und Listen werden zu Zeilenumbrüchen.
 - **Nutzer** (`users.csv`, eine Zeile je Konto mit Profil):
@@ -408,10 +418,12 @@ Der Code, den die Website im Betrieb braucht, liegt seit 27.12.2026 im Python-Pa
 | `cms/mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
 | `cms/models.py` | SQLAlchemy-Modelle |
 | `cms/images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit` |
+| `cms/files.py` | Blueprint `files`: Bereich „Dateien“ (`/admin/files…`, `/files/<name>`) und Bildzeilen `[[bild: …]]` im Beitragstext |
 | `cms/csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
 | `cms/lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
 | `cms/manual.py` | wandelt `docs/Bedienungsanleitung.md` (Admins) und `docs/Anleitung-Community.md` (Mitglieder, `MEMBER_MANUAL_FILE`) in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python -m cms.manual` |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
+| `add_article_slug.py` | einmaliges Migrationsskript für die Spalte `article.slug` (siehe B2) |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 | `CLAUDE.md`, `.claude/settings.json` | Anweisungen und Einstellungen für Claude Code, siehe B5 „Arbeiten mit Claude“ |
 
@@ -467,7 +479,7 @@ Acht Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event` g
 | `Profile` | `first_name`, `last_name`, `city` (Pflicht), `display_name`, `organization`, `job_title`, `functions` (JSON-Liste von Schlüsseln), `phone`, `bio`, `website`, `photo_filename`, `email_/phone_/bio_visibility` (`public`/`members`, Standard `members`), `updated_at` | `user_id` unique. Properties `full_name`, `name` (Anzeigename oder voller Name), `function_labels` |
 | `Invitation` | `email`, `token_hash` (SHA-256, unique), `created_at`, `expires_at`, `used_at`, `invited_by_id` | Nur der Hash des Tokens wird gespeichert; der Klartext steht nur in der Mail |
 | `PortalSettings` | `smtp_host`, `smtp_port`, `smtp_security` (`starttls`/`ssl`/…), `smtp_username`, `smtp_password_encrypted`, `mail_from_address`, `mail_from_name`, `password_min_length` (Standard 10), `password_require_lower`, `password_require_upper`, `password_require_digit`, `password_require_special` (je Standard aus) | Genau ein Datensatz (id 1) |
-| `Article` | `status` (`draft`/`submitted`/`rejected`/`published`, Standard `published`), `submitted_at`, `published_at`, `on_index`, `on_consulting`, `on_academy`, `on_stories`, `is_banner`, `title`, `body`, `description` (300), `image_filename`, `image_fit` (`cover`/`contain`/`blur`), `order_number`, `col_size` | Autor über `user_id`. Höchstens ein `is_banner` (in den Views geprüft, nicht per Constraint). 1:n `messages` (cascade delete-orphan, chronologisch). Properties `status_label`, `is_published`, `is_community` (Autor ist kein Admin). Konstanten `STATUS_*`, `STATUS_LABELS` |
+| `Article` | `slug` (200, eindeutig, Pflicht; beim Anlegen aus dem Titel), `status` (`draft`/`submitted`/`rejected`/`published`, Standard `published`), `submitted_at`, `published_at`, `on_index`, `on_consulting`, `on_academy`, `on_stories`, `is_banner`, `title`, `body`, `description` (300), `image_filename`, `image_fit` (`cover`/`contain`/`blur`), `order_number`, `col_size` | Autor über `user_id`. Höchstens ein `is_banner` (in den Views geprüft, nicht per Constraint). 1:n `messages` (cascade delete-orphan, chronologisch). Properties `status_label`, `is_published`, `is_community` (Autor ist kein Admin). Konstanten `STATUS_*`, `STATUS_LABELS`, `SLUG_PATTERN`; `slugify()`, `unique_slug()` |
 | `ArticleMessage` | `article_id`, `sender_id` (nullable), `sender_name`, `kind` (`submitted`/`withdrawn`/`rejected`/`published`/`unpublished`/`edited`), `text` (bereinigtes HTML, optional), `created_at` | Korrespondenz. `sender_name` wird beim Schreiben gespeichert, damit der Eintrag ein gelöschtes Konto überlebt. Property `kind_label` aus `MESSAGE_KIND_LABELS` |
 | `Section` | `on_index`, `on_consulting`, `on_academy`, `kicker`, `title`, `body`, `description`, `image_filename`, `image_position` (`left`/`right`), `slot_index_<seite>`, `slot_position_<seite>` für index, consulting, academy | `None` im Slot = nicht auf dieser Seite platziert |
 | `Event` | `title`, `category`, `all_day`, `subtitle`, `starts_at`, `ends_at`, `location` | Autor über `user_id` |
@@ -478,7 +490,7 @@ Acht Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event` g
 
 ### Schemaänderungen
 
-Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Dasselbe gilt für Datenbanken aus der Zeit vor den Community-Artikeln (Spalten `status`, `submitted_at`, `published_at` in `article`). Einmalige Migrationsskripte werden gelöscht, sobald alle Datenbanken aktuell sind; derzeit gibt es keine. Alternativ eine echte Migration:
+Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Dasselbe gilt für Datenbanken aus der Zeit vor den Community-Artikeln (Spalten `status`, `submitted_at`, `published_at` in `article`). Einmalige Migrationsskripte werden gelöscht, sobald alle Datenbanken aktuell sind. Derzeit gibt es eins: `add_article_slug.py` trägt die Spalte `article.slug` nach, erzeugt Slugs für vorhandene Beiträge und legt den eindeutigen Index an (`docker compose exec web python add_article_slug.py`, mehrfach ausführbar). Alternativ eine echte Migration:
 
 ```bash
 docker compose exec web flask db init
@@ -493,6 +505,9 @@ Jede Route hat genau eine von vier Schutzstufen: öffentlich, `login_required` (
 | Route | Methode | Schutz | Datei / Funktion |
 | --- | --- | --- | --- |
 | `/`, `/consulting`, `/academy`, `/stories`, `/contact` | GET | öffentlich | `views.py` |
+| `/stories/<slug>` | GET | öffentlich (nur veröffentlichte Beiträge) | `views.story_detail` |
+| `/journal`, alte Beitragsadressen `/<slug>/` | GET | öffentlich, 301 | `views.legacy_journal`, 404-Handler `views.legacy_article_redirect` |
+| `/files/<name>` | GET | öffentlich | `files.public_file` |
 | `/lexicon`, `/lexicon/<slug>/preview` | GET | öffentlich | `views.py` |
 | `/imprint`, `/privacy`, `/sitemap.xml`, `/robots.txt`, `/uploads/<pfad>` | GET | öffentlich | `views.py` |
 | `/login` | GET, POST | öffentlich, Limit 10/min, 30/h | `views.login` |
@@ -502,6 +517,7 @@ Jede Route hat genau eine von vier Schutzstufen: öffentlich, `login_required` (
 | `/add-section`, `/edit-section/<id>`, `/delete-section/<id>` | GET/POST | Admin | `views.py` |
 | `/add-event`, `/edit-event/<id>`, `/delete-event/<id>`, `/delete-past-events` | GET/POST | Admin | `views.py` |
 | `/export`, `/import` | GET/POST | Admin | `views.py` |
+| `/admin/files`, `/admin/files/upload`, `/admin/files/delete` | GET/POST | Admin | `files.py` |
 | `/account/profile`, `/account/password` | GET, POST | Login | `members.py` |
 | `/account/photo`, `/account/photo/delete`, `/account/delete` | POST | Login | `members.py` |
 | `/invite/<token>` | GET, POST | öffentlich, Limit 10/min | `members.accept_invitation` |
@@ -587,7 +603,8 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `index.html`, `consulting.html`, `academy.html`, `stories.html` | Öffentliche Seiten mit festen Abschnitten und Slots für Sektionen |
 | `imprint.html`, `privacy.html` | Impressum (Angaben nach § 5 DDG, mit Abschnitt „Bildnachweis“ für die Fotos von Sebastian Höhn) und Datenschutz; fester Text |
 | `contact.html` | Kontaktseite: je Formular eine Sektion, Newsletter-Formular direkt auf der Seite |
-| `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel inkl. „Weiterlesen“-Fenster (Text vor `##`); Makro `article_byline` für „von …“ unter Community-Artikeln |
+| `_articles_list.html`, `_article_tile.html` | Beitragsraster und Kachel (Text vor `##`); öffentlich führen Kachel und „Weiterlesen“ zur Seite des Beitrags (`href`), in Administration und Vorschau öffnet sich ein Fenster; Makro `article_byline` für „von …“ unter Community-Artikeln |
+| `story_detail.html` | Seite eines Beitrags (`/stories/<slug>`) |
 | `_correspondence.html`, `_richtext_toolbar.html` | Korrespondenz eines Artikels; Werkzeugleiste für Textfelder (Skript `static/js/richtext-toolbar.js`) |
 | `_sections_list.html` | Sektionen eines Slots |
 | `twiggy.html` (liegt in `static/img/twiggy/`, nicht in `templates/`) | Twiggy-Animation samt CSS und Skript (Teil A) |
@@ -595,7 +612,7 @@ Alle Seiten erben von `templates/base.html`; die Listen auf den öffentlichen Se
 | `_flashes.html`, `_password_fields.html`, `_profile_form.html` | Gemeinsame Bausteine des Nutzerbereichs; die Passwortfelder zeigen den Hinweis der Richtlinie, das Profilformular teilen sich Profil, Einladung und Admin-Seiten |
 | `dashboard.html`, `add_*/edit_*.html` | Administration und Formulare für Beiträge, Sektionen, Termine; Export-/Import-Fenster |
 | `account/` | `profile.html`, `password.html`, `_nav.html` (Reiter; „Meine Artikel“ und „Anleitung“ nur für Mitglieder), `articles.html` (Liste), `article_edit.html` (Entwurf/abgelehnt: Formular, Einreichen-Fenster, Vorschau), `article_view.html` (eingereicht/veröffentlicht: Lesen, Zurückziehen), `manual.html` (Anleitung) |
-| `admin/` | `users.html`, `user_new.html`, `user_detail.html`, `_password_choice.html` (Startpasswort oder Link per Mail), `invitations.html`, `settings.html` (SMTP und Passwort-Richtlinie), `manual.html` (Bedienungsanleitung in einer zentrierten Spalte `col-lg-9` samt Admin-Leiste, Gestaltung über `.manual` in `custom.css`), `submissions.html` und `submission_review.html` (Einreichungen), `_nav.html` (Inhalte, Einreichungen, Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung); die Nutzerliste sortiert und filtert per Skript im Browser |
+| `admin/` | `users.html`, `user_new.html`, `user_detail.html`, `_password_choice.html` (Startpasswort oder Link per Mail), `invitations.html`, `settings.html` (SMTP und Passwort-Richtlinie), `manual.html` (Bedienungsanleitung in einer zentrierten Spalte `col-lg-9` samt Admin-Leiste, Gestaltung über `.manual` in `custom.css`), `submissions.html` und `submission_review.html` (Einreichungen), `files.html` (Bereich „Dateien“), `_nav.html` (Inhalte, Dateien, Einreichungen, Nutzer, Einladungen, Portalkonfiguration, Bedienungsanleitung); die Nutzerliste sortiert und filtert per Skript im Browser |
 | `auth/` | `invite.html`, `password_reset_request.html`, `password_reset.html` |
 | `community/` | `index.html` (Kacheln), `detail.html`, `_profile_view.html` (Inhalt für Modal und Detailseite; liefert für Admins das Ziel des Bearbeiten-Stifts) |
 | `mail/` | `invitation.txt`, `account_created.txt`, `password_link.txt`, `password_reset.txt`, `article_status.txt` (Zustandswechsel eines Artikels) (reine Textmails) |
@@ -654,7 +671,10 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_admin.py` | Nutzerverwaltung, Fotos und Löschen durch den Admin, Einladungen, Portalkonfiguration (SMTP, Passwort-Richtlinie), Testmail |
 | `test_mailer.py` | SMTP-Versand (STARTTLS, SSL, ohne), Fehlermeldungen, Verschlüsselung des SMTP-Passworts |
 | `test_images.py` | Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
-| `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, HTML-Bereinigung, Kommandozeile |
+| `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, Slugs, Ordner `files/`, HTML-Bereinigung, Kommandozeile |
+| `test_stories.py` | Slugs (Erzeugung, Eindeutigkeit, bleibt bei neuem Titel), Seite eines Beitrags, Kacheln verlinken dorthin, Sitemap, Umleitung alter Adressen, `/journal` |
+| `test_files.py` | Bereich „Dateien“: Zugriff, Hochladen (PDF, Bild → WebP), Fehler, Liste mit Verwendung, Löschen, Auslieferung, Bildzeilen auf Seite, Kachel und im Fenster, Maskieren |
+| `test_add_article_slug.py` | Migrationsskript `add_article_slug.py`: alte Tabelle ohne Slug, zweiter Lauf, aktuelle Datenbank |
 | `test_lexicon.py` | Einlesen von `content/lexicon.md`, Warnungen, Sortierung; die echte Datei muss warnungsfrei sein |
 | `test_view_as.py` | Ansicht als Mitglied: Mitglieder-Seiten sichtbar, Administration gesperrt, Speichern/Einreichen/Löschen abgewiesen, Beenden, Abmelden, nur Admins, nicht für Admins/gesperrte/fehlende Konten, Ende bei Sperre, Knopf nur bei aktiven Mitgliedern |
 | `test_submissions.py` | Artikel aus der Community: `richtext.clean`, Zugriff (nur eigene, keine Entwürfe für Admins), Entwurf, Einreichen, Zurückziehen, Ablehnen, erneut Einreichen, Veröffentlichen (nur mit Seite), Inhaltssperre veröffentlichter Artikel, Zurücknehmen, Korrespondenz, „bearbeitet“-Vermerk, E-Mails, Autorenzeile, öffentliche Seiten nur `published`, Konto löschen, Export, Mitglieder-Anleitung |

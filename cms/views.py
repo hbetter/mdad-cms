@@ -1,4 +1,5 @@
 import os
+import re
 from uuid import uuid4
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -21,6 +22,7 @@ from cms.models import db, User, Article, Section, Event, Profile, STATUS_PUBLIS
 from cms.auth import admin_required
 from cms.extensions import csrf, limiter
 from cms import csv_transfer
+from cms import files
 from cms import images
 from cms import lexicon_data
 from cms import view_as
@@ -137,6 +139,9 @@ os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 # Profilfotos der Mitglieder (members.py), ausgeliefert wie alle Uploads
 # ueber /uploads/avatars/<dateiname>.
 os.makedirs(os.path.join(app.config["UPLOAD_FOLDER"], "avatars"), exist_ok=True)
+# PDFs und Bilder fuer Beitragstexte (Bereich "Dateien", files.py), ausgeliefert
+# ueber /files/<dateiname>.
+os.makedirs(os.path.join(app.config["UPLOAD_FOLDER"], files.SUBFOLDER), exist_ok=True)
 
 db.init_app(app)
 migrate = Migrate(app, db)
@@ -569,6 +574,18 @@ def index():
     )
 
 
+@app.template_filter("article_teaser")
+def article_teaser(text):
+    # Kacheln und Anreisser: Bildzeilen [[bild: ...]] ausblenden (files.py)
+    return files.strip_markers(text)
+
+
+@app.template_filter("article_body")
+def article_body(text):
+    # Detailseite und Lese-Fenster: ganzer Text ohne "##", Bildzeilen als Bild
+    return files.render_markers((text or "").replace("##", ""))
+
+
 @app.route("/stories")
 def stories():
     banner = get_banner_text()
@@ -583,6 +600,20 @@ def stories():
         articles=articles,
         banner=banner,
     )
+
+
+@app.route("/stories/<slug>")
+def story_detail(slug):
+    # Eigene Seite je veroeffentlichtem Beitrag, auch ohne Haekchen
+    # "Erfolgsgeschichten"; Entwuerfe und Einreichungen ergeben 404.
+    article = Article.query.filter_by(slug=slug, status=STATUS_PUBLISHED).first_or_404()
+    return render_template("story_detail.html", article=article, banner=get_banner_text())
+
+
+@app.route("/journal", strict_slashes=False)
+def legacy_journal():
+    # Uebersicht der frueheren WordPress-Seite
+    return redirect(url_for("stories"), code=301)
 
 
 @app.route("/consulting")
@@ -778,6 +809,8 @@ def add_article():
             image_fit=image_fit,
             col_size=col_size,
             updated_at=datetime.now(timezone.utc),
+            # Beitraege der Admins sind sofort veroeffentlicht
+            published_at=datetime.now(timezone.utc),
         )
         db.session.add(new_item)
         db.session.commit()
@@ -1251,8 +1284,11 @@ def export_data():
                 f.write("\n".join(warnings) + "\n")
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
-            for name in sorted(os.listdir(tmp)):
-                zf.write(os.path.join(tmp, name), arcname=name)
+            # Oberste Ebene und der Unterordner files/ (Bereich "Dateien")
+            for root, _dirs, names in os.walk(tmp):
+                for name in sorted(names):
+                    full = os.path.join(root, name)
+                    zf.write(full, arcname=os.path.relpath(full, tmp).replace(os.sep, "/"))
     buffer.seek(0)
     stamp = datetime.now(ZoneInfo("Europe/Berlin")).strftime("%Y-%m-%d")
     return send_file(
@@ -1271,6 +1307,16 @@ def _safe_basename(name):
     if not base or base.startswith("."):
         return None
     return base
+
+
+def _import_target(tmp, name, base):
+    # Dateien aus einem Unterordner "files/" (Bereich "Dateien") behalten
+    # diesen Unterordner; alles andere liegt flach im Importordner.
+    parts = (name or "").replace("\\", "/").split("/")
+    if len(parts) > 1 and parts[-2] == csv_transfer.FILES_DIR:
+        os.makedirs(os.path.join(tmp, csv_transfer.FILES_DIR), exist_ok=True)
+        return os.path.join(tmp, csv_transfer.FILES_DIR, base)
+    return os.path.join(tmp, base)
 
 
 MAX_IMPORT_ERRORS_SHOWN = 20
@@ -1311,14 +1357,14 @@ def import_data():
                                 member_base = _safe_basename(member.filename)
                                 if member.is_dir() or member_base is None:
                                     continue
-                                with zf.open(member) as src, open(os.path.join(tmp, member_base), "wb") as dst:
+                                with zf.open(member) as src, open(_import_target(tmp, member.filename, member_base), "wb") as dst:
                                     dst.write(src.read())
                     except zipfile.BadZipFile:
                         return _import_failed([f"„{base}“ ist keine gültige ZIP-Datei."])
                     finally:
                         os.remove(zip_path)
                 else:
-                    upload.save(os.path.join(tmp, base))
+                    upload.save(_import_target(tmp, upload.filename, base))
 
             try:
                 counts = csv_transfer.import_from_dir(tmp, current_user)
@@ -1440,6 +1486,12 @@ def sitemap():
             "loc": url_for(endpoint, _external=True),
             "lastmod": datetime.utcnow().date().isoformat(),
         })
+    # Beitraege: je eine Detailseite pro veroeffentlichtem Beitrag
+    for article in Article.query.filter_by(status=STATUS_PUBLISHED).order_by(Article.id.asc()):
+        pages.append({
+            "loc": url_for("story_detail", slug=article.slug, _external=True),
+            "lastmod": article.updated_at.date().isoformat(),
+        })
     # Community: je eine Detailseite pro sichtbarem Profil
     for profile in members.visible_profiles_query().all():
         pages.append({
@@ -1467,3 +1519,22 @@ app.register_blueprint(members.bp)
 app.register_blueprint(admin.bp)
 app.register_blueprint(submissions.bp)
 app.register_blueprint(view_as.bp)
+app.register_blueprint(files.bp)
+
+
+
+# Alte Beitragsadressen der WordPress-Seite (/<slug>/) leiten auf die
+# Detailseite um. Bewusst keine Route /<slug>: Sie wuerde z. B. GET /logout
+# (nur POST) abfangen. Stattdessen erst dann pruefen, wenn sonst 404 kaeme,
+# und nur fuer Slugs veroeffentlichter Beitraege; alles andere bleibt 404.
+LEGACY_ARTICLE_PATH = re.compile(r"/([a-z0-9]+(?:-[a-z0-9]+)*)/?")
+
+
+@app.errorhandler(404)
+def legacy_article_redirect(error):
+    match = LEGACY_ARTICLE_PATH.fullmatch(request.path)
+    if request.method in ("GET", "HEAD") and match:
+        article = Article.query.filter_by(slug=match.group(1), status=STATUS_PUBLISHED).first()
+        if article:
+            return redirect(url_for("story_detail", slug=article.slug), code=301)
+    return error

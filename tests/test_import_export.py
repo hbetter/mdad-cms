@@ -144,16 +144,29 @@ def test_reimport_with_banner_is_refused(app, admin_client, content):
     assert count(app, Article) == before == 2  # nichts importiert
 
 
-def test_import_into_existing_data_updates_profiles(app, admin_client, content):
+def test_reimport_with_existing_slugs_is_refused(app, admin_client, content):
     with app.app_context():
         Article.query.update({"is_banner": False})
         db.session.commit()
     zip_data = admin_client.get("/export").data
+    admin_client.post("/import", content_type="multipart/form-data",
+                      data={"files": [(io.BytesIO(zip_data), "export.zip")]})
+    html = admin_client.get("/dashboard").get_data(as_text=True)
+    assert "slug „beitrag-mit-bild“ gibt es schon" in html
+    assert count(app, Article) == 2  # nichts importiert
+
+
+def test_import_into_existing_data_updates_profiles(app, admin_client, content):
+    zip_data = admin_client.get("/export").data
+    # Beitraege vorher entfernen: ihre Slugs gibt es sonst schon (eigener Test)
+    with app.app_context():
+        Article.query.delete()
+        db.session.commit()
     old_photo = uploaded_files(app, "avatars")
     admin_client.post("/import", content_type="multipart/form-data",
                       data={"files": [(io.BytesIO(zip_data), "export.zip")]})
     assert "1 bestehendes Profil aktualisiert" in admin_client.get("/dashboard").get_data(as_text=True)
-    assert count(app, Article) == 4  # beide Beitraege (auch der Entwurf) erneut angelegt
+    assert count(app, Article) == 2  # beide Beitraege (auch der Entwurf) wieder angelegt
     # Bestehendes Konto bleibt, nur das Profil(foto) wird ersetzt
     assert count(app, User) == 2
     assert uploaded_files(app, "avatars") != old_photo
@@ -458,6 +471,120 @@ def test_import_rollback_removes_new_images(app, admin_id, tmp_path, monkeypatch
 
 
 # ---------------------------------------------------------------------------
+# Slug und Bereich "Dateien" (Unterordner files/)
+# ---------------------------------------------------------------------------
+
+PDF = b"%PDF-1.4\n%%EOF\n"
+
+
+def write_file(folder, name, data=PDF):
+    os.makedirs(os.path.join(folder, "files"), exist_ok=True)
+    with open(os.path.join(folder, "files", name), "wb") as f:
+        f.write(data)
+
+
+def test_export_contains_slugs_and_files(app, admin_client, content):
+    write_file(app.config["UPLOAD_FOLDER"], "artikel.pdf")
+    with zipfile.ZipFile(io.BytesIO(admin_client.get("/export").data)) as zf:
+        names = zf.namelist()
+        rows = list(csv.DictReader(io.StringIO(zf.read("articles.csv").decode("utf-8-sig")), delimiter=";"))
+        assert zf.read("files/artikel.pdf") == PDF
+    assert "files/artikel.pdf" in names
+    assert {r["slug"] for r in rows} == {"beitrag-mit-bild", "entwurf-eines-mitglieds"}
+
+
+def test_roundtrip_keeps_slugs_and_files(app, admin_client, content):
+    write_file(app.config["UPLOAD_FOLDER"], "artikel.pdf")
+    zip_data = admin_client.get("/export").data
+    with app.app_context():
+        for model in (Article, Section, Event, Profile):
+            model.query.delete()
+        User.query.filter(User.username != "admin").delete()
+        db.session.commit()
+    os.remove(os.path.join(app.config["UPLOAD_FOLDER"], "files", "artikel.pdf"))
+    admin_client.post("/import", content_type="multipart/form-data",
+                      data={"files": [(io.BytesIO(zip_data), "export.zip")]})
+    html = admin_client.get("/dashboard").get_data(as_text=True)
+    assert "1 Datei im Bereich „Dateien“" in html
+    assert uploaded_files(app, "files") == ["artikel.pdf"]
+    with app.app_context():
+        assert {a.slug for a in Article.query.all()} == {"beitrag-mit-bild", "entwurf-eines-mitglieds"}
+
+
+def test_import_slugs(app, admin_id, tmp_path):
+    write_csv(tmp_path, "articles.csv", ["title", "body", "slug"],
+              [["Neuer Titel", "B", "alter-slug"], ["Ohne Slug", "B", ""]])
+    run_import(app, tmp_path, admin_id)
+    with app.app_context():
+        assert {a.title: a.slug for a in Article.query.all()} == {
+            "Neuer Titel": "alter-slug", "Ohne Slug": "ohne-slug"}
+
+
+@pytest.mark.parametrize("slugs,message", [
+    (["Mit Leerzeichen"], "slug „Mit Leerzeichen“ ist ungültig"),
+    (["doppelt", "doppelt"], "slug „doppelt“ steht schon in Zeile 2"),
+    (["schon-da"], "slug „schon-da“ gibt es schon"),
+])
+def test_import_slug_errors(app, admin_id, tmp_path, slugs, message):
+    create_article(app, admin_id, title="Vorhanden", slug="schon-da")
+    write_csv(tmp_path, "articles.csv", ["title", "body", "slug"], [["T", "B", s] for s in slugs])
+    assert message in import_errors(app, tmp_path, admin_id)
+    assert count(app, Article) == 1
+
+
+def test_import_files(app, admin_id, tmp_path):
+    write_csv(tmp_path, "articles.csv", ["title", "body"], [["T", '<a href="/files/neu.pdf">PDF</a>']])
+    write_file(tmp_path, "neu.pdf")
+    write_file(tmp_path, "gleich.pdf")
+    write_file(app.config["UPLOAD_FOLDER"], "gleich.pdf")  # gleicher Inhalt: uebersprungen
+    with open(os.path.join(tmp_path, "files", ".DS_Store"), "wb") as f:
+        f.write(b"x")
+    counts = run_import(app, tmp_path, admin_id)
+    assert counts["files"] == 1
+    assert uploaded_files(app, "files") == ["gleich.pdf", "neu.pdf"]
+
+
+def test_import_file_errors(app, admin_id, tmp_path):
+    write_csv(tmp_path, "articles.csv", ["title", "body"], [["T", "B"]])
+    write_file(tmp_path, "anders.pdf")
+    write_file(app.config["UPLOAD_FOLDER"], "anders.pdf", b"%PDF-1.4 anderer Inhalt")
+    write_file(tmp_path, "skript.exe", b"x")
+    errors = import_errors(app, tmp_path, admin_id)
+    assert "files/anders.pdf: eine andere Datei mit diesem Namen gibt es schon" in errors
+    assert "files/skript.exe: ungültiger Dateiname oder Dateityp" in errors
+    assert count(app, Article) == 0
+
+
+def test_import_rollback_removes_new_files(app, admin_id, tmp_path, monkeypatch):
+    write_csv(tmp_path, "articles.csv", ["title", "body"], [["T", "B"]])
+    write_file(tmp_path, "a.pdf")
+    write_file(tmp_path, "b.pdf")
+    original = csv_transfer.shutil.copyfile
+
+    def copy_once(src, dst):
+        if dst.endswith("b.pdf"):
+            raise OSError("Platte voll")
+        return original(src, dst)
+
+    monkeypatch.setattr(csv_transfer.shutil, "copyfile", copy_once)
+    with pytest.raises(OSError):
+        run_import(app, tmp_path, admin_id)
+    assert uploaded_files(app, "files") == []
+    assert count(app, Article) == 0
+
+
+def test_folder_upload_keeps_files_subfolder(app, admin_client):
+    buffer = io.StringIO()
+    csv.writer(buffer, delimiter=";").writerows([["title", "body"], ["T", "B"]])
+    admin_client.post("/import", content_type="multipart/form-data", data={"files": [
+        (io.BytesIO(buffer.getvalue().encode("utf-8-sig")), "ordner/articles.csv"),
+        (io.BytesIO(PDF), "ordner/files/artikel.pdf"),
+    ]})
+    assert uploaded_files(app, "files") == ["artikel.pdf"]
+    assert uploaded_files(app) == []  # nicht flach in data/uploads
+
+
+# ---------------------------------------------------------------------------
 # Hilfsfunktionen
 # ---------------------------------------------------------------------------
 
@@ -507,6 +634,8 @@ def test_format_counts():
     assert csv_transfer.format_counts(counts, "Import") == (
         "Import: 1 Beiträge, 2 Sektionen, 3 Termine, 1 neuer Nutzer, "
         "1 bestehendes Profil aktualisiert, 5 Bilder und 0 Profilfotos")
+    counts.update(files=2)
+    assert csv_transfer.format_counts(counts).endswith("5 Bilder und 0 Profilfotos, 2 Dateien im Bereich „Dateien“")
 
 
 # ---------------------------------------------------------------------------

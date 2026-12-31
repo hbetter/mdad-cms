@@ -120,6 +120,8 @@ Der Anwendungscode liegt im Python-Paket `cms/`. Module daraus werden auf der Ko
 - `cms/models.py`: SQLAlchemy-Modelle `User`, `Profile`, `Invitation`, `PortalSettings`, `Article`, `Section`, `Event`.
 - `cms/images.py`: Verarbeitung der Beitragsbilder (Verkleinern ohne Zuschnitt, Logo-Erkennung, Wahl der Darstellung) – genutzt von der Administration und vom CSV-Import.
 - `cms/csv_transfer.py`: CSV-Import und -Export für Beiträge, Termine, Sektionen und Nutzer mit Profil (siehe unten), auch als Kommandozeilenwerkzeug.
+- `cms/files.py`: Bereich „Dateien“ (PDFs und Bilder für Beitragstexte) und die Bildzeilen `[[bild: …]]`.
+- `add_article_slug.py`: einmaliges Migrationsskript, trägt die Spalte `article.slug` in eine bestehende Datenbank nach (`docker compose exec web python add_article_slug.py`, mehrfach ausführbar).
 - `templates/`: Jinja-Templates. `base.html` enthält Navbar, Footer und die zentralen ActiveCampaign-Formular-Modals; `_user_menu.html` das Nutzermenü rechts in der Navbar (Avatar mit Dropdown: Mein Profil, Öffentliche Ansicht, Passwort ändern, Administration für Admins, Abmelden; auf dem Handy als Block im aufgeklappten Menü). Der Button „Kostenlos mitspielen“ erscheint nur für nicht angemeldete Besucher, „Anmelden“ steht im Footer; `_articles_list.html` und `_sections_list.html` sind die wiederverwendeten Listen-Partials.
 - `static/`: `bootstrap.min.css`, `custom.css`, `ac-formulare.css`/`ac-formulare.js` (Styling und Skript der AC-Formulare), Bilder und Favicon. Bilder aus der Administration liegen nicht hier, sondern in `data/uploads`. Bootstrap Icons und die Schrift Open Sans werden aus dem Internet geladen.
 - `docs/`: `Dokumentation.md` (CMS-Dokumentation für Anwender und Entwickler) und `erfolgsgeschichten-backup.md` (Sicherung der Erfolgsgeschichten-Texte).
@@ -138,7 +140,7 @@ Code-Bezeichner sind englisch, sichtbare Inhalte deutsch. Template-Dateinamen, V
 - Profil (`Profile`, 1:1 zum `User`): Vor- und Nachname, Ort (Pflicht), Anzeigename, Organisation, Position, Funktion (Mehrfachauswahl, Optionen in `PROFILE_FUNCTIONS` in `models.py`), Telefon, Bio, Website, Foto sowie die Sichtbarkeit von E-Mail, Telefon und Bio (`public` = alle Besucher, `members` = nur eingeloggte Mitglieder, Standard `members`).
 - Einladung (`Invitation`): E-Mail-Adresse, Hash des Einladungstokens, Ablaufdatum (14 Tage), Zeitpunkt der Annahme.
 - Portalkonfiguration (`PortalSettings`, genau ein Datensatz): SMTP-Zugangsdaten (das Passwort verschlüsselt, abgeleitet vom `SECRET_KEY`) und die Passwort-Richtlinie (`password_min_length`, `password_require_*`).
-- Beitrag (`Article`): Titel, Text, Beschreibung, optional ein Bild, Reihenfolge (`order_number`) und Spaltenbreite (`col_size`). Unabhängige Tickboxen `on_index`, `on_consulting`, `on_academy`, `on_stories` – ein Beitrag kann auf mehreren Seiten erscheinen. `is_banner` markiert höchstens einen Beitrag als Banner.
+- Beitrag (`Article`): Titel, Text, Beschreibung, optional ein Bild, Reihenfolge (`order_number`) und Spaltenbreite (`col_size`). Unabhängige Tickboxen `on_index`, `on_consulting`, `on_academy`, `on_stories` – ein Beitrag kann auf mehreren Seiten erscheinen. `is_banner` markiert höchstens einen Beitrag als Banner. `slug` ist die Adresse der eigenen Seite `/stories/<slug>`; er entsteht beim Anlegen aus dem Titel und bleibt danach fest.
 - Sektion (`Section`): wie ein Beitrag, zusätzlich mit Kicker und Bildposition (links/rechts), aber ohne Banner, Erfolgsgeschichten und Spaltenbreite. Sektionen werden je Seite in nummerierte Plätze („Slots") zwischen den festen Inhalten eingefügt (Indexseite 8, Beratung 5, Akademie 11).
 - Termin (`Event`): Titel, Untertitel, Kategorie, Ort, Start und Ende (mit Uhrzeit oder ganztägig).
 
@@ -155,7 +157,8 @@ Code-Bezeichner sind englisch, sichtbare Inhalte deutsch. Template-Dateinamen, V
 
 - `/` – Indexseite mit Beiträgen, Terminen und Sektionen
 - `/consulting` (Beratung) und `/academy` (Akademie) – Hero, statische Platzhaltersektionen und die jeweils markierten Beiträge und Sektionen
-- `/stories` – Erfolgsgeschichten (Beiträge)
+- `/stories` – Erfolgsgeschichten (Beiträge); Kacheln führen zur Seite des Beitrags `/stories/<slug>` (jeder veröffentlichte Beitrag). Alte WordPress-Adressen `/<slug>/` und `/journal/` leiten dorthin bzw. auf `/stories` um (301).
+- `/files/<name>` – PDFs und Bilder aus dem Bereich „Dateien“ (für Beitragstexte)
 - `/community` – Kacheln aller Mitglieder mit Profilfoto; ein Klick öffnet das Profil als Modal, `/community/<id>` ist die eigene Detailseite. Profile ohne Foto und gesperrte Konten erscheinen nicht.
 - `/contact` – Kontakt mit je einer Sektion pro Formular; das Newsletter-Formular steht direkt auf der Seite
 - `/imprint`, `/privacy` – Impressum, Datenschutz
@@ -173,7 +176,7 @@ Zwei Rollen: **Admin** pflegt die Website (Administration: Inhalte, Nutzer, Einl
 
 ## Administration
 
-Login unter `/login`, danach `/dashboard`. Die Administration hat oben die Reiter Inhalte, Nutzer, Einladungen und Portalkonfiguration. Unter Inhalte gibt es drei Reiter – Beiträge, Termine und Sektionen –, jeweils mit eigenem Button zum Hinzufügen; Export und Import stehen daneben. Der zuletzt gewählte Reiter wird gemerkt und lässt sich auch direkt verlinken (`/dashboard#articles`, `#events`, `#sections`). Ein Klick auf eine Kachel öffnet ein Schnellbearbeitungs-Modal für die Platzierung auf den öffentlichen Seiten.
+Login unter `/login`, danach `/dashboard`. Die Administration hat oben die Reiter Inhalte, Dateien, Einreichungen, Nutzer, Einladungen, Portalkonfiguration und Bedienungsanleitung. Unter Dateien liegen PDFs und Bilder für Beitragstexte (`data/uploads/files/`); ein Bild steht im Text als eigene Zeile `[[bild: name.webp | Bildunterschrift]]`. Unter Inhalte gibt es drei Reiter – Beiträge, Termine und Sektionen –, jeweils mit eigenem Button zum Hinzufügen; Export und Import stehen daneben. Der zuletzt gewählte Reiter wird gemerkt und lässt sich auch direkt verlinken (`/dashboard#articles`, `#events`, `#sections`). Ein Klick auf eine Kachel öffnet ein Schnellbearbeitungs-Modal für die Platzierung auf den öffentlichen Seiten.
 
 Begriffe: Beiträge, Termine und Sektionen entsprechen im Code den Modellen `Article`, `Event` und `Section` und in den CSV-Dateien `articles.csv`, `events.csv` und `sections.csv`. In Code-Kommentaren heißen Beiträge „Beitragkarten“.
 
@@ -189,7 +192,7 @@ Sechs AC-Formulare sind als Bootstrap-Modals in `base.html` eingebunden und von 
 
 Beiträge, Termine, Sektionen und Nutzer mit Profil lassen sich als CSV-Dateien exportieren und wieder importieren, etwa um Inhalte vor einem Neuaufbau der Datenbank zu sichern oder zwischen Entwicklung und Produktion zu übertragen. Die Logik steckt in `cms/csv_transfer.py`.
 
-Ein Export-/Importordner enthält `articles.csv`, `sections.csv`, `events.csv` und `users.csv` sowie alle Bilder und Profilfotos, auf die die Spalten `image_filename` bzw. `photo_filename` verweisen – im selben Ordner. Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8 (mit BOM, damit Excel Umlaute korrekt zeigt). Ja/Nein-Felder als `1`/`0`, Datum und Uhrzeit in deutscher Ortszeit als `JJJJ-MM-TT HH:MM`.
+Ein Export-/Importordner enthält `articles.csv`, `sections.csv`, `events.csv` und `users.csv` sowie alle Bilder und Profilfotos, auf die die Spalten `image_filename` bzw. `photo_filename` verweisen – im selben Ordner. Der Unterordner `files/` enthält den Bereich „Dateien“. Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8 (mit BOM, damit Excel Umlaute korrekt zeigt). Ja/Nein-Felder als `1`/`0`, Datum und Uhrzeit in deutscher Ortszeit als `JJJJ-MM-TT HH:MM`.
 
 In der Administration:
 
@@ -205,13 +208,14 @@ $ docker compose exec web python -m cms.csv_transfer import export-ordner [--use
 
 Regeln beim Import:
 
-- Beiträge, Sektionen und Termine werden immer neu angelegt, bestehende bleiben unverändert. Ein wiederholter Import erzeugt Duplikate. Die Spalte `id` dient nur zur Orientierung und wird ignoriert.
+- Beiträge, Sektionen und Termine werden immer neu angelegt, bestehende bleiben unverändert. Ein wiederholter Import erzeugt bei Sektionen und Terminen Duplikate; bei Beiträgen scheitert er an den schon vorhandenen Slugs. Die Spalte `id` dient nur zur Orientierung und wird ignoriert.
 - Alles oder nichts: Enthält eine Zeile einen Fehler, wird nichts gespeichert; die Fehlermeldungen nennen Datei und Zeile.
 - Pflichtspalten: `title` und `body` bei Beiträgen und Sektionen; `title`, `category`, `starts_at`, `ends_at` und `location` bei Terminen. Alle übrigen Spalten dürfen fehlen. Fehlt eine der drei Dateien, wird sie übersprungen.
 - `category` ist einer der internen Werte `webinar`, `inhouse`, `certification`, `trial`.
 - Reihenfolgenummern von Beiträgen werden in 10er-Schritten neu vergeben (10, 20, 30, …), damit dazwischen Platz für spätere Beiträge bleibt. Die Reihenfolge folgt der `order_number` in der CSV (bei Gleichstand der Zeilenreihenfolge); importierte Beiträge werden hinter die vorhandenen gestellt.
 - Höchstens ein Beitrag darf `is_banner = 1` haben, und nur wenn noch kein Banner existiert; nur bei veröffentlichten Beiträgen.
-- Beiträge: `status` (`draft`, `submitted`, `rejected`, `published`; leer = `published`), `submitted_at` und `published_at` wie im Modell. `author` ist der Nutzername der Verfasserin; das Konto muss existieren oder in derselben `users.csv` stehen. Leer = importierende Person. Der Export enthält Beiträge in jedem Zustand; die Korrespondenz wird nicht übertragen.
+- Beiträge: `status` (`draft`, `submitted`, `rejected`, `published`; leer = `published`), `submitted_at` und `published_at` wie im Modell. `author` ist der Nutzername der Verfasserin; das Konto muss existieren oder in derselben `users.csv` stehen. Leer = importierende Person. Der Export enthält Beiträge in jedem Zustand; die Korrespondenz wird nicht übertragen. `slug`: leer = aus dem Titel erzeugen; ungültige, in der Datei doppelte oder schon vorhandene Slugs sind ein Fehler.
+- Dateien: `files/` wird in den Bereich „Dateien“ kopiert; gleiche Datei unter gleichem Namen wird übersprungen, eine andere Datei unter vorhandenem Namen ist ein Fehler.
 - Sektionen werden über `slot_index_*`/`slot_position_*` in die Slots eingereiht. Sektionen, die schon im selben Slot stehen, bleiben davor.
 - Texte werden bereinigt: Im Inhalt (`body`) werden `<p>`, `<br>`, `<div>`, Überschriften und Listen durch Zeilenumbrüche ersetzt (Listenpunkte als „•“), alle übrigen Tags entfernt. Erhalten bleiben nur Fett (`<strong>`), Kursiv (`<em>`) und Links (`<a href>`). Titel, Untertitel, Kicker, Beschreibung und Ort werden zu reinem Text. Das `##` für den Anreißer steht danach in einer eigenen Zeile.
 - Bilder werden mit neuem Dateinamen nach `data/uploads` übernommen. Bei Beiträgen steuert die Spalte `image_fit` (`auto` bzw. leer, `cover`, `contain`, `blur`) die Darstellung wie im Formular; Bei Sektionen schneidet die optionale Spalte `image_orientation` (`landscape` oder `portrait`) das Bild wie beim Upload in der Administration zu; leer lassen, um es unverändert zu übernehmen (so beim Export). Bei Beiträgen wird `image_orientation` ignoriert.

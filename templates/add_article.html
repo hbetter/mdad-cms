@@ -63,9 +63,11 @@
                         <div id="body-help" class="form-text">
                             Mit <code>##</code> trennst du den Anreißer vom restlichen Text:
                             Nur der Text <strong>vor</strong> <code>##</code> erscheint auf der Kachel,
-                            der vollständige Text im Fenster nach Klick auf „Weiterlesen“.
+                            der vollständige Text auf der eigenen Seite des Beitrags („Weiterlesen“).
                             Ohne <code>##</code> steht der ganze Text auf der Kachel.
                             Tipp: <code>##</code> nach ein bis drei Sätzen setzen.
+                            Ein Bild aus dem Bereich <a href="{{ url_for('files.manage') }}">Dateien</a> zeigst du mit einer eigenen Zeile
+                            <code>[[bild: dateiname.webp | Bildunterschrift]]</code> (nur auf der Seite des Beitrags).
                         </div>
                     </div>
 

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "_article_tile.html" import article_byline %}
+{# Detailseite eines veroeffentlichten Beitrags (/stories/<slug>): ganzer Text
+   ohne "##", Bildzeilen [[bild: ...]] als Bild (files.py). #}
+{% set teaser = article.body.split('##', 1)[0]|article_teaser|striptags %}
+{% block title %}{{ article.title }} – Mensch denk an Dich{% endblock %}
+{% block meta_description %}{{ (article.description or teaser)|replace("\n", " ")|truncate(155, False, "…", 0) }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+<div class="row justify-content-center">
+<article class="col-lg-8">
+    <p class="mb-3"><a href="{{ url_for('stories') }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Alle Beiträge</a></p>
+    <h1 class="display-6 mb-2">{{ article.title }}</h1>
+    {% if article.published_at %}
+    <p class="small text-secondary mb-1">{{ article.published_at|datetimeformat("%d.%m.%Y") }}</p>
+    {% endif %}
+    {{ article_byline(article) }}
+    {% if article.description %}
+    <p class="lead text-secondary">{{ article.description }}</p>
+    {% endif %}
+    {% if article.image_filename %}
+    <img src="{{ url_for('uploaded_file', filename=article.image_filename) }}" class="img-fluid rounded my-3" alt="">
+    {% endif %}
+    <div class="preserve-lines">{{ article.body|article_body|safe }}</div>
+</article>
+</div>
+</div>
+{% endblock %}
