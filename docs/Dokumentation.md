@@ -166,6 +166,8 @@ Verkleinert wird mit `ffmpeg -n -i ORIGINAL.mp4 -vf scale=1280:-2 -c:v libx264 -
 
 **Kopfbereich der Beratungsseite:** Links stehen Einleitung und die beiden Einstiegskacheln, rechts ein Foto einer Spielrunde im Freien (`static/img/beratung-spielrunde.webp`, 4:3, 1280 × 960 px, aus `beratung_nachhaltig_wirkt.png`). Es ersetzt seit dem 31.12.2026 die Aquarell-Illustration `static/img/spielrunde.webp`; die Datei ist gelöscht.
 
+**„Wirksamer Hebel durch Spielen“ (Beratungsseite, Sprungmarke `#hebel-durch-spiel`):** Tabelle mit fünf Zeilen und den Spalten „Herausforderung“, „Wirkung des Spiels“ und „Ergebnis“. Unter 768 px Breite wird jede Zeile zur Kachel; die Spaltennamen kommen dann aus `data-label` der Zellen.
+
 **Reihenfolge des unteren Teils der Beratungsseite:** Nach „Für Personal- und Gesundheits-Verantwortliche“ (Slot 4 danach) folgen „Referenzen – Das erzählen unsere Kunden“ (Sprungmarke `#referenzen`, vier Zitate; bis 31.12.2026 auf der Indexseite; Slot 5 danach) und die Sektion „Kostenfreie Angebote“ ohne Kicker und Titel mit dem Satz „Lass uns über dein Vorhaben sprechen und nutze eines unserer kostenfreien Angebote:“ und den Buttons „Beratungsgespräch“, „Kostenlos mitspielen“ und „Newsletter“ (Slot 6 danach), dann „Einblicke“.
 
 **Entfernte feste Abschnitte** werden samt nur dort genutztem CSS gelöscht, nicht archiviert. Die frühere Archivseite `/archive` gibt es nicht mehr. Beim Entfernen: Slots der Seite neu durchnummerieren, `PAGE_SLOT_COUNT` in `views.py` verringern und den Menüeintrag in `base.html` entfernen.

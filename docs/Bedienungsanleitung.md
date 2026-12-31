@@ -256,7 +256,7 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | Fester Abschnitt | danach |
 | --- | --- |
 | Kopfbereich | Slot 1 |
-| Wirksamer Hebel durch Spiel | Slot 2 |
+| Wirksamer Hebel durch Spielen | Slot 2 |
 | Für Geschäftsführung und Führungskräfte | Slot 3 |
 | Für Personal- und Gesundheitsverantwortliche | Slot 4 |
 | Referenzen – Das erzählen unsere Kunden | Slot 5 |

@@ -511,6 +511,14 @@ def test_index_shows_partners_after_insights(app, client, admin_id):
     assert positions == sorted(positions)
 
 
+def test_consulting_table_shows_effect_before_result(client):
+    html = client.get("/consulting").get_data(as_text=True)
+    table = html[html.index('<table class="table schmerz-table'):html.index("</table>")]
+    assert re.findall(r"<th>(.*?)</th>", table) == [
+        "Herausforderung", "Wirkung des Spiels", "Ergebnis"]
+    assert re.findall(r'data-label="(.*?)"', table) == ["Wirkung des Spiels", "Ergebnis"] * 5
+
+
 def test_references_on_consulting_page(app, client, admin_id):
     # "Referenzen" steht auf der Beratungs-, nicht mehr auf der Indexseite:
     # Slot 4 davor, 5 dahinter, 6 hinter den kostenfreien Angeboten
