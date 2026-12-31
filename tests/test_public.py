@@ -200,10 +200,11 @@ def test_academy_sections_in_order(client):
 
 
 def test_summary_is_not_a_heading(client):
-    # Der Satz ist ein normaler Absatz und zaehlt nicht zur Kapitelstruktur. Er
-    # steht unter der Tabelle der Beratungsseite, nicht mehr auf der Indexseite.
+    # Der Satz ist so gross wie die h2 "Lass uns über dein Vorhaben sprechen",
+    # zaehlt aber nicht zur Kapitelstruktur. Er steht unter der Tabelle der
+    # Beratungsseite, nicht mehr auf der Indexseite.
     consulting = client.get("/consulting").get_data(as_text=True)
-    summary = '<p class="mb-0">Wir spielen nicht, um'
+    summary = '<p class="h4 mb-0">Wir spielen nicht, um'
     assert consulting.count(summary) == 1
     assert consulting.index("</table>") < consulting.index(summary) < consulting.index('id="kraft-des-spielens"')
     assert "Wir spielen nicht" not in client.get("/").get_data(as_text=True)
@@ -228,13 +229,14 @@ def test_consulting_chapters_match_page(client):
 
 
 def test_consulting_body_text_has_same_size(client):
-    # Wie auf der Akademieseite: Nur der Einleitungssatz ist groesser (fs-4),
-    # klein sind nur die Funktionen unter den Zitaten. Zwischenueberschriften
-    # gibt es nur als Titel der drei Gesundheits-Kacheln.
+    # Wie auf der Akademieseite: Nur der Einleitungssatz (fs-4) und der Satz
+    # unter der Tabelle (h4) sind groesser, klein sind nur die Funktionen
+    # unter den Zitaten. Zwischenueberschriften gibt es nur als Titel der drei
+    # Gesundheits-Kacheln.
     html = client.get("/consulting").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
     sized = re.findall(r'<p class="([^"]*\b(?:fs-\d|h\d|small)\b[^"]*)"', main)
-    assert sized == ["fs-4 mb-4"] + ["small text-muted"] * 4
+    assert sized == ["fs-4 mb-4", "h4 mb-0"] + ["small text-muted"] * 4
     assert re.findall(r"<h3[^>]*>(.*?)</h3>", main) == [
         "Mentale Gesundheit", "Resiliente Führung", "Engagierte Teams"]
 
