@@ -151,11 +151,11 @@ def test_academy_buttons_lead_to_contact_sections(client):
     main = academy_main(client)
     contact = client.get("/contact").get_data(as_text=True)
     buttons = {
-        "Mehr zur Zertifizierung": "zertifizierung",
-        "Gehe zur Inhouse Qualifizierung": "inhouse-zertifizierung",
-        "Gehe zu den Qualifizierungsterminen": "zertifizierung",
-        "Mehr zur Inhouse Qualifizierung": "inhouse-zertifizierung",
-        "Mehr zu den offenen Qualifizierungen": "zertifizierung",
+        "Mehr zur Zertifizierung": "qualifizierung",
+        "Gehe zur Inhouse Qualifizierung": "inhouse-qualifizierung",
+        "Gehe zu den Qualifizierungsterminen": "qualifizierung",
+        "Mehr zur Inhouse Qualifizierung": "inhouse-qualifizierung",
+        "Mehr zu den offenen Qualifizierungen": "qualifizierung",
     }
     for label, anchor in buttons.items():
         end = main.index(f">{label}</a>")
@@ -169,12 +169,16 @@ def test_academy_buttons_lead_to_contact_sections(client):
 def test_academy_sections_in_order(client):
     main = academy_main(client)
     kickers = ["Akademie", "Dein Booster im Veränderungsprozess",
-               "Feedback von zertifizierten Spiele Coaches", "Zertifizierung",
-               "Deine Trainerin"]
+               "Feedback von zertifizierten Spiele Coaches",
+               "Qualifizierung zum Spiele Coach", "Deine Trainerin"]
     positions = [main.index(f'<p class="kicker mb-2">{kicker}</p>') for kicker in kickers]
     assert positions == sorted(positions)
     assert main.count('class="kicker') == len(kickers)
     assert "Die 2-tägige Qualifizierung beinhaltet:" in main
+    # Das Aufklappmenue uebernimmt die Kicker (academy_chapters in base.html)
+    html = client.get("/academy").get_data(as_text=True)
+    for anchor, kicker in zip(("booster", "stimmen", "qualifizierung", "trainerin"), kickers[1:]):
+        assert f'href="/academy#{anchor}">{kicker}</a>' in html
     for removed in ("Aus der Sackgasse ins Handeln kommen", "learning-path", "TODO"):
         assert removed not in main
 
@@ -294,7 +298,7 @@ def test_twiggy_animation_on_academy(app, client):
     """Animation in der Zertifizierung; alle Dateien aus static/img/twiggy/."""
     academy = client.get("/academy").get_data(as_text=True)
     main = academy_main(client)
-    section = main[main.index('id="zertifizierung"'):main.index('id="trainerin"')]
+    section = main[main.index('id="qualifizierung"'):main.index('id="trainerin"')]
     assert 'class="mdad-twiggy"' in section
     assert section.count('class="tw-t"') == 7
     # Titel steht ueber der Buehne und bleibt stehen; Schluss auf der Buehne,
@@ -549,17 +553,17 @@ def test_offer_buttons_lead_to_contact_sections(client):
     assert consulting.count(spielraum.format(" btn-lg")) == 2
     # Spiele Coach: Angebotskachel "Zertifizierung", "Einblicke" "Qualifizierung"
     offers, insights = index.split("Spielend vorankommen")
-    coach = 'href="/contact#zertifizierung" class="btn btn-maroon">{} anfragen</a>'
+    coach = 'href="/contact#qualifizierung" class="btn btn-maroon">{} anfragen</a>'
     assert offers.count(coach.format("Zertifizierung")) == 1
     assert insights.count(coach.format("Qualifizierung")) == 1
-    assert index.count('href="/contact#zertifizierung"') == 2
+    assert index.count('href="/contact#qualifizierung"') == 2
     for path in ("/consulting", "/academy"):
         assert f'href="{path}" class="btn btn-maroon">Mehr erfahren</a>' in index
     for page in (index, consulting):
         assert "Probespielraum anfragen" not in page
         assert "Weitere Informationen" not in page
     # Die Sprungziele gibt es auf der Kontaktseite genau einmal
-    for anchor in ("spielraum", "zertifizierung"):
+    for anchor in ("spielraum", "qualifizierung"):
         assert contact.count(f'id="{anchor}"') == 1
 
 

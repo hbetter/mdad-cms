@@ -269,7 +269,7 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | Kopfbereich „Werde Spiele Coach“ | Slot 1 |
 | Dein Booster im Veränderungsprozess | Slot 2 |
 | Feedback von zertifizierten Spiele Coaches | Slot 3 |
-| Zertifizierung | Slot 4 |
+| Qualifizierung zum Spiele Coach | Slot 4 |
 | Deine Trainerin | Slot 5 |
 
 > Werden feste Abschnitte einer Seite umgebaut, können sich diese Nummern verschieben. Bereits eingeschobene Sektionen stehen dann eventuell an einer anderen Stelle. Nach einem Umbau bitte die eigenen Sektionen auf der Website kontrollieren.

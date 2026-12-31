@@ -79,7 +79,7 @@
             <div class="col-lg-6">
               <p class="mb-3">Als {{ m.lexicon_link("spiele-coach", "Spiele Coach") }} integrierst du das {{ m.lexicon_link("evidenzbasiert", "evidenzbasierte") }} {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} flexibel in deine Angebote und bringst damit jedes Vorhaben spielend voran.</p>
               <p class="mb-3">MENSCH DENK AN DICH® gewann 2026 den NewWork Business Award in der Kategorie Leadership und Training. Und gehört damit in eine Reihe von Innovationen, die für Vielfalt, Kreativität und Exzellenz stehen.</p>
-              <p class="fw-semibold mb-2">Als Spiele Coach</p>
+              <p class="fw-semibold mb-2">Als zertifizierter Spiele Coach</p>
               <ul class="icon-list mb-4">
                 <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>verwandelst du Spielfreude in Veränderungskraft</span></li>
                 <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>aktivierst brachliegendes Innovationspotenzial</span></li>
@@ -87,7 +87,7 @@
                 <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>gestaltest den Wandel mit mehr Leichtigkeit</span></li>
                 <li class="mb-1"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>stärkst du die {{ m.lexicon_link("organisationale-resilienz", "Widerstandsfähigkeit ganzer Unternehmen") }}</span></li>
               </ul>
-              <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon">Mehr zur Zertifizierung</a>
+              <a href="{{ url_for('contact') }}#qualifizierung" class="btn btn-maroon">Mehr zur Zertifizierung</a>
             </div>
             <div class="col-lg-6 d-flex justify-content-center align-items-center">
               <figure class="content-figure mb-0">
@@ -134,7 +134,7 @@
               </figure>
               <h3 class="h5 mb-2">Du verantwortest den Wandel im eigenen Haus</h3>
               <p class="mb-3">Du bist es leid, in ergebnislosen Besprechungen zu sitzen, nichts geht wirklich voran. Die Führungskräfte ducken sich weg, der {{ m.lexicon_link("change-management", "Change Prozess") }} ist schon lange ins Stocken geraten. <span class="text-nowrap">Play2change©</span> wirkt wie ein Booster im Veränderungsprozess und deine zertifizierten Spiele Coaches reagieren flexibel auf jede neue Herausforderung.</p>
-              <a href="{{ url_for('contact') }}#inhouse-zertifizierung" class="btn btn-maroon me-auto">Gehe zur Inhouse Qualifizierung</a>
+              <a href="{{ url_for('contact') }}#inhouse-qualifizierung" class="btn btn-maroon me-auto">Gehe zur Inhouse Qualifizierung</a>
               {{ quote("Wir haben 2017 mehr als 10 Spiele Coaches qualifiziert, um unsere Unternehmenskultur zu stärken. Das Spiel wurde in allen Teams eingesetzt und hat jeden Einzelnen darin gestärkt, die eigenen Ressourcen und gemeinsame Ansatzpunkte zu finden, und das auch zu tun.", "Sylke Hölscher", "Geschäftsführerin", nested=True) }}
             </div>
             <div class="card-sm entry-card">
@@ -145,7 +145,7 @@
               </figure>
               <h3 class="h5 mb-2">Du begleitest deine Kunden im Veränderungsprozess</h3>
               <p class="mb-3">Deine Kunden haben keine Zeit für Analysen und großangelegte Kommunikationskampagnen. Notwendige Veränderungen stehen an, doch wegweisende Entscheidungen fehlen. Mit <span class="text-nowrap">play2change©</span> bringst du die Methode mit, die dich von anderen abhebt und deinen Kunden wirklich voranbringt.</p>
-              <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon me-auto">Gehe zu den Qualifizierungsterminen</a>
+              <a href="{{ url_for('contact') }}#qualifizierung" class="btn btn-maroon me-auto">Gehe zu den Qualifizierungsterminen</a>
               {{ quote("Ich arbeite schon seit 2019 mit MENSCH DENK AN DICH® und bin richtig begeistert, es ist meine Geheimwaffe für Spezialsituationen. Wenn wenig Zeit ist und die üblichen Formate nicht den gewünschten Erfolg bringen, macht das Spiel einen Unterschied zu herkömmlichen Formaten.", "Dr. Sigrun Fritz", "BGM Beraterin", nested=True) }}
             </div>
           </div>
@@ -154,7 +154,7 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- STIMMEN AUS DER ZERTIFIZIERUNG: drei Zitate, ohne Ueberschrift; der
+  <!-- FEEDBACK VON SPIELE COACHES: drei Zitate, ohne Ueberschrift; der
        Satz zur Community steht unter den Zitaten. -->
   {% call m.section_card("Feedback von zertifizierten Spiele Coaches", id="stimmen") %}
           <div class="row row-cols-1 row-cols-lg-3 g-3 mt-3">
@@ -174,12 +174,12 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- ZERTIFIZIERUNG: Inhalte, daneben die Twiggy-Animation,
+  <!-- QUALIFIZIERUNG: Inhalte, daneben die Twiggy-Animation,
        darunter die Buttons zu den beiden Sektionen der Kontaktseite. -->
-  {% call m.section_card("Zertifizierung", "Profitiere von der Magie des Spielens", heading_class='display-6 mb-3', id="zertifizierung") %}
+  {% call m.section_card("Qualifizierung zum Spiele Coach", "Profitiere von der Magie des Spielens", heading_class='display-6 mb-3', id="qualifizierung") %}
           <div class="row g-4 g-lg-5 align-items-center mb-4">
             <div class="col-xl-6">
-              <p class="mb-4">Ob du den Wandel in deinem Unternehmen verantwortest oder Veränderungen bei deinen Kunden begleitest, als zertifizierter Spiele Coach <strong>erweiterst du deine Handlungskompetenz, steigerst deine Wirksamkeit und positionierst dich als gefragter Experte für transformationale Prozesse.</strong></p>
+              <p class="mb-4">Ob du den Wandel in deinem Unternehmen verantwortest oder Veränderungen bei deinen Kunden begleitest, als zertifizierter Spiele Coach erweiterst du deine Handlungskompetenz, steigerst deine Wirksamkeit und positionierst dich als gefragter Experte für transformationale Prozesse.</p>
               <p class="fw-semibold mb-3">Die 2-tägige Qualifizierung beinhaltet:</p>
               <ul class="icon-list mb-4">
                 <li><i class="bi bi-stars" aria-hidden="true"></i><span>eine Lernumgebung, die die Magie des Spielens entfaltet und dich begeistern wird,</span></li>
@@ -194,8 +194,8 @@
             </div>
           </div>
           <div class="d-flex flex-wrap gap-3">
-            <a href="{{ url_for('contact') }}#inhouse-zertifizierung" class="btn btn-maroon btn-lg">Mehr zur Inhouse Qualifizierung</a>
-            <a href="{{ url_for('contact') }}#zertifizierung" class="btn btn-maroon btn-lg">Mehr zu den offenen Qualifizierungen</a>
+            <a href="{{ url_for('contact') }}#inhouse-qualifizierung" class="btn btn-maroon btn-lg">Mehr zur Inhouse Qualifizierung</a>
+            <a href="{{ url_for('contact') }}#qualifizierung" class="btn btn-maroon btn-lg">Mehr zu den offenen Qualifizierungen</a>
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[4] %}
