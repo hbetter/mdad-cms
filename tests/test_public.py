@@ -152,10 +152,10 @@ def test_academy_buttons_lead_to_contact_sections(client):
     contact = client.get("/contact").get_data(as_text=True)
     buttons = {
         "Mehr zur Zertifizierung": "zertifizierung",
-        "Gehe zur Inhouse Zertifizierung": "inhouse-zertifizierung",
-        "Gehe zu den Zertifizierungsterminen": "zertifizierung",
-        "Mehr zur Inhouse Zertifizierung": "inhouse-zertifizierung",
-        "Mehr zu den offenen Zertifizierungen": "zertifizierung",
+        "Gehe zur Inhouse Qualifizierung": "inhouse-zertifizierung",
+        "Gehe zu den Qualifizierungsterminen": "zertifizierung",
+        "Mehr zur Inhouse Qualifizierung": "inhouse-zertifizierung",
+        "Mehr zu den offenen Qualifizierungen": "zertifizierung",
     }
     for label, anchor in buttons.items():
         end = main.index(f">{label}</a>")
@@ -471,8 +471,8 @@ def test_contact_page_shows_title_and_is_linked(client):
 def test_contact_page_sections_open_their_forms(client):
     html = client.get("/contact").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
-    kickers = ["Persönliches Beratungsgespräch", "Spiele Coach Zertifizierung",
-               "Dein Anliegen. Dein Spielraum.", "Inhouse Zertifizierung",
+    kickers = ["Persönliches Beratungsgespräch", "Spiele Coach Qualifizierung",
+               "Dein Anliegen. Dein Spielraum.", "Inhouse Qualifizierung",
                "Wirkung durch Spielen", "Playletter"]
     positions = [main.index(f'<p class="kicker mb-2">{kicker}</p>') for kicker in kickers]
     assert positions == sorted(positions)
