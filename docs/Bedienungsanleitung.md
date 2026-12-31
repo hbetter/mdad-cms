@@ -238,7 +238,7 @@ Eine Sektion ist ein breiter Abschnitt mit Kicker, Überschrift, Text und option
 
 Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Abschnitten gibt es nummerierte Plätze – die **Slots**. Slot 1 liegt direkt nach dem ersten festen Abschnitt, Slot 2 nach dem zweiten und so weiter.
 
-**Startseite (Indexseite)** – 9 Slots:
+**Startseite (Indexseite)** – 8 Slots:
 
 | Fester Abschnitt | danach |
 | --- | --- |
@@ -248,11 +248,10 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | Faktencheck | Slot 4 |
 | Bekannt aus | Slot 5 |
 | Kostenfreie Angebote – Der erste Spielzug gehört dir | Slot 6 |
-| Referenzen – Das erzählen unsere Kunden | Slot 7 |
-| Einblicke | Slot 8 |
-| Projektpartner | Slot 9 |
+| Einblicke | Slot 7 |
+| Projektpartner | Slot 8 |
 
-**Beratung** – 5 Slots:
+**Beratung** – 6 Slots:
 
 | Fester Abschnitt | danach |
 | --- | --- |
@@ -260,7 +259,8 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | Wirksamer Hebel durch Spiel | Slot 2 |
 | Für Geschäftsführung und Führungskräfte | Slot 3 |
 | Für Personal- und Gesundheitsverantwortliche | Slot 4 |
-| Kostenfreie Angebote | Slot 5 |
+| Referenzen – Das erzählen unsere Kunden | Slot 5 |
+| Kostenfreie Angebote | Slot 6 |
 
 **Akademie** – 5 Slots:
 

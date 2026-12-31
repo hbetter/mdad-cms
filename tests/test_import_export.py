@@ -307,7 +307,7 @@ def test_import_sections_with_slots_and_images(app, admin_id, tmp_path):
     (["", "Text", "", "", "", ""], "title und body"),
     (["T", "Text", "schief", "", "", ""], "image_orientation „schief“"),
     (["T", "Text", "", "mitte", "", ""], "image_position „mitte“"),
-    (["T", "Text", "", "", "1", "99"], "slot_index_index muss zwischen 1 und 9"),
+    (["T", "Text", "", "", "1", "99"], "slot_index_index muss zwischen 1 und 8"),
 ])
 def test_section_row_errors(app, admin_id, tmp_path, values, message):
     write_csv(tmp_path, "sections.csv",

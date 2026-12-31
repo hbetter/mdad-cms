@@ -101,7 +101,7 @@ def test_index_offer_tiles_and_facts(client):
     start = main[main.index("Spielend durchstarten</p>"):main.index("Faktencheck</p>")]
     assert re.findall(r'<img src="/static/([^"?]+)', start) == [
         "img/verantwortung-wandel.webp", "img/zertifizierter-coach.webp"]
-    free = main[main.index("Kostenfreie Angebote</p>"):main.index("Referenzen</p>")]
+    free = main[main.index("Kostenfreie Angebote</p>"):main.index("Einblicke</p>")]
     assert re.findall(r'<img src="/static/([^"?]+)', free) == [
         "img/verstehen.webp", "img/erleben.webp", "img/playletter.webp"]
     for caption, modal, button in (("Verstehen", "bookingModal", "Gespräch buchen"),
@@ -493,22 +493,39 @@ def test_index_shows_press_logos_before_free_offer(app, client, admin_id):
     main = html[html.index("<main"):html.index("</main>")]
     markers = ["Faktencheck</p>", "Sektion in Slot 4", "Bekannt aus</p>",
                "Sektion in Slot 5", "Kostenfreie Angebote</p>", "Sektion in Slot 6",
-               "Referenzen</p>", "Sektion in Slot 7"]
+               "Einblicke</p>", "Sektion in Slot 7"]
     positions = [main.index(marker) for marker in markers]
     assert positions == sorted(positions)
 
 
 def test_index_shows_partners_after_insights(app, client, admin_id):
-    # Slot 8 hinter "Einblicke", 9 hinter "Projektpartner"
-    for slot in range(7, 10):
+    # Slot 7 hinter "Einblicke", 8 hinter "Projektpartner"
+    for slot in range(6, 9):
         create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_index=True,
                        slot_index_index=slot, slot_position_index=1)
     html = client.get("/").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
-    markers = ["Referenzen</p>", "Sektion in Slot 7", "Einblicke</p>", "Sektion in Slot 8",
-               "Projektpartner</p>", "Sektion in Slot 9"]
+    markers = ["Kostenfreie Angebote</p>", "Sektion in Slot 6", "Einblicke</p>", "Sektion in Slot 7",
+               "Projektpartner</p>", "Sektion in Slot 8"]
     positions = [main.index(marker) for marker in markers]
     assert positions == sorted(positions)
+
+
+def test_references_on_consulting_page(app, client, admin_id):
+    # "Referenzen" steht auf der Beratungs-, nicht mehr auf der Indexseite:
+    # Slot 4 davor, 5 dahinter, 6 hinter den kostenfreien Angeboten
+    for slot in range(4, 7):
+        create_section(app, admin_id, title=f"Sektion in Slot {slot}", on_consulting=True,
+                       slot_index_consulting=slot, slot_position_consulting=1)
+    html = client.get("/consulting").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    markers = ['id="personal-und-gesundheit"', "Sektion in Slot 4", 'id="referenzen"',
+               "Das erzählen unsere Kunden", "Sektion in Slot 5",
+               'id="kostenfreie-angebote"', "Sektion in Slot 6"]
+    positions = [main.index(marker) for marker in markers]
+    assert positions == sorted(positions)
+    assert 'href="/consulting#referenzen"' in html
+    assert "Das erzählen unsere Kunden" not in client.get("/").get_data(as_text=True)
 
 
 def test_offer_buttons_lead_to_contact_sections(client):

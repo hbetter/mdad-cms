@@ -117,8 +117,8 @@ Sektionen gibt es nur auf drei Seiten:
 
 | Seite | Anzahl Slots |
 | --- | --- |
-| Indexseite (`/`) | 9 |
-| Beratung (`/consulting`) | 5 |
+| Indexseite (`/`) | 8 |
+| Beratung (`/consulting`) | 6 |
 | Akademie (`/academy`) | 5 |
 
 **Nummerierung:** Die Slots einer Seite sind immer von oben nach unten durchnummeriert (Slot 1 hinter dem Kopfbereich usw.). Wird eine feste Sektion verschoben, eingefügt oder entfernt, werden die Slots der Seite neu nummeriert und `PAGE_SLOT_COUNT` in `views.py` angepasst; bereits platzierte Datenbank-Sektionen werden dabei bewusst nicht mitgeführt und müssen gegebenenfalls neu platziert werden.
@@ -136,7 +136,7 @@ In der Administration zeigt jede Sektionskachel, wo sie steht, z. B. „Indexsei
 
 Anders als Beiträge haben Sektionen kein Banner, keine Erfolgsgeschichten-Seite und keine Spaltenbreite.
 
-**Reihenfolge der Indexseite:** Kopfbereich (Slot 1 danach), „Auszeichnungen“ (2), „Spielend durchstarten – Mach spielerische Veränderung zu deinem Erfolg“ (3), „Faktencheck“ (4), „Bekannt aus“ (5), „Kostenfreie Angebote – Der erste Spielzug gehört dir“ (6), „Referenzen – Das erzählen unsere Kunden“ (7), „Einblicke“ (8), „Projektpartner“ (9), danach die Erfolgsgeschichten. Die Zahl in Klammern ist der Slot direkt hinter der Sektion.
+**Reihenfolge der Indexseite:** Kopfbereich (Slot 1 danach), „Auszeichnungen“ (2), „Spielend durchstarten – Mach spielerische Veränderung zu deinem Erfolg“ (3), „Faktencheck“ (4), „Bekannt aus“ (5), „Kostenfreie Angebote – Der erste Spielzug gehört dir“ (6), „Einblicke“ (7), „Projektpartner“ (8), danach die Erfolgsgeschichten. Die Zahl in Klammern ist der Slot direkt hinter der Sektion.
 
 **Angebote auf der Indexseite:** Zwei Sektionen mit Angebotskacheln, jede Kachel mit Foto im Format 4:3 („Hole das Spiel in dein Unternehmen“: `static/img/verantwortung-wandel.webp`, 1200 × 900 px, aus `verantwortung_wandel.png`; „Werde zertifizierter Spiele Coach“: `static/img/zertifizierter-coach.webp`, 1200 × 900 px, aus `werde_zertifizierter_coach.jpeg`; VERSTEHEN: `static/img/verstehen.webp`, 960 × 720 px, aus `verstehen.jpg`; ERLEBEN: `static/img/erleben.webp`, 1200 × 900 px, aus `erleben.jpg` mit nur 600 × 480 px, daher vergrößert und nachgeschärft; INFORMIEREN: `static/img/playletter.webp`, 960 × 720 px, aus `playletter.png`), Titel, kurzem Text und Button. „Spielend durchstarten“ (Sprungmarke `#durchstarten`): „Hole das Spiel in dein Unternehmen“ (Buttons „Spielraum anfragen“ zur Kontaktseite, Sektion `#spielraum`, und „Mehr erfahren“ zur Beratungs-Seite) und „Werde zertifizierter Spiele Coach“ (Buttons „Zertifizierung anfragen“ zur Kontaktseite, Sektion `#zertifizierung`, und „Mehr erfahren“ zur Akademie-Seite). „Kostenfreie Angebote“ (`#events`), mit Bildunterschrift als Kicker unter dem Foto: VERSTEHEN („Gespräch buchen“, Terminbuchung), ERLEBEN („Kostenlos mitspielen“, Spiele-Event-Formular) und INFORMIEREN („Playletter abonnieren“, Newsletter-Formular). Termine zeigen die Kacheln seit dem 30.12.2026 nicht mehr. Unter den drei Videos der „Einblicke“ stehen noch einmal „Spielraum anfragen“ und „Zertifizierung anfragen“ mit denselben Zielen. Im „Faktencheck“ steht je Kachel nur die Zahl (mit % bzw. +) groß (`.stat-inline`), die Einheit im Text darunter. Die letzte Zeile im Kopfbereich („Evidenzbasiert. Effizient. Zukunftsweisend.“) und der Satz unter dem Faktencheck haben dieselbe Schrift und Größe (Klasse `h4`). Texte und Reihenfolge stehen direkt in `templates/index.html`.
 
@@ -166,7 +166,7 @@ Verkleinert wird mit `ffmpeg -n -i ORIGINAL.mp4 -vf scale=1280:-2 -c:v libx264 -
 
 **Kopfbereich der Beratungsseite:** Links stehen Einleitung und die beiden Einstiegskacheln, rechts ein Foto einer Spielrunde im Freien (`static/img/beratung-spielrunde.webp`, 4:3, 1280 × 960 px, aus `beratung_nachhaltig_wirkt.png`). Es ersetzt seit dem 31.12.2026 die Aquarell-Illustration `static/img/spielrunde.webp`; die Datei ist gelöscht.
 
-**Reihenfolge des unteren Teils der Beratungsseite:** Nach „Für Personal- und Gesundheits-Verantwortliche“ (Slot 4 danach) folgt die Sektion „Kostenfreie Angebote“ ohne Kicker und Titel mit dem Satz „Lass uns über dein Vorhaben sprechen und nutze eines unserer kostenfreien Angebote:“ und den Buttons „Beratungsgespräch“, „Kostenlos mitspielen“ und „Newsletter“ (Slot 5 danach), dann „Einblicke“.
+**Reihenfolge des unteren Teils der Beratungsseite:** Nach „Für Personal- und Gesundheits-Verantwortliche“ (Slot 4 danach) folgen „Referenzen – Das erzählen unsere Kunden“ (Sprungmarke `#referenzen`, vier Zitate; bis 31.12.2026 auf der Indexseite; Slot 5 danach) und die Sektion „Kostenfreie Angebote“ ohne Kicker und Titel mit dem Satz „Lass uns über dein Vorhaben sprechen und nutze eines unserer kostenfreien Angebote:“ und den Buttons „Beratungsgespräch“, „Kostenlos mitspielen“ und „Newsletter“ (Slot 6 danach), dann „Einblicke“.
 
 **Entfernte feste Abschnitte** werden samt nur dort genutztem CSS gelöscht, nicht archiviert. Die frühere Archivseite `/archive` gibt es nicht mehr. Beim Entfernen: Slots der Seite neu durchnummerieren, `PAGE_SLOT_COUNT` in `views.py` verringern und den Menüeintrag in `base.html` entfernen.
 

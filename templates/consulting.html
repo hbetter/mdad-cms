@@ -10,8 +10,9 @@
      2. Personal- und Gesundheitsverantwortliche mit den Themen mentale
         Gesundheit, resiliente Fuehrung, engagierte Teams (#personal-und-gesundheit).
      Reihenfolge: Hero, Wirksamer Hebel durch Spiel, Geschaeftsfuehrung,
-     Personal/Gesundheit, Referenzen, Einblicke (Beitraege).
-     Slots: nach jeder festen Sektion einer (PAGE_SLOT_COUNT["consulting"] = 5).
+     Personal/Gesundheit, Referenzen, Kostenfreie Angebote,
+     Einblicke (Beitraege).
+     Slots: nach jeder festen Sektion einer (PAGE_SLOT_COUNT["consulting"] = 6).
      Kapitel im Aufklappmenue: consulting_chapters in base.html. -->
 <div class="page-main">
 
@@ -232,6 +233,58 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
+  <!-- REFERENZEN: vier Kundenstimmen -->
+  {% call m.section_card("Referenzen", "Das erzählen unsere Kunden", id="referenzen") %}
+          <div class="row g-3">
+            <div class="col-md-3">
+              <div class="card-sm testimonial-card">
+                <i class="bi bi-quote"></i>
+                <p class="fst-italic mt-2">
+                  Ein psychologisches Meisterwerk das Irene Preussner entwickelt hat. Wir bekamen für unseren Alltag Ideen und Anregungen mit, um diese Erkenntnisse über uns zu verfestigen und damit nachhaltiger zu machen. Ich als Chefin bemerke eine neue Gelassenheit bei mir und den Mitarbeitern im Umgang mit den Kunden und Problemen.
+                </p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">R. Lehmann</p>
+                <p class="small text-muted">Geschäftsführung</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card-sm testimonial-card">
+                <i class="bi bi-quote"></i>
+                <p class="fst-italic mt-2">
+                  Insgesamt war die Erfahrung mit dem Spiel äußerst positiv und bereichernd für unser gesamtes Team. Wir sind überzeugt davon, dass die gewonnenen Erkenntnisse und die gestärkte Teamdynamik einen langanhaltenden positiven Einfluss auf unsere tägliche Arbeit haben werden.
+                </p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">Dr. L. Börner</p>
+                <p class="small text-muted">Inhaber</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card-sm testimonial-card">
+                <i class="bi bi-quote"></i>
+                <p class="fst-italic mt-2">
+                  Wir hatten bereits einiges ausprobiert, mit denen wir auch schlechte Erfahrungen gemacht hatten. Unsere Hoffnung war, dass dadurch etwas Neues entsteht – und diese Hoffnung hat sich für uns absolut bestätigt. Das Spielen hat tatsächlich im Kopf frei gemacht und den Menschen einen anderen, positiven Sinn gegeben.
+                </p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">R. Haug</p>
+                <p class="small text-muted">Geschäftsführer</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card-sm testimonial-card">
+                <i class="bi bi-quote"></i>
+                <p class="fst-italic mt-2">
+                  MENSCH DENK AN DICH<sup>®</sup> fühlt sich leicht an, geht jedoch schweren Themen nicht
+                  aus dem Weg. Es schafft eine wunderbare Basis, die psychologische Sicherheit im Team
+                  auf feste Füße zu stellen, das wiederum stärkt die Resilienz in der Organisation.
+                </p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">C. Giesemann</p>
+                <p class="small text-muted">Resilienzexpertin & Autorin</p>
+              </div>
+            </div>
+
+          </div>
+  {% endcall %}
+  {% with sections=sections_in_slot[5] %}
+  {% include "_sections_list.html" %}
+  {% endwith %}
+
   <!-- KOSTENFREIE ANGEBOTE: eigene Sektion ohne Kicker und Titel, mit den
        drei Buttons Beratungsgespraech, Kostenlos mitspielen und Newsletter. -->
   {% call m.section_card(id="kostenfreie-angebote") %}
@@ -244,7 +297,7 @@
             </div>
           </div>
   {% endcall %}
-  {% with sections=sections_in_slot[5] %}
+  {% with sections=sections_in_slot[6] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 

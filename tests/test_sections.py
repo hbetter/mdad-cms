@@ -204,10 +204,10 @@ def test_delete_section_with_image(app, admin_client):
 
 def test_parse_slot_value():
     assert views.parse_slot_value("2:3", "index") == (2, 3)
-    assert views.parse_slot_value("9:1", "index") == (9, 1)
+    assert views.parse_slot_value("8:1", "index") == (8, 1)
     for value in (None, "", "2", "a:1", "1:b", "0:1", "10:1", "1:0"):
         assert views.parse_slot_value(value, "index") is None, value
-    assert views.parse_slot_value("6:1", "consulting") is None  # Beratung hat 5 Slots
+    assert views.parse_slot_value("7:1", "consulting") is None  # Beratung hat 6 Slots
 
 
 def test_slot_options_exclude_current_section(app, admin_id):
@@ -215,7 +215,7 @@ def test_slot_options_exclude_current_section(app, admin_id):
     with app.app_context():
         assert views.slot_options("index")[:2] == [("1:1", "Slot 1a"), ("1:2", "Slot 1b")]
         assert views.slot_options("index", exclude_section_id=section_id)[0] == ("1:1", "Slot 1")
-        assert len(views.slot_options("consulting")) == 5
+        assert len(views.slot_options("consulting")) == 6
 
 
 def test_dashboard_slot_labels_ignore_foreign_sections(app, admin_client, admin_id):
