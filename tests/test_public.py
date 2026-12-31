@@ -100,10 +100,10 @@ def test_index_offer_tiles_and_facts(client):
     assert 'class="placeholder-media' not in main
     start = main[main.index("Spielend durchstarten</p>"):main.index("Faktencheck</p>")]
     assert re.findall(r'<img src="/static/([^"?]+)', start) == [
-        "img/verantwortung-wandel.webp", "img/zertifizierter-coach.webp"]
+        "img/spiel-im-unternehmen.webp", "img/zertifizierter-coach.webp"]
     free = main[main.index("Kostenfreie Angebote</p>"):main.index("Einblicke</p>")]
     assert re.findall(r'<img src="/static/([^"?]+)', free) == [
-        "img/verstehen.webp", "img/erleben.webp", "img/playletter.webp"]
+        "img/verstehen.webp", "img/erleben.webp", "img/informieren.webp"]
     for caption, modal, button in (("Verstehen", "bookingModal", "Gespräch buchen"),
                                    ("Erleben", "spieleEventModal", "Kostenlos mitspielen"),
                                    ("Informieren", "newsletterModal", "Playletter abonnieren")):
@@ -166,6 +166,22 @@ def test_academy_buttons_lead_to_contact_sections(client):
     assert "data-bs-target" not in main
 
 
+def test_template_images_exist_and_follow_naming():
+    # Kurze Namen nach dem Titel auf der Seite: klein, Bindestriche, keine Umlaute
+    from cms.views import app as flask_app
+    names = set()
+    for folder, _, files in os.walk(os.path.join(flask_app.root_path, "templates")):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                names |= set(re.findall(r"filename='img/([^/']+\.\w+)'", f.read()))
+    assert "logo.png" in names
+    for name in sorted(names):
+        assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*\.[a-z]+", name), name
+        assert os.path.isfile(os.path.join(flask_app.static_folder, "img", name)), name
+
+
 def test_academy_sections_in_order(client):
     main = academy_main(client)
     kickers = ["Akademie", "Dein Booster im Veränderungsprozess",
@@ -207,17 +223,17 @@ def test_trainer_photo_on_academy(app, client):
     """Foto mit Bildnachweis in "Deine Trainerin"."""
     main = academy_main(client)
     trainer = main[main.index('id="trainerin"'):]
-    assert "img/irene-im-publikum.webp" in trainer
+    assert "img/irene-preussner.webp" in trainer
     assert "Foto: Sebastian Höhn</figcaption>" in trainer
-    assert os.path.isfile(os.path.join(app.static_folder, "img/irene-im-publikum.webp"))
+    assert os.path.isfile(os.path.join(app.static_folder, "img/irene-preussner.webp"))
 
 
 def test_photo_in_academy_hero(app, client):
     """Foto im Kopfbereich im Format 4:3; auf der Seite fehlt kein Foto mehr."""
     main = academy_main(client)
     hero = main[main.index("<h1"):main.index('id="booster"')]
-    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/werde-spielecoach.webp"]
-    with Image.open(os.path.join(app.static_folder, "img/werde-spielecoach.webp")) as photo:
+    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/spiele-coach.webp"]
+    with Image.open(os.path.join(app.static_folder, "img/spiele-coach.webp")) as photo:
         assert photo.width * 3 == photo.height * 4
     assert 'class="placeholder-media' not in main
 
@@ -227,7 +243,7 @@ def test_photos_in_academy_booster(client):
     main = academy_main(client)
     booster = main[main.index('id="booster"'):main.index('id="stimmen"')]
     assert re.findall(r'<img src="/static/([^"?]+)', booster) == [
-        "img/spielfiguren-frauen.webp", "img/kunden-im-veraenderungsprozess.webp"]
+        "img/wandel-im-haus.webp", "img/kunden-begleiten.webp"]
     # Titel unter dem Foto, wie in "Spielend durchstarten" auf der Indexseite
     assert re.findall(r'</figure>\s*<h3 class="h5 mb-2">([^<]+)</h3>', booster) == [
         "Du verantwortest den Wandel im eigenen Haus",
@@ -251,9 +267,9 @@ def test_photo_in_index_hero(app, client):
     """Foto im Kopfbereich der Indexseite, als Webfassung im Format 4:3."""
     index = client.get("/").get_data(as_text=True)
     hero = index[index.index("<h1"):index.index("Auszeichnungen</p>")]
-    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/index-spielrunde.webp"]
+    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/zukunft-gestalten.webp"]
     assert "Foto: Sebastian Höhn</figcaption>" in hero
-    with Image.open(os.path.join(app.static_folder, "img/index-spielrunde.webp")) as photo:
+    with Image.open(os.path.join(app.static_folder, "img/zukunft-gestalten.webp")) as photo:
         assert photo.width * 3 == photo.height * 4
 
 
@@ -261,8 +277,8 @@ def test_photo_in_consulting_hero(app, client):
     """Foto im Kopfbereich der Beratungsseite im Format 4:3."""
     html = client.get("/consulting").get_data(as_text=True)
     hero = html[html.index("<h1"):html.index('id="hebel-durch-spiel"')]
-    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/beratung-spielrunde.webp"]
-    with Image.open(os.path.join(app.static_folder, "img/beratung-spielrunde.webp")) as photo:
+    assert re.findall(r'<img src="/static/([^"?]+)', hero) == ["img/veraenderung.webp"]
+    with Image.open(os.path.join(app.static_folder, "img/veraenderung.webp")) as photo:
         assert photo.width * 3 == photo.height * 4
 
 
@@ -277,7 +293,7 @@ def test_film_on_index(app, client):
         "play2change-film.mp4", "melanie-scharf.mp4", "interview-margot-dietz.mp4"]
     assert "autoplay" not in insights
     assert "twiggy" not in index
-    for name in ("video/play2change-film.mp4", "img/play2change-film-poster.webp"):
+    for name in ("video/play2change-film.mp4", "img/video-methode.webp"):
         assert os.path.isfile(os.path.join(app.static_folder, name)), name
 
 
