@@ -244,7 +244,7 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | --- | --- |
 | Kopfbereich mit Foto | Slot 1 |
 | Auszeichnungen | Slot 2 |
-| Spielend durchstarten – Mach spielerische Veränderung zu deinem Erfolgsfaktor | Slot 3 |
+| Spielend durchstarten – Mach spielerische Veränderung zu deinem Erfolg | Slot 3 |
 | Faktencheck | Slot 4 |
 | Bekannt aus | Slot 5 |
 | Kostenfreie Angebote – Der erste Spielzug gehört dir | Slot 6 |
