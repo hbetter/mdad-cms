@@ -199,13 +199,57 @@ def test_academy_sections_in_order(client):
         assert removed not in main
 
 
-def test_links_and_summary_are_not_headings(client):
-    # Einstiegskacheln, Fallbeispiele und Fazit sehen aus wie Ueberschriften,
-    # zaehlen aber nicht zur Kapitelstruktur
+def test_summary_is_not_a_heading(client):
+    # Der Satz ist ein normaler Absatz und zaehlt nicht zur Kapitelstruktur. Er
+    # steht unter der Tabelle der Beratungsseite, nicht mehr auf der Indexseite.
     consulting = client.get("/consulting").get_data(as_text=True)
-    assert consulting.count('<p class="h6 mb-0">Angebot für') == 2
-    assert consulting.count('<p class="h5 mb-2">XYZ</p>') == 2
-    assert '<p class="h4 mb-0">Wir spielen nicht, um' in client.get("/").get_data(as_text=True)
+    summary = '<p class="mb-0">Wir spielen nicht, um'
+    assert consulting.count(summary) == 1
+    assert consulting.index("</table>") < consulting.index(summary) < consulting.index('id="kraft-des-spielens"')
+    assert "Wir spielen nicht" not in client.get("/").get_data(as_text=True)
+
+
+def test_consulting_chapters_match_page(client):
+    # Das Aufklappmenue uebernimmt Kicker und Sprungmarken der Sektionen
+    # (consulting_chapters in base.html)
+    html = client.get("/consulting").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    chapters = re.findall(r'href="/consulting#([^"]+)">([^<]+)</a>', html[:html.index("<main")])
+    assert chapters == [
+        ("hebel-durch-spiel", "Wirksamer Hebel durch Spielen"),
+        ("kraft-des-spielens", "Die transformative Kraft des Spielens"),
+        ("volles-potential", "Entfalte das volle Potential"),
+        ("referenzen", "Referenzen")]
+    for anchor, kicker in chapters:
+        section = main[main.index(f'id="{anchor}"'):]
+        assert re.search(r'<p class="kicker mb-2">(.*?)</p>', section).group(1) == kicker
+    for removed in ("geschaeftsfuehrung", "personal-und-gesundheit"):
+        assert removed not in html
+
+
+def test_consulting_body_text_has_same_size(client):
+    # Wie auf der Akademieseite: Nur der Einleitungssatz ist groesser (fs-4),
+    # klein sind nur die Funktionen unter den Zitaten. Zwischenueberschriften
+    # gibt es nur als Titel der drei Gesundheits-Kacheln.
+    html = client.get("/consulting").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    sized = re.findall(r'<p class="([^"]*\b(?:fs-\d|h\d|small)\b[^"]*)"', main)
+    assert sized == ["fs-4 mb-4"] + ["small text-muted"] * 4
+    assert re.findall(r"<h3[^>]*>(.*?)</h3>", main) == [
+        "Mentale Gesundheit", "Resiliente Führung", "Engagierte Teams"]
+
+
+def test_consulting_content(client):
+    html = client.get("/consulting").get_data(as_text=True)
+    main = html[html.index("<main"):html.index("</main>")]
+    hero = main[:main.index('id="hebel-durch-spiel"')]
+    assert re.search(r'data-bs-target="#bookingModal"[^>]*>Persönliches Beratungsgespräch</a>', hero)
+    names = re.findall(r'<p class="fw-semibold mb-0 mt-3"[^>]*>(.*?)</p>', main)
+    assert names == ["Dr. Frank Mindermann-Nogly", "Rebekka Lehmann", "Dr. Lars Börner", "Roland Haug"]
+    assert re.findall(r"<li><strong>([\w-]+-Spielraum):", main) == [
+        "Auftakt-Spielraum", "Lösungs-Spielraum", "Nachhaltigkeits-Spielraum"]
+    for removed in ("Fallbeispiel", "XYZ", "xxx", "yyy", "Angebot für", "engagiert?"):
+        assert removed not in main
 
 
 def test_academy_body_text_has_same_size(client):
@@ -437,12 +481,12 @@ def test_lexicon_preview(client):
 @pytest.mark.parametrize("path, expected", [
     ("/", {"mdad", "resilienz-spiele", "play2change", "spiele-coach",
            "spielraum"}),
-    ("/consulting", {"mdad", "resilienz-spiele", "resilienz", "innere-kuendigung",
-                     "intrinsische-motivation", "veraenderungskompetenz", "widerstand",
-                     "selbstwirksamkeit", "psychologische-sicherheit", "fachkraeftemangel",
-                     "transformation", "potenzialentfaltung", "bgm", "burnout", "teamgeist",
-                     "evidenzbasiert", "organisationale-resilienz", "soziale-verbundenheit",
-                     "ko-kreation", "kulturwandel", "kraftquellen"}),
+    ("/consulting", {"bgm", "burnout", "fachkraeftemangel", "innere-kuendigung",
+                     "intrinsische-motivation", "ko-kreation",
+                     "organisationale-resilienz", "play2change",
+                     "psychologische-sicherheit", "resilienz", "selbstwirksamkeit",
+                     "soziale-verbundenheit", "teamgeist", "transformation",
+                     "veraenderungskompetenz", "widerstand"}),
     ("/academy", {"mdad", "resilienz-spiele", "play2change", "spiele-coach",
                   "change-management", "selbstwirksamkeit", "evidenzbasiert",
                   "organisationale-resilienz", "playful-future", "spielraum"}),
@@ -548,7 +592,7 @@ def test_references_on_consulting_page(app, client, admin_id):
                        slot_index_consulting=slot, slot_position_consulting=1)
     html = client.get("/consulting").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]
-    markers = ['id="personal-und-gesundheit"', "Sektion in Slot 4", 'id="referenzen"',
+    markers = ['id="volles-potential"', "Sektion in Slot 4", 'id="referenzen"',
                "Das erzählen unsere Kunden", "Sektion in Slot 5",
                'id="kostenfreie-angebote"', "Sektion in Slot 6"]
     positions = [main.index(marker) for marker in markers]

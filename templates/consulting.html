@@ -4,47 +4,36 @@
 {% block meta_description %}Beratung mit MENSCH DENK AN DICH®: Wir begleiten Unternehmen spielerisch und evidenzbasiert durch Transformation und hin zu mentaler Gesundheit, gesunder Führung und zukunftssicherer Arbeit.{% endblock %}
 {% block content %}
 
-<!-- Beratungsseite. Zwei Zielgruppen, im Kopfbereich als Einstiegskacheln
-     verlinkt (siehe Aufgabe_Unterseite_Beratung.md):
-     1. Geschaeftsfuehrung und Fuehrungskraefte (#geschaeftsfuehrung),
-     2. Personal- und Gesundheitsverantwortliche mit den Themen mentale
-        Gesundheit, resiliente Fuehrung, engagierte Teams (#personal-und-gesundheit).
-     Reihenfolge: Hero, Wirksamer Hebel durch Spielen, Geschaeftsfuehrung,
-     Personal/Gesundheit, Referenzen, Kostenfreie Angebote,
-     Einblicke (Beitraege).
+<!-- Beratungsseite.
+     Reihenfolge: Hero, Wirksamer Hebel durch Spielen, Die transformative Kraft
+     des Spielens (#kraft-des-spielens), Entfalte das volle Potential mit den
+     Themen mentale Gesundheit, resiliente Fuehrung, engagierte Teams
+     (#volles-potential), Referenzen, Kostenfreie Angebote, Einblicke (Beitraege).
      Slots: nach jeder festen Sektion einer (PAGE_SLOT_COUNT["consulting"] = 6).
      Kapitel im Aufklappmenue: consulting_chapters in base.html. -->
 <div class="page-main">
 
   <!-- HERO -->
   {% call m.section_card("Beratung", "Veränderung, die nachhaltig wirkt", heading_tag='h1', heading_class='display-5 mb-3') %}
-          <p class="fs-4 mb-4">Du suchst nach einer effizienten Methode, die dein Unternehmen zukunftssicher macht?</p>
+          <p class="fs-4 mb-4">Dein Unternehmen steht vor großen Veränderungen und du suchst nach einer effizienten Methode, die deine Organisation resilienter und zukunftsfähiger macht?</p>
           <div class="row gy-5">
             <div class="col-lg-6">
-              <p class="fs-5 mb-4">
-                Mit dem {{ m.lexicon_link("evidenzbasiert", "evidenzbasierten") }} {{ m.lexicon_link("resilienz-spiele", "Resilienzspiel") }} {{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }} bringen wir auch dein Unternehmen in die Zukunft.
+              <p>
+                Mit der preisgekrönten Methode {{ m.lexicon_link("play2change", "play2change©") }} aktivierst du das Innovations- und Veränderungspotenzial der Führungskräfte und Teams, beschleunigst Transformationsprozesse und stärkst die {{ m.lexicon_link("organisationale-resilienz", "organisationale Resilienz") }}.
               </p>
-              <p class="fs-5 mb-4">
-                Mit der preisgekrönten Methode bringst du dein Unternehmen schneller durch jeden Entwicklungs- und Veränderungsprozess und stärkst die {{ m.lexicon_link("organisationale-resilienz", "Resilienz der ganzen Organisation") }}.
+              <p>
+                Was wäre, wenn Veränderungen nicht länger Kraft kosten, sondern Potentiale stärken und neue Kräfte freisetzen?
               </p>
-              {# Einstiegskacheln zu den beiden Zielgruppen-Sektionen #}
-              <div class="row g-3 mb-4">
-                <div class="col-sm-6">
-                  <a href="#geschaeftsfuehrung" class="card-sm entry-card d-block text-reset text-decoration-none">
-                    <p class="h6 mb-0">Angebot für Geschäftsführende und Führungskräfte</p>
-                  </a>
-                </div>
-                <div class="col-sm-6">
-                  <a href="#personal-und-gesundheit" class="card-sm entry-card d-block text-reset text-decoration-none">
-                    <p class="h6 mb-0">Angebot für Personal- und Gesundheitsverantwortliche</p>
-                  </a>
-                </div>
-              </div>
+              <p class="mb-4">
+                Lass uns gemeinsam herausfinden, welches Potenzial in deinem Unternehmen steckt.
+              </p>
+              <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon btn-lg">Persönliches Beratungsgespräch</a>
             </div>
             <div class="col-lg-6 d-flex justify-content-center align-items-center">
-              {# Web-Fassung von NeueFotos/beratung_nachhaltig_wirkt.png (4:3, 1280x960, WebP) #}
+              {# Web-Fassung von NeueFotos/beratung_nachhaltig_wirkt.png (4:3, 1240x930, WebP),
+                 links und unten beschnitten: ohne das Weinglas am Bildrand #}
               <figure class="content-figure mb-0">
-                <img src="{{ url_for('static', filename='img/veraenderung.webp') }}" alt="Eine Gruppe spielt MENSCH DENK AN DICH® im Freien an einem langen Tisch, eine Frau erzählt mit lebhaften Gesten, die anderen hören zu" width="1280" height="960">
+                <img src="{{ url_for('static', filename='img/veraenderung.webp') }}" alt="Eine Gruppe spielt MENSCH DENK AN DICH® im Freien an einem langen Tisch, eine Frau erzählt mit lebhaften Gesten, die anderen hören zu" width="1240" height="930">
               </figure>
             </div>
           </div>
@@ -55,7 +44,7 @@
 
   <!-- WIRKSAMER HEBEL DURCH SPIELEN: INNOVATIV IN DIE ZUKUNFT -->
   {% call m.section_card("Wirksamer Hebel durch Spielen", "Innovativ in die Zukunft", id="hebel-durch-spiel") %}
-          <p class="fs-5 mb-5">Fünf Gründe, warum MENSCH DENK AN DICH® einen Unterschied macht:</p>
+          <p class="mb-4">Fünf entscheidende Vorteile für deine Transformation</p>
           <div class="table-responsive">
             <table class="table schmerz-table mb-0">
               <thead>
@@ -109,39 +98,26 @@
               </tbody>
             </table>
           </div>
+          <div class="text-center mt-5">
+            <p class="mb-0">Wir spielen nicht, um der Realität zu entfliehen. <br />Wir spielen, um sie zu verändern.</p>
+          </div>
   {% endcall %}
   {% with sections=sections_in_slot[2] %}
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- FUER DIE GESCHAEFTSFUEHRUNG UND FUEHRUNGSKRAEFTE: HERAUSFORDERUNGEN SCHNELL UND SICHER MEISTERN -->
-  {% call m.section_card("Für die Geschäftsführung und Führungskräfte", "Herausforderungen schnell und sicher meistern", id="geschaeftsfuehrung") %}
-          <p class="fs-5 mb-4">
-            Ob IT/KI {{ m.lexicon_link("transformation", "Transformation") }}, {{ m.lexicon_link("kulturwandel", "Kulturwandel") }} oder Innovationen - eine bloße Strategie reicht nicht aus, um erfolgreich zu sein. Unternehmen, die Veränderungen resilient meistern, bleiben auch in der Zukunft handlungsfähig.
+  <!-- DIE TRANSFORMATIVE KRAFT DES SPIELENS: HERAUSFORDERUNGEN LEICHTER UND SCHNELLER MEISTERN -->
+  {% call m.section_card("Die transformative Kraft des Spielens", "Herausforderungen leichter und schneller meistern", id="kraft-des-spielens") %}
+          <p>
+            Seit zehn Jahren begleiten wir Unternehmen spielerisch bei unterschiedlichsten Entwicklungs- und Veränderungsvorhaben. Selbst anfängliche Skepsis, da auch schwierige Themen behandelt werden, weicht der Begeisterung darüber, wie leicht Menschen miteinander in den Austausch kommen und wie schnell tragfähige Lösungen entwickelt werden.
           </p>
-          <div class="row g-4 align-items-start">
-            <div class="col-lg-7">
-              <h3 class="h5 mb-3">Spielend leicht und erfolgreich durch:</h3>
-              <ol class="step-list mb-0">
-                <li><strong>{{ m.lexicon_link("potenzialentfaltung", "Potentiale entfalten") }}:</strong> Im Spiel findet ein wertschätzender Austausch mit konstruktiver Lösungsfindung statt – mit Spaßgarantie.</li>
-                <li><strong>Resilienz stärken:</strong> Alle Lösungen werden mithilfe der {{ m.lexicon_link("kraftquellen", "7 Kraftquellen der Resilienz") }} bewältigt – so werden Stärken gestärkt.</li>
-                <li><strong>Wirksamkeit erhöhen:</strong> Ideen werden schnell umgesetzt, Follow-ups und flankierende Maßnahmen sichern die Nachhaltigkeit von Anfang an.</li>
-              </ol>
-            </div>
-            <div class="col-lg-5">
-              <div class="card-sm highlight-card">
-                <p class="kicker mb-2">Fallbeispiel Kulturwandel</p>
-                <p class="h5 mb-2">XYZ</p>
-                <p class="small mb-2">
-                  xxx
-                </p>
-                <p class="small mb-0">
-                  xxx
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="row row-cols-1 row-cols-md-3 g-3 mt-2">
+          {# Hier folgt die Grafik "Anwendungsfelder" (Datei wird nachgeliefert),
+             als <img> mit Alternativtext in einer .content-figure #}
+          <p>So vielfältig die Herausforderungen sind, so vielseitig ist der Einsatz von play2change©</p>
+          <p class="mb-4">
+            Das Workshopdesign play2change© ist flexibel anwendbar. Die Spieldynamik fördert zudem die resiliente und lösungsfokussierte Herangehensweise, die kundenspezifischen Inhalte werden über das Kartenset ins Spiel gesetzt.
+          </p>
+          <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
             <div class="col">
               <div class="card-sm h-100 text-center">
                 <i class="bi bi-diagram-3 fs-2 text-purple mb-2"></i>
@@ -161,7 +137,14 @@
               </div>
             </div>
           </div>
-          <div class="d-flex flex-wrap gap-3 mt-5">
+          <p>Das sollte in keinem erfolgreichen Transformationsprozess fehlen:</p>
+          <ol class="step-list mb-0">
+            <li><strong>Auftakt-Spielraum:</strong> Gemeinsam Orientierung finden und eine attraktive Zukunft in den Blick nehmen – mutig und motivierend.</li>
+            <li><strong>Lösungs-Spielraum:</strong> Festgefahrene Probleme überwinden und gemeinsam tragfähige Lösungen entwickeln – inspirierend und kreativ.</li>
+            <li><strong>Nachhaltigkeits-Spielraum:</strong> Verstetigung der Veränderungen, von der Projekt- zur Linienverantwortung – widerstandsfähig und handlungsstark.</li>
+          </ol>
+          <p class="mt-4 mb-0">Was wäre, wenn Veränderung plötzlich Freude macht? Probiere es aus.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
             <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon btn-lg">Spielraum anfragen</a>
           </div>
   {% endcall %}
@@ -169,17 +152,17 @@
   {% include "_sections_list.html" %}
   {% endwith %}
 
-  <!-- FUER PERSONAL- UND GESUNDHEITS-VERANTWORTLICHE: MENTAL GESUND, RESILIENT UND ENGAGIERT? -->
-  {% call m.section_card("Für Personal- und Gesundheits-Verantwortliche", "Mental gesund, resilient und engagiert?", id="personal-und-gesundheit") %}
-          <p class="fs-5 mb-4">
-            Ständige Veränderungen, Unsicherheiten und Krisen gefährden die Produktivität jedes Unternehmens. Eine resiliente Veränderungsbegleitung und ein strategisch verankertes {{ m.lexicon_link("bgm", "Gesundheitsmanagement") }} bilden ein starkes Rückgrat im Unternehmen.
+  <!-- ENTFALTE DAS VOLLE POTENTIAL: MENTAL GESUND, RESILIENT UND ENGAGIERT -->
+  {% call m.section_card("Entfalte das volle Potential", "Mental gesund, resilient und engagiert", id="volles-potential") %}
+          <p class="mb-4">
+            Ständige Veränderungen, Unsicherheiten und Krisen gefährden die Produktivität jedes Unternehmens und verringern den Erfolg einer {{ m.lexicon_link("transformation", "Transformation") }}. Eine resiliente Veränderungsbegleitung und ein strategisch verankertes {{ m.lexicon_link("bgm", "Gesundheitsmanagement") }} bilden das Rückgrat im Unternehmen. So können Führungskräfte und Teams gut in den Transformationsprozess eingebunden werden.
           </p>
           <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
             <div class="col">
               <div class="card-sm h-100">
                 <i class="bi bi-heart-pulse fs-2 text-purple"></i>
                 <h3 class="h5 mt-2 mb-2">Mentale Gesundheit</h3>
-                <p class="small mb-0">
+                <p class="mb-0">
                   Psychische Erkrankungen sind in 2026 erstmals auf Platz Nr. 1 für Arbeitsunfähigkeit. Wo Belastungen früh erkannt und Ressourcen gezielt gestärkt werden, entsteht ein Arbeitsumfeld, in dem Menschen ihr Potenzial entfalten.
                 </p>
               </div>
@@ -188,7 +171,7 @@
               <div class="card-sm h-100">
                 <i class="bi bi-person-up fs-2 text-purple"></i>
                 <h3 class="h5 mt-2 mb-2">Resiliente Führung</h3>
-                <p class="small mb-0">
+                <p class="mb-0">
                   Führungskräfte sind der wichtigste Hebel für {{ m.lexicon_link("resilienz", "Resilienz") }}. Nur 4 Monate braucht es, bis sich die Resilienz einer Führungskraft auf ihre Mitarbeitenden überträgt, und in 9 Monaten hat sie auch einen Effekt auf {{ m.lexicon_link("burnout", "Burnout") }} und Wohlbefinden.
                 </p>
               </div>
@@ -197,34 +180,18 @@
               <div class="card-sm h-100">
                 <i class="bi bi-people fs-2 text-purple"></i>
                 <h3 class="h5 mt-2 mb-2">Engagierte Teams</h3>
-                <p class="small mb-0">
+                <p class="mb-0">
                   Resiliente Teams erkennen früh kritische Ereignisse, entwickeln gemeinsam Lösungen und verändern situativ Abläufe. Die Bereitschaft und Fähigkeit zur Flexibilität und Anpassungsfähigkeit ist ein Ausdruck von Engagement.
                 </p>
               </div>
             </div>
           </div>
-          <div class="row g-4 align-items-start">
-            <div class="col-lg-7">
-              <h3 class="h5 mb-3">Das sollte in keinem erfolgreichen Gesundheitsmanagement fehlen:</h3>
-              <ol class="step-list mb-0">
-                <li><strong>Lösungen spielerisch finden:</strong> Belastungen erkennen und gemeinsam umsetzbare Veränderungen entwickeln.</li>
-                <li><strong>Teams spielerisch stärken:</strong> Psychologische Sicherheit, {{ m.lexicon_link("teamgeist", "Zusammenhalt") }} fördern und gesunde Zusammenarbeit gestalten.</li>
-                <li><strong>Führung spielerisch entwickeln:</strong> Führungsverhalten reflektieren und gesundheitsfördernde Routinen etablieren.</li>
-              </ol>
-            </div>
-            <div class="col-lg-5">
-              <div class="card-sm highlight-card">
-                <p class="kicker mb-2">Fallbeispiel Belastungsreduktion</p>
-                <p class="h5 mb-2">XYZ</p>
-                <p class="small mb-2">
-                  xxx
-                </p>
-                <p class="small mb-0">
-                  yyy
-                </p>
-              </div>
-            </div>
-          </div>
+          <p>Das sollte in keinem erfolgreichen Gesundheitsmanagement fehlen:</p>
+          <ol class="step-list mb-0">
+            <li><strong>Lösungen spielerisch finden:</strong> Belastungen erkennen und gemeinsam umsetzbare Veränderungen entwickeln.</li>
+            <li><strong>Teams spielerisch stärken:</strong> Psychologische Sicherheit, {{ m.lexicon_link("teamgeist", "Zusammenhalt") }} fördern und gesunde Zusammenarbeit gestalten.</li>
+            <li><strong>Führung spielerisch entwickeln:</strong> Führungsverhalten reflektieren und gesundheitsfördernde Routinen etablieren.</li>
+          </ol>
           <div class="d-flex flex-wrap gap-3 mt-5">
             <a href="{{ url_for('contact', _anchor='spielraum') }}" class="btn btn-maroon btn-lg">Spielraum anfragen</a>
           </div>
@@ -240,9 +207,19 @@
               <div class="card-sm testimonial-card">
                 <i class="bi bi-quote"></i>
                 <p class="fst-italic mt-2">
+                  Die Workshopreihe mit MENSCH DENK AN DICH<sup>®</sup> zur gesunden Führung begeisterte mich durch ihre hohe interaktive Gestaltungsform und die kleinen persönlichen, sichtbaren Erinnerungsstücke, z.B. das Happy-Hour Tagebuch, die einem das Seminar in Erinnerung rufen und dazu beitragen, sich und seine Kollegen gesund zu führen.
+                </p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">Dr. Frank Mindermann-Nogly</p>
+                <p class="small text-muted">Abteilungsleiter</p>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card-sm testimonial-card">
+                <i class="bi bi-quote"></i>
+                <p class="fst-italic mt-2">
                   Ein psychologisches Meisterwerk das Irene Preussner entwickelt hat. Wir bekamen für unseren Alltag Ideen und Anregungen mit, um diese Erkenntnisse über uns zu verfestigen und damit nachhaltiger zu machen. Ich als Chefin bemerke eine neue Gelassenheit bei mir und den Mitarbeitern im Umgang mit den Kunden und Problemen.
                 </p>
-                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">R. Lehmann</p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">Rebekka Lehmann</p>
                 <p class="small text-muted">Geschäftsführung</p>
               </div>
             </div>
@@ -250,9 +227,9 @@
               <div class="card-sm testimonial-card">
                 <i class="bi bi-quote"></i>
                 <p class="fst-italic mt-2">
-                  Insgesamt war die Erfahrung mit dem Spiel äußerst positiv und bereichernd für unser gesamtes Team. Wir sind überzeugt davon, dass die gewonnenen Erkenntnisse und die gestärkte Teamdynamik einen langanhaltenden positiven Einfluss auf unsere tägliche Arbeit haben werden.
+                  Das Spiel hat eine erstaunliche Magie entfaltet, die unser Team auf eine ganz besondere Weise zusammengebracht hat – eine äußerst positive und bereichernde Erfahrung. Wir sind überzeugt, dass die gewonnenen Erkenntnisse und die gestärkte Teamdynamik einen langanhaltenden Einfluss auf unsere tägliche Arbeit haben werden.
                 </p>
-                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">Dr. L. Börner</p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">Dr. Lars Börner</p>
                 <p class="small text-muted">Inhaber</p>
               </div>
             </div>
@@ -262,23 +239,10 @@
                 <p class="fst-italic mt-2">
                   Wir hatten bereits einiges ausprobiert, mit denen wir auch schlechte Erfahrungen gemacht hatten. Unsere Hoffnung war, dass dadurch etwas Neues entsteht – und diese Hoffnung hat sich für uns absolut bestätigt. Das Spielen hat tatsächlich im Kopf frei gemacht und den Menschen einen anderen, positiven Sinn gegeben.
                 </p>
-                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">R. Haug</p>
+                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">Roland Haug</p>
                 <p class="small text-muted">Geschäftsführer</p>
               </div>
             </div>
-            <div class="col-md-3">
-              <div class="card-sm testimonial-card">
-                <i class="bi bi-quote"></i>
-                <p class="fst-italic mt-2">
-                  MENSCH DENK AN DICH<sup>®</sup> fühlt sich leicht an, geht jedoch schweren Themen nicht
-                  aus dem Weg. Es schafft eine wunderbare Basis, die psychologische Sicherheit im Team
-                  auf feste Füße zu stellen, das wiederum stärkt die Resilienz in der Organisation.
-                </p>
-                <p class="fw-semibold mb-0 mt-3" style="color:var(--sm-dark);">C. Giesemann</p>
-                <p class="small text-muted">Resilienzexpertin & Autorin</p>
-              </div>
-            </div>
-
           </div>
   {% endcall %}
   {% with sections=sections_in_slot[5] %}

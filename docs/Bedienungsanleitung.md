@@ -282,8 +282,8 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | --- | --- |
 | Kopfbereich | Slot 1 |
 | Wirksamer Hebel durch Spielen | Slot 2 |
-| Für Geschäftsführung und Führungskräfte | Slot 3 |
-| Für Personal- und Gesundheitsverantwortliche | Slot 4 |
+| Die transformative Kraft des Spielens | Slot 3 |
+| Entfalte das volle Potential | Slot 4 |
 | Referenzen – Das erzählen unsere Kunden | Slot 5 |
 | Kostenfreie Angebote | Slot 6 |
 
