@@ -241,6 +241,27 @@ def test_consulting_body_text_has_same_size(client):
         "Mentale Gesundheit", "Resiliente Führung", "Engagierte Teams"]
 
 
+def test_application_fields_graphic_on_consulting(client):
+    # Texte links, Grafik rechts, darunter die Kacheln; die Begriffe stehen
+    # nur im Bild, deshalb muss der Alternativtext alle sieben nennen
+    html = client.get("/consulting").get_data(as_text=True)
+    section = html[html.index('id="kraft-des-spielens"'):html.index('id="volles-potential"')]
+    tag = re.search(r'<img src="/static/img/anwendungsfelder\.webp[^>]*>', section)
+    columns = [m.start() for m in re.finditer(r'<div class="col-xl-\d[^"]*">', section)]
+    assert len(columns) == 2
+    for text in ("Seit zehn Jahren", "So vielfältig die", "Das Workshopdesign"):
+        assert columns[0] < section.index(text) < columns[1], text
+    # So hoch wie der Text (custom.css)
+    assert "figure-text-height" in section[columns[1]:tag.start()]
+    assert columns[1] < tag.start() < section.index("Hierarchieübergreifend wirksam")
+    alt = re.search(r'alt="([^"]*)"', tag.group()).group(1)
+    for field in ("Kommunikation und Kooperation", "Betriebliche Gesundheitsförderung",
+                  "Arbeitsschutz und Sicherheitskultur", "Diversity und Inklusion",
+                  "Nachhaltigkeitstransformation", "Kulturwandel und Resilienzförderung",
+                  "Werteentwicklung und -verankerung"):
+        assert field in alt
+
+
 def test_consulting_content(client):
     html = client.get("/consulting").get_data(as_text=True)
     main = html[html.index("<main"):html.index("</main>")]

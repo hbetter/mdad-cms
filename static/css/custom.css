@@ -1238,6 +1238,29 @@ footer.site-footer .sustainability-badge-link:hover {
     margin-top: .6rem;
 }
 
+/* Grafik neben einem Text: ab 1200 px so hoch wie die Textspalte (soweit
+   die Breite reicht), weil das Bild selbst keine Hoehe beansprucht; in
+   schmaleren Fenstern steht sie unter dem Text */
+.figure-text-height {
+    max-width: 690px;
+    margin-inline: auto;
+}
+
+@media (min-width: 1200px) {
+    .figure-text-height {
+        position: relative;
+        max-width: none;
+        height: 100%;
+    }
+    .figure-text-height img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 0;
+    }
+}
+
 /* Einstiegskachel */
 .entry-card {
     border-left: 4px solid var(--sm-maroon) !important;

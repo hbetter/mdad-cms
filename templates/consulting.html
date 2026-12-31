@@ -108,15 +108,23 @@
 
   <!-- DIE TRANSFORMATIVE KRAFT DES SPIELENS: HERAUSFORDERUNGEN LEICHTER UND SCHNELLER MEISTERN -->
   {% call m.section_card("Die transformative Kraft des Spielens", "Herausforderungen leichter und schneller meistern", id="kraft-des-spielens") %}
-          <p>
-            Seit zehn Jahren begleiten wir Unternehmen spielerisch bei unterschiedlichsten Entwicklungs- und Veränderungsvorhaben. Selbst anfängliche Skepsis, da auch schwierige Themen behandelt werden, weicht der Begeisterung darüber, wie leicht Menschen miteinander in den Austausch kommen und wie schnell tragfähige Lösungen entwickelt werden.
-          </p>
-          {# Hier folgt die Grafik "Anwendungsfelder" (Datei wird nachgeliefert),
-             als <img> mit Alternativtext in einer .content-figure #}
-          <p>So vielfältig die Herausforderungen sind, so vielseitig ist der Einsatz von play2change©</p>
-          <p class="mb-4">
-            Das Workshopdesign play2change© ist flexibel anwendbar. Die Spieldynamik fördert zudem die resiliente und lösungsfokussierte Herangehensweise, die kundenspezifischen Inhalte werden über das Kartenset ins Spiel gesetzt.
-          </p>
+          {# Ab 1200 px ist die Grafik so hoch wie der Text links (.figure-text-height) #}
+          <div class="row gy-4 mb-4">
+            <div class="col-xl-5 pe-xxl-5">
+              <p>
+                Seit zehn Jahren begleiten wir Unternehmen spielerisch bei unterschiedlichsten Entwicklungs- und Veränderungsvorhaben. Selbst anfängliche Skepsis, da auch schwierige Themen behandelt werden, weicht der Begeisterung darüber, wie leicht Menschen miteinander in den Austausch kommen und wie schnell tragfähige Lösungen entwickelt werden.
+              </p>
+              <p>So vielfältig die Herausforderungen sind, so vielseitig ist der Einsatz von play2change©</p>
+              <p class="mb-0">
+                Das Workshopdesign play2change© ist flexibel anwendbar. Die Spieldynamik fördert zudem die resiliente und lösungsfokussierte Herangehensweise, die kundenspezifischen Inhalte werden über das Kartenset ins Spiel gesetzt.
+              </p>
+            </div>
+            <div class="col-xl-7">
+              <figure class="content-figure figure-text-height mb-0">
+                <img src="{{ url_for('static', filename='img/anwendungsfelder.webp') }}" alt="Anwendungsfelder von MENSCH DENK AN DICH®: Kommunikation und Kooperation, Betriebliche Gesundheitsförderung, Arbeitsschutz und Sicherheitskultur, Diversity und Inklusion, Nachhaltigkeitstransformation, Kulturwandel und Resilienzförderung, Werteentwicklung und -verankerung" width="1600" height="962" loading="lazy">
+              </figure>
+            </div>
+          </div>
           <div class="row row-cols-1 row-cols-md-3 g-3 mb-5">
             <div class="col">
               <div class="card-sm h-100 text-center">
