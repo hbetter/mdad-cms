@@ -169,11 +169,12 @@ def test_academy_buttons_lead_to_contact_sections(client):
 def test_academy_sections_in_order(client):
     main = academy_main(client)
     kickers = ["Akademie", "Dein Booster im Veränderungsprozess",
-               "Stimmen aus der Zertifizierung", "Zertifizierung",
+               "Feedback von zertifizierten Spiele Coaches", "Zertifizierung",
                "Deine Trainerin"]
     positions = [main.index(f'<p class="kicker mb-2">{kicker}</p>') for kicker in kickers]
     assert positions == sorted(positions)
     assert main.count('class="kicker') == len(kickers)
+    assert "Die 2-tägige Qualifizierung beinhaltet:" in main
     for removed in ("Aus der Sackgasse ins Handeln kommen", "learning-path", "TODO"):
         assert removed not in main
 
@@ -546,8 +547,12 @@ def test_offer_buttons_lead_to_contact_sections(client):
     # Je zweimal: Angebotskachel und unter den Videos der "Einblicke"
     assert index.count(spielraum.format("")) == 2
     assert consulting.count(spielraum.format(" btn-lg")) == 2
-    assert index.count('href="/contact#zertifizierung" class="btn btn-maroon">'
-                       'Zertifizierung anfragen</a>') == 2
+    # Spiele Coach: Angebotskachel "Zertifizierung", "Einblicke" "Qualifizierung"
+    offers, insights = index.split("Spielend vorankommen")
+    coach = 'href="/contact#zertifizierung" class="btn btn-maroon">{} anfragen</a>'
+    assert offers.count(coach.format("Zertifizierung")) == 1
+    assert insights.count(coach.format("Qualifizierung")) == 1
+    assert index.count('href="/contact#zertifizierung"') == 2
     for path in ("/consulting", "/academy"):
         assert f'href="{path}" class="btn btn-maroon">Mehr erfahren</a>' in index
     for page in (index, consulting):

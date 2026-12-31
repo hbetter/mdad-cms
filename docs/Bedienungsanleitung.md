@@ -268,7 +268,7 @@ Jede dieser Seiten besteht aus festen Abschnitten. **Zwischen** den festen Absch
 | --- | --- |
 | Kopfbereich „Werde Spiele Coach“ | Slot 1 |
 | Dein Booster im Veränderungsprozess | Slot 2 |
-| Stimmen aus der Zertifizierung | Slot 3 |
+| Feedback von zertifizierten Spiele Coaches | Slot 3 |
 | Zertifizierung | Slot 4 |
 | Deine Trainerin | Slot 5 |
 
@@ -519,11 +519,11 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 
 Manche Inhalte stehen fest im Aufbau der Website und lassen sich nicht über die Administration ändern. Für Änderungen daran bitte Bescheid geben:
 
-- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Stimmen aus der Zertifizierung“) und ihre Texte
+- die **festen Abschnitte** der Seiten (z. B. „Auszeichnungen“, „Projektpartner“, „Feedback von zertifizierten Spiele Coaches“) und ihre Texte
 - die **Fotos** in den festen Abschnitten. Neue Fotos bitte schicken, am besten in voller Größe und im Querformat
 - die **Navigation** und den **Fußbereich**
 - die Seite **„Kontakt“** mit ihren Texten und Buttons
-- die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
+- die **Buttons** in den festen Abschnitten. „Spielraum anfragen“ (Startseite und Beratung) und „Zertifizierung anfragen“ bzw. „Qualifizierung anfragen“ (Startseite) sowie alle Buttons in den festen Abschnitten der Akademie-Seite führen zum passenden Abschnitt der Seite „Kontakt“; dort öffnet ein weiterer Button das Formular. „Mehr erfahren“ auf der Startseite führt zur Seite Beratung bzw. Akademie
 - die **Videos** auf der Startseite und die **Twiggy-Animation** auf der Akademie-Seite
 - die Seite **„Begriffe verständlich erklärt“** (Lexikon) und die **gepunktet unterstrichenen Begriffe** in den festen Texten von Startseite, Beratung, Akademie und Kontakt. Wer mit der Maus kurz auf einem solchen Begriff bleibt oder ihn antippt, sieht die Erklärung in einem Fenster
 - **Impressum** und **Datenschutz**. Im Impressum steht auch der **Bildnachweis** für die Fotos von Sebastian Höhn; kommen Fotos von anderen Fotografen dazu, bitte den Namen mitschicken
