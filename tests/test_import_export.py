@@ -51,6 +51,8 @@ def content(app, admin_id, admin_client):
     login(member_client, "m@example.org")
     member_client.post("/account/photo", content_type="multipart/form-data",
                        data={"photo": (image_bytes(), "ich.png")})
+    create_article(app, member, title="Entwurf eines Mitglieds", status="submitted",
+                   submitted_at=datetime(2030, 2, 3, 4, 5), order_number=99)
     return member
 
 
@@ -71,6 +73,11 @@ def test_export_zip(app, admin_client, content):
     assert "export_hinweise.txt" not in names
     assert "m@example.org" in users and "$2b$" in users
     assert "Beitrag mit Bild" in articles
+
+
+def test_export_question_counts_all_articles(admin_client, content):
+    html = admin_client.get("/dashboard").get_data(as_text=True)
+    assert "<li>2 Beiträge</li>" in html  # veroeffentlichter Beitrag und Entwurf
 
 
 def test_export_warns_about_missing_images(app, admin_client, content):
@@ -104,12 +111,17 @@ def test_roundtrip_via_zip(app, admin_client, content, tmp_path):
                                  data={"files": [(io.BytesIO(zip_data), "export.zip")]})
     assert response.headers["Location"] == "/dashboard"
     html = admin_client.get("/dashboard").get_data(as_text=True)
-    assert "Import abgeschlossen: 1 Beiträge, 1 Sektionen, 1 Termine, 1 neuer Nutzer" in html
+    assert "Import abgeschlossen: 2 Beiträge, 1 Sektionen, 1 Termine, 1 neuer Nutzer" in html
     assert "2 Bilder und 1 Profilfotos" in html
 
     with app.app_context():
-        article = Article.query.one()
+        article = Article.query.filter_by(title="Beitrag mit Bild").one()
         assert (article.title, article.is_banner, article.order_number) == ("Beitrag mit Bild", True, 10)
+        assert article.status == "published" and article.author.username == "admin"
+        draft = Article.query.filter_by(title="Entwurf eines Mitglieds").one()
+        assert (draft.status, draft.submitted_at, draft.order_number) == (
+            "submitted", datetime(2030, 2, 3, 4, 5), 20)
+        assert draft.author.email == "m@example.org"
         section = Section.query.one()
         assert (section.slot_index_index, section.slot_position_index) == (2, 1)
         event = Event.query.one()
@@ -125,10 +137,11 @@ def test_roundtrip_via_zip(app, admin_client, content, tmp_path):
 
 def test_reimport_with_banner_is_refused(app, admin_client, content):
     zip_data = admin_client.get("/export").data
+    before = count(app, Article)
     admin_client.post("/import", content_type="multipart/form-data",
                       data={"files": [(io.BytesIO(zip_data), "export.zip")]})
     assert "Es existiert bereits ein Banner" in admin_client.get("/dashboard").get_data(as_text=True)
-    assert count(app, Article) == 1
+    assert count(app, Article) == before == 2  # nichts importiert
 
 
 def test_import_into_existing_data_updates_profiles(app, admin_client, content):
@@ -140,7 +153,7 @@ def test_import_into_existing_data_updates_profiles(app, admin_client, content):
     admin_client.post("/import", content_type="multipart/form-data",
                       data={"files": [(io.BytesIO(zip_data), "export.zip")]})
     assert "1 bestehendes Profil aktualisiert" in admin_client.get("/dashboard").get_data(as_text=True)
-    assert count(app, Article) == 2
+    assert count(app, Article) == 4  # beide Beitraege (auch der Entwurf) erneut angelegt
     # Bestehendes Konto bleibt, nur das Profil(foto) wird ersetzt
     assert count(app, User) == 2
     assert uploaded_files(app, "avatars") != old_photo
@@ -280,6 +293,53 @@ def test_article_order_numbers_follow_existing(app, admin_id, tmp_path):
         numbers = {a.title: a.order_number for a in Article.query.all()}
     assert (numbers["Erster"], numbers["Zweiter"], numbers["Dritter"]) == (30, 40, 50)
 
+
+
+def test_article_without_status_columns_is_published_by_importer(app, admin_id, tmp_path):
+    # Aeltere Exporte ohne die Spalten status/author: wie bisher
+    write_csv(tmp_path, "articles.csv", ["title", "body"], [["Alt", "B"]])
+    run_import(app, tmp_path, admin_id)
+    with app.app_context():
+        article = Article.query.one()
+        assert (article.status, article.user_id) == ("published", admin_id)
+        assert (article.submitted_at, article.published_at) == (None, None)
+
+
+def test_article_status_dates_and_author(app, admin_id, tmp_path):
+    member = create_member(app, "m@example.org")
+    columns = ["title", "body", "status", "submitted_at", "published_at", "author"]
+    write_csv(tmp_path, "articles.csv", columns, [
+        ["Entwurf", "B", "draft", "", "", "m@example.org"],
+        ["Eingereicht", "B", "SUBMITTED", "2026-12-01 10:00", "", "M@Example.org"],
+        ["Veröffentlicht", "B", "published", "2026-11-01 09:00", "2026-11-02 18:30", "m@example.org"],
+        ["Neu im Import", "B", "", "", "2020-02-02", "neu@example.org"],
+    ])
+    write_csv(tmp_path, "users.csv", ["username", "email"], [["neu@example.org", "neu@example.org"]])
+    run_import(app, tmp_path, admin_id)
+    with app.app_context():
+        articles = {a.title: a for a in Article.query.all()}
+        assert articles["Entwurf"].status == "draft"
+        assert articles["Entwurf"].user_id == member
+        submitted = articles["Eingereicht"]
+        assert (submitted.status, submitted.user_id) == ("submitted", member)
+        assert submitted.submitted_at == datetime(2026, 12, 1, 9)  # UTC
+        published = articles["Veröffentlicht"]
+        assert published.published_at == datetime(2026, 11, 2, 17, 30)
+        new = articles["Neu im Import"]
+        assert new.status == "published"
+        assert new.published_at == datetime(2020, 2, 1, 23)
+        assert new.author.username == "neu@example.org"
+
+
+@pytest.mark.parametrize("row,message", [
+    (["T", "B", "geheim", "", "0"], "status „geheim“"),
+    (["T", "B", "draft", "", "1"], "Banner ist nur bei veröffentlichten Beiträgen"),
+    (["T", "B", "", "gibtsnicht@example.org", "0"], "author „gibtsnicht@example.org“ ist kein vorhandenes Konto"),
+])
+def test_article_status_errors(app, admin_id, tmp_path, row, message):
+    write_csv(tmp_path, "articles.csv", ["title", "body", "status", "author", "is_banner"], [row])
+    assert message in import_errors(app, tmp_path, admin_id)
+    assert count(app, Article) == 0
 
 def test_import_sections_with_slots_and_images(app, admin_id, tmp_path):
     existing = create_section(app, admin_id, on_index=True, slot_index_index=1, slot_position_index=1)

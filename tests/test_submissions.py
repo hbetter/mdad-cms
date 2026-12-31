@@ -2,6 +2,7 @@
 einreichen, zurueckziehen, pruefen, veroeffentlichen, ablehnen,
 Korrespondenz und E-Mail-Benachrichtigungen."""
 
+import csv
 import io
 import re
 import zipfile
@@ -512,13 +513,20 @@ def test_deleting_admin_keeps_correspondence(app, admin_client, member_id):
         assert (message.sender_id, message.sender_name) == (None, "Redaktion")
 
 
-def test_export_contains_only_published(app, admin_client, admin_id, member_id):
+def test_export_contains_all_states_with_author(app, admin_client, admin_id, member_id):
+    # Entwuerfe und Einreichungen werden mit Zustand und Verfasserin
+    # exportiert, damit sie beim Import wieder dem Mitglied gehoeren.
     create_article(app, admin_id, title="Veröffentlicht")
     community_article(app, member_id, status=STATUS_DRAFT)
     response = admin_client.get("/export")
     with zipfile.ZipFile(io.BytesIO(response.data)) as zf:
-        articles = zf.read("articles.csv").decode("utf-8-sig")
-    assert "Veröffentlicht" in articles and "Community-Artikel" not in articles
+        rows = list(csv.DictReader(io.StringIO(zf.read("articles.csv").decode("utf-8-sig")),
+                                   delimiter=";"))
+    by_title = {row["title"]: row for row in rows}
+    assert (by_title["Veröffentlicht"]["status"], by_title["Veröffentlicht"]["author"]) == (
+        "published", "admin")
+    assert (by_title["Community-Artikel"]["status"], by_title["Community-Artikel"]["author"]) == (
+        "draft", "mitglied@example.org")
 
 
 def test_member_manual(member_client):

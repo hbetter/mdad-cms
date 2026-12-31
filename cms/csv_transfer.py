@@ -31,7 +31,8 @@ from PIL import Image, ImageOps
 from flask import current_app
 
 from cms.models import (
-    db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER, STATUS_PUBLISHED,
+    db, Article, Section, Event, Profile, User, PROFILE_FUNCTIONS, ROLES, ROLE_MEMBER, STATUS_LABELS,
+    STATUS_PUBLISHED,
     VISIBILITY_CHOICES, VISIBILITY_MEMBERS,
 )
 from cms import images as image_tools
@@ -53,6 +54,9 @@ FILES = (ARTICLE_FILE, SECTION_FILE, EVENT_FILE, USER_FILE)
 # angelegt).
 # Beitraege: "image_fit" = auto (oder leer) / cover / contain / blur; das Bild
 # wird nie zugeschnitten, nur verkleinert (siehe images.py).
+# "status" (leer = published), "submitted_at" und "published_at" wie im
+# Modell; "author" = Nutzername der Verfasserin (leer = die importierende
+# Person). Die Korrespondenz (ArticleMessage) wird nicht uebertragen.
 # Sektionen: "image_orientation" ist wie im Upload-Formular kein Modellfeld:
 # leer = Bild unveraendert uebernehmen, "landscape"/"portrait" = wie beim
 # Upload in der Administration zuschneiden und als WebP speichern.
@@ -60,6 +64,7 @@ ARTICLE_COLUMNS = [
     "id", "title", "description", "body", "image_filename", "image_fit",
     "on_index", "on_consulting", "on_academy", "on_stories", "is_banner",
     "order_number", "col_size", "updated_at",
+    "status", "submitted_at", "published_at", "author",
 ]
 SECTION_PAGES = ("index", "consulting", "academy")
 SECTION_COLUMNS = [
@@ -330,18 +335,17 @@ def export_to_dir(target_dir):
     warnings = []
     images = set()
 
-    # Nur veroeffentlichte Beitraege: Entwuerfe und Einreichungen der
-    # Mitglieder wuerden beim Import sonst als Admin-Beitraege erscheinen.
-    articles = (
-        Article.query.filter_by(status=STATUS_PUBLISHED)
-        .order_by(Article.order_number.asc(), Article.id.asc()).all()
-    )
+    # Alle Beitraege in jedem Zustand, mit Verfasserin (Spalte "author"),
+    # damit Entwuerfe und Einreichungen der Mitglieder beim Import wieder
+    # ihnen gehoeren.
+    articles = Article.query.order_by(Article.order_number.asc(), Article.id.asc()).all()
     _write_csv(os.path.join(target_dir, ARTICLE_FILE), ARTICLE_COLUMNS, [
         [c.id, c.title, c.description or "", c.body, c.image_filename or "", c.image_fit,
          _format_bool(c.on_index), _format_bool(c.on_consulting),
          _format_bool(c.on_academy), _format_bool(c.on_stories),
          _format_bool(c.is_banner), c.order_number, c.col_size,
-         _format_datetime(c.updated_at)]
+         _format_datetime(c.updated_at), c.status, _format_datetime(c.submitted_at),
+         _format_datetime(c.published_at), c.author.username if c.author else ""]
         for c in articles
     ])
     images.update(c.image_filename for c in articles if c.image_filename)
@@ -542,7 +546,16 @@ def _parse_articles(path, images, errors):
             fit = (_text(row, "image_fit") or "auto").lower()
             if fit != "auto" and fit not in image_tools.FIT_VALUES:
                 raise ValueError(f"image_fit „{fit}“ muss leer, auto, cover, contain oder blur sein")
+            status = (_text(row, "status") or STATUS_PUBLISHED).lower()
+            if status not in STATUS_LABELS:
+                raise ValueError(f"status „{status}“ muss leer, {', '.join(STATUS_LABELS)} sein")
+            is_banner = _parse_bool(row.get("is_banner"))
+            if is_banner and status != STATUS_PUBLISHED:
+                raise ValueError("Banner ist nur bei veröffentlichten Beiträgen möglich")
             parsed.append({
+                "line": line, "status": status, "author": _text(row, "author"),
+                "submitted_at": _parse_datetime(row["submitted_at"]) if _text(row, "submitted_at") else None,
+                "published_at": _parse_datetime(row["published_at"]) if _text(row, "published_at") else None,
                 "title": title, "body": body,
                 "description": _plain(row, "description"),
                 "image": image, "fit": fit,
@@ -550,7 +563,7 @@ def _parse_articles(path, images, errors):
                 "on_consulting": _parse_bool(row.get("on_consulting")),
                 "on_academy": _parse_bool(row.get("on_academy")),
                 "on_stories": _parse_bool(row.get("on_stories")),
-                "is_banner": _parse_bool(row.get("is_banner")),
+                "is_banner": is_banner,
                 "order_number": _parse_int(row.get("order_number"), 0),
                 "col_size": _text(row, "col_size"),
                 "updated_at": _parse_datetime(row["updated_at"]) if _text(row, "updated_at") else None,
@@ -720,8 +733,9 @@ def _apply_profile(profile, data, images):
 
 
 def import_from_dir(source_dir, user):
-    """Liest articles.csv, sections.csv und events.csv (soweit vorhanden) aus
-    source_dir und legt die Eintraege neu an, mit user als Autor. Alles oder
+    """Liest articles.csv, sections.csv, events.csv und users.csv (soweit
+    vorhanden) aus source_dir und legt die Eintraege neu an, mit user als
+    Autor (Beitraege: Spalte "author", sonst user). Alles oder
     nichts: bei einem Fehler wird nichts gespeichert und CsvImportError
     ausgeloest. Liefert die Anzahlen der angelegten Datensaetze."""
     from cms.views import DEFAULT_COL_SIZE, place_section_in_slot
@@ -736,6 +750,7 @@ def import_from_dir(source_dir, user):
     sections = _parse_sections(os.path.join(source_dir, SECTION_FILE), images, errors) if SECTION_FILE in present else []
     events = _parse_events(os.path.join(source_dir, EVENT_FILE), errors) if EVENT_FILE in present else []
     users = _parse_users(os.path.join(source_dir, USER_FILE), images, errors) if USER_FILE in present else []
+    _check_authors(articles, users, errors)
     if errors:
         raise CsvImportError(errors)
 
@@ -753,6 +768,40 @@ def import_from_dir(source_dir, user):
         item["order_number"] = next_number + offset * ORDER_STEP
 
     try:
+        # Nutzer zuerst, damit die Spalte "author" der Beitraege auch neu
+        # angelegte Konten findet. Neue Konten werden angelegt (mit
+        # Passwort-Hash aus der CSV). Bestehende Konten (gleicher Nutzername oder gleiche E-Mail) behalten
+        # Rolle, Sperre und Passwort; nur ihr Profil wird uebernommen.
+        replaced_photos = []
+        new_users = updated_users = 0
+        for u in users:
+            with db.session.no_autoflush:
+                existing = User.query.filter(db.or_(
+                    User.username == u["username"],
+                    *([User.email == u["email"], User.username == u["email"]] if u["email"] else []),
+                )).first()
+            if existing is None:
+                account = User(
+                    username=u["username"], email=u["email"], role=u["role"], is_active=u["is_active"],
+                    password_hash=u["password_hash"] or _unusable_password_hash(),
+                    created_at=u["created_at"] or now, last_login_at=u["last_login_at"],
+                )
+                db.session.add(account)
+                new_users += 1
+            else:
+                account = existing
+                if u["profile"]:
+                    updated_users += 1
+            if u["profile"]:
+                profile = account.profile
+                if profile is None:
+                    profile = Profile(user=account, first_name="", last_name="", city="")
+                    db.session.add(profile)
+                elif u["profile"]["photo"] and profile.photo_filename:
+                    replaced_photos.append(profile.photo_filename)
+                _apply_profile(profile, u["profile"], images)
+            db.session.flush()
+
         for c in articles:
             image_filename, image_fit = (
                 images.store_article(c["image"], c["fit"]) if c["image"] else (None, "cover")
@@ -764,7 +813,12 @@ def import_from_dir(source_dir, user):
                 on_academy=c["on_academy"], on_stories=c["on_stories"],
                 is_banner=c["is_banner"], order_number=c["order_number"],
                 col_size=c["col_size"] or DEFAULT_COL_SIZE,
-                updated_at=c["updated_at"] or now, user_id=user.id,
+                updated_at=c["updated_at"] or now,
+                user_id=_find_user(c["author"]).id if c["author"] else user.id,
+                # Neu angelegt, kein Zustandswechsel: daher nicht ueber
+                # submissions.change_status() (keine Korrespondenz, keine Mail).
+                status=c["status"], submitted_at=c["submitted_at"],
+                published_at=c["published_at"],
             ))
 
         new_sections = []
@@ -801,39 +855,6 @@ def import_from_dir(source_dir, user):
                 user_id=user.id,
             ))
 
-        # Nutzer: neue Konten werden angelegt (mit Passwort-Hash aus der CSV).
-        # Bestehende Konten (gleicher Nutzername oder gleiche E-Mail) behalten
-        # Rolle, Sperre und Passwort; nur ihr Profil wird uebernommen.
-        replaced_photos = []
-        new_users = updated_users = 0
-        for u in users:
-            with db.session.no_autoflush:
-                existing = User.query.filter(db.or_(
-                    User.username == u["username"],
-                    *([User.email == u["email"], User.username == u["email"]] if u["email"] else []),
-                )).first()
-            if existing is None:
-                account = User(
-                    username=u["username"], email=u["email"], role=u["role"], is_active=u["is_active"],
-                    password_hash=u["password_hash"] or _unusable_password_hash(),
-                    created_at=u["created_at"] or now, last_login_at=u["last_login_at"],
-                )
-                db.session.add(account)
-                new_users += 1
-            else:
-                account = existing
-                if u["profile"]:
-                    updated_users += 1
-            if u["profile"]:
-                profile = account.profile
-                if profile is None:
-                    profile = Profile(user=account, first_name="", last_name="", city="")
-                    db.session.add(profile)
-                elif u["profile"]["photo"] and profile.photo_filename:
-                    replaced_photos.append(profile.photo_filename)
-                _apply_profile(profile, u["profile"], images)
-            db.session.flush()
-
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -851,6 +872,22 @@ def import_from_dir(source_dir, user):
             "users": new_users, "users_updated": updated_users,
             "images": sum(1 for n in images.created if not n.startswith("avatars/")),
             "photos": sum(1 for n in images.created if n.startswith("avatars/"))}
+
+
+def _find_user(name):
+    """Konto zu einem Nutzernamen oder einer E-Mail-Adresse (Spalte "author")."""
+    with db.session.no_autoflush:
+        return User.query.filter(db.or_(User.username == name, User.email == name.lower())).first()
+
+
+def _check_authors(articles, users, errors):
+    # "author" muss ein vorhandenes oder in users.csv enthaltenes Konto sein.
+    known = {key for u in users for key in (u["username"], u["email"]) if key}
+    for c in articles:
+        name = c["author"]
+        if name and name not in known and name.lower() not in known and _find_user(name) is None:
+            errors.append(f"{ARTICLE_FILE} Zeile {c['line']}: author „{name}“ ist kein vorhandenes "
+                          f"Konto und steht nicht in {USER_FILE} (leer lassen = importierende Person)")
 
 
 def _unusable_password_hash():

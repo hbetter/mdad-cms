@@ -509,7 +509,7 @@ Ganz unten auf „Mein Profil“ unter **„Konto löschen“**, mit deinem Pass
 
 Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur nach Absprache benutzen.**
 
-- **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter. Artikel aus der Community sind nur enthalten, wenn sie veröffentlicht sind.
+- **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter. Artikel aus der Community sind in jedem Zustand enthalten (auch Entwürfe und Einreichungen), samt Verfasserin und Datum der Einreichung und Veröffentlichung. Nicht enthalten ist die Korrespondenz zu den Artikeln.
   **Achtung:** Die Datei enthält persönliche Daten aller Mitglieder. Sie darf nicht per E-Mail verschickt oder in gemeinsamen Ordnern abgelegt werden.
 - **Import** spielt eine solche Sicherung wieder ein. Jeder Import legt Beiträge, Termine und Sektionen **neu** an – zweimal importieren bedeutet also alles doppelt.
 

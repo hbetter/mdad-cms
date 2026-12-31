@@ -714,7 +714,7 @@ def dashboard():
         # Gesamtzahlen fuer die Rueckfrage vor dem Export (der Export umfasst
         # alle Eintraege, nicht nur die des angemeldeten Nutzers).
         export_counts={
-            "articles": Article.query.filter_by(status=STATUS_PUBLISHED).count(),
+            "articles": Article.query.count(),  # alle Zustaende, wie im Export
             "sections": Section.query.count(),
             "events": Event.query.count(),
             "users": User.query.count(),
