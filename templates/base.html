@@ -549,6 +549,32 @@
             if (modal) { bootstrap.Modal.getOrCreateInstance(modal).show(); }
         });
     </script>
+    <script>
+        // Silbentrennung (custom.css): "play2change©" nie trennen, auch nicht
+        // in Texten aus der Datenbank. Feste Ueberschriften: Filter keep_terms.
+        (function () {
+            var term = /play2change©?/i;
+            var walker = document.createTreeWalker(document.getElementById("main"), NodeFilter.SHOW_TEXT);
+            var nodes = [];
+            while (walker.nextNode()) {
+                if (term.test(walker.currentNode.data) &&
+                    !walker.currentNode.parentElement.closest("script, style, textarea, select, title, .text-nowrap")) {
+                    nodes.push(walker.currentNode);
+                }
+            }
+            nodes.forEach(function (node) {
+                var match;
+                while ((match = term.exec(node.data))) {
+                    var found = node.splitText(match.index);
+                    node = found.splitText(match[0].length);
+                    var span = document.createElement("span");
+                    span.className = "text-nowrap";
+                    found.replaceWith(span);
+                    span.appendChild(found);
+                }
+            });
+        })();
+    </script>
     <!-- Erzwingt einheitliches Styling fuer eingebettete AC-Formulare
          (siehe static/css/ac-formulare.css) und blendet vergangene
          Termine aus deren Auswahllisten aus. -->

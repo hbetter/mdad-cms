@@ -1247,6 +1247,13 @@ footer.site-footer .sustainability-badge-link:hover {
     }
 }
 
+/* Einleitung neben dem Foto (Index, Beratung): ab xl 20 px statt 16 px */
+@media (min-width: 1200px) {
+    .text-larger-xl {
+        font-size: 1.25rem;
+    }
+}
+
 /* Einstiegskachel */
 .entry-card {
     border-left: 4px solid var(--sm-maroon) !important;

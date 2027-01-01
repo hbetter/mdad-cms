@@ -56,7 +56,8 @@ Gilt für alle öffentlichen Seiten. Keine Zwischengrößen einführen.
   Filter, Schildchen, Infofenster, Formularbeschriftung, Fußzeile): `small` bzw.
   `.875rem` (14 px).
 - **Kicker, Tabellentitel, Themen-Schildchen im Lexikon:** `.8rem` (12,8 px).
-- **Ausnahmen:** Button in der Kopfzeile auf dem Smartphone (12 px); Zahlen im
+- **Ausnahmen:** Einleitung neben dem Foto im Kopfbereich von Startseite und
+  Beratung ab 1200 px (`.text-larger-xl`, 20 px); Button in der Kopfzeile auf dem Smartphone (12 px); Zahlen im
   „Faktencheck“; die hervorgehobenen Sätze „Zukunftsgestaltung ist keine Frage des
   Glücks, …“ (Startseite) und „Wir spielen nicht, …“ (Beratung), beide `h4`;
   Untertitel auf der Seite eines Beitrags (`lead`); Name in der Fußzeile (`h5`);

@@ -634,6 +634,12 @@ def test_references_on_consulting_page(app, client, admin_id):
     assert "Das erzählen unsere Kunden" not in client.get("/").get_data(as_text=True)
 
 
+def test_script_keeps_play2change_unhyphenated(client):
+    # Das Skript steht in base.html und gilt deshalb auf allen Seiten
+    for path in ("/", "/consulting", "/academy", "/stories", "/contact", "/lexicon"):
+        assert "var term = /play2change©?/i;" in client.get(path).get_data(as_text=True), path
+
+
 def test_font_sizes_follow_rules(app, client):
     # Regeln in CLAUDE.md, "Schriftgrößen": Fliesstext ohne Groessenklasse, im
     # CSS unter 16 px nur .875rem und .8rem
