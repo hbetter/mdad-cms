@@ -1143,10 +1143,6 @@ footer.site-footer .sustainability-badge-link:hover {
     box-shadow: 0 .5rem 1.25rem rgba(40, 19, 81, .12) !important;
     color: var(--sm-ink);
 }
-/* Lange Woerter mit Trennstrich umbrechen */
-.community-tile .card-body {
-    hyphens: auto;
-}
 .community-tile .card-img-top {
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -1315,7 +1311,8 @@ footer.site-footer .sustainability-badge-link:hover {
     scroll-margin-top: 110px;
 }
 
-/* Silbentrennung in Ueberschriften: erst ab 8 Zeichen */
+/* Silbentrennung im Inhaltsbereich und in Ueberschriften: erst ab 8 Zeichen */
+#main,
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6,
 .display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
@@ -1323,6 +1320,10 @@ h1, h2, h3, h4, h5, h6,
     hyphens: auto;
     hyphenate-limit-chars: 8 4 3;
     overflow-wrap: break-word;
+}
+#main :is(.btn, .badge, input, textarea, select, code) {
+    -webkit-hyphens: manual;
+    hyphens: manual;
 }
 
 /* Terminbuchung (Microsoft Bookings im iframe) */

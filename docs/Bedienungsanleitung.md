@@ -155,6 +155,7 @@ Tipp: `##` nach ein bis drei Sätzen setzen.
 ### Text gestalten
 
 - **Zeilenumbrüche** bleiben so, wie du sie tippst.
+- **Silbentrennung:** Lange Wörter trennt der Browser am Zeilenende automatisch. Bitte tippe keine Trennstriche von Hand, sonst stehen sie auf anderen Bildschirmbreiten mitten in der Zeile.
 - **Fett:** `<strong>wichtig</strong>`
 - **Kursiv:** `<em>betont</em>`
 - **Link:** `<a href="https://www.beispiel.de">Linktext</a>`
