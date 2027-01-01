@@ -1,4 +1,5 @@
-"""Bildverarbeitung fuer Beitragsbilder (Article).
+"""Bildverarbeitung fuer Beitragsbilder (Article) und Dateinamen aller
+Beitrags- und Sektionsbilder (new_image_name).
 
 Beitragsbilder werden beim Speichern nicht mehr zugeschnitten, sondern nur
 auf hoechstens MAX_SIDE Pixel verkleinert und als WebP gespeichert
@@ -22,6 +23,14 @@ import re
 from uuid import uuid4
 
 from PIL import Image, ImageChops, ImageOps, ImageStat
+
+from cms.models import slugify
+
+# Unterordner von data/uploads. In der Datenbank (image_filename) steht der
+# Name samt Unterordner, z. B. "articles/innovationstag-pflege-3aa1622a.webp".
+ARTICLE_SUBFOLDER = "articles"
+SECTION_SUBFOLDER = "sections"
+NAME_MAX_LENGTH = 60  # Titelanteil im Dateinamen
 
 MAX_SIDE = 1600
 # Seitenverhaeltnis der Bildflaeche oben in den Beitragkarten
@@ -119,10 +128,25 @@ def trim_background(img, tolerance=24):
     return img.crop(bbox)
 
 
-def save_article_image(source, filename, upload_folder, fit="auto"):
+def new_image_name(upload_folder, subfolder, title, extension="webp"):
+    """Freier Name "<subfolder>/<titel>-<8 Zufallszeichen>.<extension>", legt
+    den Unterordner an. Der Zufallsanhang verhindert, dass Bilder gleich
+    betitelter Eintraege sich ueberschreiben, und sorgt dafuer, dass ein
+    ersetztes Bild eine neue Adresse bekommt (Browser behalten Bilder 7 Tage)."""
+    os.makedirs(os.path.join(upload_folder, subfolder), exist_ok=True)
+    stem = slugify(re.sub(r"<[^>]*>", " ", title or ""), fallback="bild")
+    stem = stem[:NAME_MAX_LENGTH].rstrip("-")
+    while True:
+        name = f"{subfolder}/{stem}-{uuid4().hex[:8]}.{extension}"
+        if not os.path.exists(os.path.join(upload_folder, name)):
+            return name
+
+
+def save_article_image(source, filename, upload_folder, title, fit="auto"):
     """Verkleinert das Bild (ohne Zuschnitt), speichert es als WebP in
-    upload_folder und liefert (neuer_dateiname, image_fit). source ist ein
-    Pfad oder ein Datei-Objekt. Loest ValueError aus, wenn es kein Bild ist."""
+    upload_folder/articles und liefert (neuer_name, image_fit); der Name
+    entsteht aus title (new_image_name). source ist ein Pfad oder ein
+    Datei-Objekt. Loest ValueError aus, wenn es kein Bild ist."""
     try:
         img = _open(source)
     except Exception:
@@ -137,8 +161,7 @@ def save_article_image(source, filename, upload_folder, fit="auto"):
         img = trim_background(img)
     img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
 
-    os.makedirs(upload_folder, exist_ok=True)
-    new_name = f"{uuid4().hex}.webp"
+    new_name = new_image_name(upload_folder, ARTICLE_SUBFOLDER, title)
     img.save(os.path.join(upload_folder, new_name), "WEBP", quality=85, method=6)
     return new_name, fit
 

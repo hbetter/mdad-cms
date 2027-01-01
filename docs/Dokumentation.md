@@ -13,7 +13,7 @@ Diese Dokumentation hat zwei Teile:
 
 Für die Mitarbeiterinnen gibt es zusätzlich eine allgemeinverständliche **Bedienungsanleitung** ohne technische Begriffe: `docs/Bedienungsanleitung.md`. Für Community-Mitglieder gibt es eine eigene **Anleitung**: `docs/Anleitung-Community.md` (im Konto unter dem Reiter „Anleitung“, nur für Mitglieder).
 
-Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“); am 29.12.2026: Kontaktseite `/contact`, `/sitemap.xml` vervollständigt, `/robots.txt` ergänzt, Formulartitel aus ActiveCampaign (A6), Buttons „Spielraum anfragen“ und „Zertifizierung anfragen“ führen zur Kontaktseite, „Bekannt aus“ steht auf der Indexseite vor „Kostenfreies Angebot“ (Slots 5 und 6 getauscht), „Projektpartner“ hinter „Einblicke“ (Slots 8 und 9 getauscht); am 30.12.2026: Texte und Kacheln der Indexseite überarbeitet, Termine dort entfernt; am 31.12.2026: CSV-Export/-Import der Beiträge mit Zustand, Einreichungs- und Veröffentlichungsdatum und Verfasserin (A6), danach eigene Seiten für Beiträge (`/stories/<slug>`, Umleitung alter WordPress-Adressen), der Bereich „Dateien“ für PDFs und Bilder im Text (`files.py`) und Spalte `slug` sowie Ordner `files/` im CSV-Transfer (A6); am 01.01.2027: „Dateien“ mit kopierbarem PDF-Link und verlinkten Beiträgen. Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
+Stand: 26.10.2026, Commit `24e6e9a`; alle beschriebenen Funktionen sind committet. Ergänzt am 18.12.2026: automatisierte Tests (B5 „Tests“); am 19.12.2026: Bedienungsanleitung in der Administration (`/admin/manual`) sowie Artikel aus der Community mit Einreichen, Prüfen, Korrespondenz und Mitglieder-Anleitung (A7, `submissions.py`), danach die Ansicht als Mitglied (A5, `view_as.py`); am 23.12.2026: Anweisungen für Claude (`CLAUDE.md`, `.claude/settings.json`, siehe B5); am 27.12.2026: Anwendungscode im Paket `cms/` (B1 „Module“); am 29.12.2026: Kontaktseite `/contact`, `/sitemap.xml` vervollständigt, `/robots.txt` ergänzt, Formulartitel aus ActiveCampaign (A6), Buttons „Spielraum anfragen“ und „Zertifizierung anfragen“ führen zur Kontaktseite, „Bekannt aus“ steht auf der Indexseite vor „Kostenfreies Angebot“ (Slots 5 und 6 getauscht), „Projektpartner“ hinter „Einblicke“ (Slots 8 und 9 getauscht); am 30.12.2026: Texte und Kacheln der Indexseite überarbeitet, Termine dort entfernt; am 31.12.2026: CSV-Export/-Import der Beiträge mit Zustand, Einreichungs- und Veröffentlichungsdatum und Verfasserin (A6), danach eigene Seiten für Beiträge (`/stories/<slug>`, Umleitung alter WordPress-Adressen), der Bereich „Dateien“ für PDFs und Bilder im Text (`files.py`) und Spalte `slug` sowie Ordner `files/` im CSV-Transfer (A6); am 01.01.2027: „Dateien“ mit kopierbarem PDF-Link und verlinkten Beiträgen, Beitrags- und Sektionsbilder in eigenen Ordnern und nach dem Titel benannt (B1 „Ablage der Uploads“). Der Nutzerbereich kam mit `38b402c`, Nutzermenü und Passwort-Richtlinie mit `5e22e74`, Import/Export der Nutzer mit `730bc4f`, Community-Untertitel, sortierbare Nutzertabelle und Bearbeiten-Stift mit `5dd1ca5`, Textfilter, Testmail-Hinweise und die Umbenennung „Bedienfeld“ → „Administration“ mit `24e6e9a`. Grundlage sind die README, die Übergabedatei `mdad-cms-uebergabe.md` und der Quellcode.
 
 | Begriff in der Oberfläche | Im Code | CSV-Datei |
 | --- | --- | --- |
@@ -113,7 +113,7 @@ Ein Beitrag ist eine Kachel im Raster einer Seite; er kann gleichzeitig auf mehr
 - **Unscharfer Hintergrund (`blur`):** Foto vollständig vor einer unscharfen Fassung desselben Bildes, für Hochkant- und quadratische Fotos.
 - **Automatisch (Standard):** Logo oder Grafik (Transparenz, einfarbiger Rand, wenige Farben oder Dateiname mit „logo“, „award“, „preis“) → `contain`; Foto, das beim Zuschneiden mehr als 40 % verlöre → `blur`; sonst `cover`.
 
-**Bearbeiten und löschen:** Kachel anklicken für die schnelle Platzierung (Seiten, Banner, Reihenfolge, Breite; darunter die Liste „Vergebene Reihenfolgen“ aller Beiträge), oder über das Bearbeiten-Formular alle Felder ändern. Die Kacheln in der Administration zeigen die Zahl als „Reihenfolge: N“. Die Oberfläche sagt überall „Reihenfolge“ (bis Dezember 2026 im Schnellfenster und auf den Kacheln „Ordnungsnummer“); im Code heißt das Feld `order_number`. Beim Löschen wird auch das Bild aus `data/uploads` entfernt.
+**Bearbeiten und löschen:** Kachel anklicken für die schnelle Platzierung (Seiten, Banner, Reihenfolge, Breite; darunter die Liste „Vergebene Reihenfolgen“ aller Beiträge), oder über das Bearbeiten-Formular alle Felder ändern. Die Kacheln in der Administration zeigen die Zahl als „Reihenfolge: N“. Die Oberfläche sagt überall „Reihenfolge“ (bis Dezember 2026 im Schnellfenster und auf den Kacheln „Ordnungsnummer“); im Code heißt das Feld `order_number`. Beim Löschen wird auch das Bild aus `data/uploads/articles/` entfernt.
 
 **Zustand:** Beiträge der Admins sind sofort veröffentlicht (`status = "published"`). Die öffentlichen Seiten und der Banner zeigen nur veröffentlichte Beiträge; Entwürfe und Einreichungen von Mitgliedern (A7) erscheinen dort nie, auch wenn Seiten-Häkchen gesetzt sind.
 
@@ -324,7 +324,7 @@ Verlinkt sind Begriffe in den festen Texten von Startseite, Beratung, Akademie u
 
 Beiträge, Termine, Sektionen und **Nutzer mit Profil** lassen sich als CSV-Dateien sichern und wieder einspielen, etwa vor einem Neuaufbau der Datenbank oder zwischen Entwicklung und Produktion. Nicht enthalten sind Einladungen und die Portalkonfiguration (SMTP-Daten, Passwort-Richtlinie).
 
-- **Export:** Nach einer Rückfrage mit der Anzahl der Beiträge, Sektionen, Termine und Nutzer lädt die Administration ein ZIP mit `articles.csv`, `sections.csv`, `events.csv`, `users.csv`, allen Bildern und Profilfotos. Fehlende Dateien stehen in `export_hinweise.txt`. **Das ZIP enthält personenbezogene Daten und die Passwort-Hashes aller Nutzer – sicher aufbewahren und nicht weitergeben.**
+- **Export:** Nach einer Rückfrage mit der Anzahl der Beiträge, Sektionen, Termine und Nutzer lädt die Administration ein ZIP mit `articles.csv`, `sections.csv`, `events.csv`, `users.csv` und allen Bildern, Profilfotos und Dateien in Unterordnern. Fehlende Dateien stehen in `export_hinweise.txt`. **Das ZIP enthält personenbezogene Daten und die Passwort-Hashes aller Nutzer – sicher aufbewahren und nicht weitergeben.**
 - **Import:** Einen ganzen Ordner (CSV-Dateien und Bilder) oder ein Export-ZIP auswählen, höchstens 16 MB. Bei Fehlern öffnet sich das Fenster erneut mit den Meldungen.
 
 Regeln beim Import:
@@ -336,6 +336,7 @@ Regeln beim Import:
 - Reihenfolgenummern der Beiträge werden in 10er-Schritten neu vergeben; importierte Beiträge stehen hinter den vorhandenen.
 - Höchstens ein Banner, und nur wenn noch keiner existiert; nur bei veröffentlichten Beiträgen.
 - **Slug:** Spalte `slug` (Adresse `/stories/<slug>`). Leer = aus dem Titel erzeugen. Ein ungültiger, in der Datei doppelter oder schon vorhandener Slug ist ein Fehler; ein Export lässt sich deshalb nicht ein zweites Mal in dieselbe Datenbank einspielen, solange die Beiträge noch da sind.
+- **Bilder:** Der Export hat dieselben Unterordner wie `data/uploads` (`articles/`, `sections/`, `avatars/`, `files/`); `image_filename` und `photo_filename` enthalten den Namen mit Unterordner. Beim Import dürfen Bilder auch direkt neben den CSV-Dateien liegen, dann steht dort nur der Dateiname (ältere Exporte, von Hand zusammengestellte Ordner). Andere Pfade sind ein Fehler. Beitrags- und Sektionsbilder werden beim Import nach dem Titel neu benannt.
 - **Dateien:** Der Unterordner `files/` (im ZIP, im hochgeladenen Ordner oder auf der Kommandozeile) wird in den Bereich „Dateien“ kopiert. Gleichnamige Dateien mit gleichem Inhalt werden übersprungen, mit anderem Inhalt sind sie ein Fehler. Der Export legt alle Dateien aus „Dateien“ in `files/`.
 - **Beiträge in jedem Zustand:** Der Export enthält auch Entwürfe, Einreichungen und abgelehnte Artikel, mit den Spalten `status` (`draft`, `submitted`, `rejected`, `published`), `submitted_at`, `published_at` und `author` (Nutzername der Verfasserin). Beim Import gehört ein Beitrag dem Konto aus `author` (vorhanden oder in derselben `users.csv`), sonst der importierenden Admin; ein unbekanntes Konto ist ein Fehler. Leeres `status` bedeutet „veröffentlicht“, ältere Exporte ohne diese Spalten lassen sich also weiter einspielen. Die Korrespondenz wird nicht übertragen; der Import erzeugt keine Korrespondenz-Einträge und verschickt keine E-Mails.
 - HTML im Text wird bereinigt: Nur Fett, Kursiv und Links bleiben; Absätze und Listen werden zu Zeilenumbrüchen.
@@ -419,7 +420,7 @@ Der Code, den die Website im Betrieb braucht, liegt seit 27.12.2026 im Python-Pa
 | `cms/extensions.py` | `CSRFProtect` und `Limiter`, getrennt angelegt, damit die Blueprints sie ohne Zirkelimport nutzen |
 | `cms/mailer.py` | SMTP-Versand, Fernet-Verschlüsselung des SMTP-Passworts |
 | `cms/models.py` | SQLAlchemy-Modelle |
-| `cms/images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit` |
+| `cms/images.py` | Beitragsbilder: Verkleinern, Logo-Erkennung, Wahl von `image_fit`; Dateinamen der Beitrags- und Sektionsbilder (`new_image_name()`) |
 | `cms/files.py` | Blueprint `files`: Bereich „Dateien“ (`/admin/files…`, `/files/<name>`) und Bildzeilen `[[bild: …]]` im Beitragstext |
 | `cms/csv_transfer.py` | CSV-Import/-Export von Beiträgen, Sektionen, Terminen und Nutzern mit Profil, auch als Kommandozeilenwerkzeug |
 | `cms/lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
@@ -427,6 +428,19 @@ Der Code, den die Website im Betrieb braucht, liegt seit 27.12.2026 im Python-Pa
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 | `CLAUDE.md`, `.claude/settings.json` | Anweisungen und Einstellungen für Claude Code, siehe B5 „Arbeiten mit Claude“ |
+
+### Ablage der Uploads
+
+| Ordner in `data/uploads/` | Inhalt | Dateiname | Adresse |
+| --- | --- | --- | --- |
+| `articles/` | Beitragsbilder | `<titel>-<8 Zufallszeichen>.webp` | `/uploads/articles/<name>` |
+| `sections/` | Sektionsbilder | `<titel>-<8 Zufallszeichen>.webp` (beim Import ohne Zuschnitt mit der ursprünglichen Endung) | `/uploads/sections/<name>` |
+| `avatars/` | Profilfotos | nur Zufallswert, damit die Adresse keinen Namen verrät | `/uploads/avatars/<name>` |
+| `files/` | PDFs und Bilder im Beitragstext (A2, Bereich „Dateien“) | Name der hochgeladenen Datei, bereinigt | `/files/<name>` |
+
+- `image_filename` und `photo_filename` enthalten den Namen mit Unterordner, z. B. `articles/innovationstag-pflege-3aa1622a.webp`.
+- Der Name entsteht beim Hochladen aus dem Titel (höchstens 60 Zeichen, `images.new_image_name()`) und ändert sich nicht, wenn der Titel später geändert wird. Der Zufallsanhang verhindert, dass gleich betitelte Einträge sich überschreiben, und gibt einem ersetzten Bild eine neue Adresse (Browser behalten Bilder sieben Tage).
+- **Ältere Bilder:** Bis 01.01.2027 lagen Beitrags- und Sektionsbilder mit reinem Zufallsnamen direkt in `data/uploads/`. Solche Einträge funktionieren weiter; ein Export mit anschließendem Import in eine leere Datenbank legt sie in die neuen Ordner.
 
 ### Abhängigkeiten
 
@@ -458,7 +472,7 @@ docker compose exec web python init_db.py
 - `SECRET_KEY` kommt aus der Umgebung (in Produktion aus `.env`, per `.gitignore` vom Repository und per `.dockerignore` vom Docker-Image ausgeschlossen). Ohne Schlüssel startet die App nur im Debug-Modus. Er signiert die Sitzungs-Cookies, die Passwort-Reset-Links und ist Grundlage der SMTP-Passwort-Verschlüsselung. **Ein neuer Schlüssel meldet alle ab und macht das gespeicherte SMTP-Passwort unlesbar**; es muss dann neu eingegeben werden.
 - `POSTGRES_PASSWORD` kommt ebenfalls aus `.env` (Vorlage: `.env.example`); `docker-compose.yml` gibt es an die Datenbank und in der `DATABASE_URL` an die App weiter. Fehlt es, gilt `flaskpass` (Entwicklung, ältere Installationen). Postgres übernimmt es nur beim ersten Start mit leerem `data/postgres`; späteres Ändern siehe README, „Gut zu wissen“.
 - Sitzungs-Cookie: `SameSite=Lax`, in Produktion nur über HTTPS. CSRF-Token gilt für die ganze Sitzung (`WTF_CSRF_TIME_LIMIT = None`).
-- Uploads: `data/uploads` (Profilfotos in `data/uploads/avatars/`), ausgeliefert über `/uploads/<pfad>` bzw. in Produktion direkt von Nginx. Höchstens 16 MB pro Anfrage.
+- Uploads: `data/uploads` (Unterordner siehe „Ablage der Uploads“), ausgeliefert über `/uploads/<pfad>` bzw. in Produktion direkt von Nginx. Höchstens 16 MB pro Anfrage.
 - Cache-Busting: Jede `url_for('static', …)`-Adresse bekommt die Änderungszeit der Datei als `?v=` angehängt, weil Nginx `static/` sieben Tage cachen lässt.
 
 ### Datensicherung
@@ -673,7 +687,7 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_members.py` | eigenes Profil, Profilfoto, Passwort ändern, Konto löschen, Einladung annehmen, Passwort vergessen, Community und Sichtbarkeit der Felder |
 | `test_admin.py` | Nutzerverwaltung, Fotos und Löschen durch den Admin, Einladungen, Portalkonfiguration (SMTP, Passwort-Richtlinie), Testmail |
 | `test_mailer.py` | SMTP-Versand (STARTTLS, SSL, ohne), Fehlermeldungen, Verschlüsselung des SMTP-Passworts |
-| `test_images.py` | Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
+| `test_images.py` | Dateinamen aus dem Titel, Logo-/Foto-Erkennung, Wahl von `image_fit`, Beschneiden von Rändern, Zuschnitt |
 | `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, Slugs, Ordner `files/`, HTML-Bereinigung, Kommandozeile |
 | `test_stories.py` | Slugs (Erzeugung, Eindeutigkeit, bleibt bei neuem Titel), Seite eines Beitrags, Kacheln verlinken dorthin, Sitemap, Umleitung alter Adressen, `/journal` |
 | `test_files.py` | Bereich „Dateien“: Zugriff, Hochladen (PDF, Bild → WebP), Fehler, Liste mit Verwendung, Löschen, Auslieferung, Bildzeilen auf Seite, Kachel und im Fenster, Maskieren |

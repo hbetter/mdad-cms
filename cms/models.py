@@ -156,11 +156,11 @@ SLUG_MAX_LENGTH = 200
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"})
 
 
-def slugify(text):
+def slugify(text, fallback="beitrag"):
     """Titel -> Slug: Umlaute umschreiben, alles andere zu Bindestrichen."""
     text = (text or "").lower().translate(_UMLAUTS)
     text = re.sub(r"[^a-z0-9]+", "-", text).strip("-")
-    return text[:SLUG_MAX_LENGTH].rstrip("-") or "beitrag"
+    return text[:SLUG_MAX_LENGTH].rstrip("-") or fallback
 
 
 class Article(db.Model):

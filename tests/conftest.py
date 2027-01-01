@@ -201,8 +201,16 @@ def photo_bytes(width=800, height=600, fmt="JPEG"):
     return buffer
 
 
-def uploaded_files(app, subfolder=""):
+def uploaded_files(app, subfolder=None):
+    """Dateien in einem Unterordner von data/uploads ("" = direkt darin). Ohne
+    subfolder: alle Beitrags- und Sektionsbilder mit Unterordner im Namen wie
+    in image_filename, dazu alles, was faelschlich direkt im Ordner liegt."""
+    if subfolder is None:
+        return uploaded_files(app, "") + [
+            f"{sub}/{name}" for sub in ("articles", "sections") for name in uploaded_files(app, sub)]
     folder = os.path.join(app.config["UPLOAD_FOLDER"], subfolder)
+    if not os.path.isdir(folder):
+        return []
     return sorted(name for name in os.listdir(folder) if os.path.isfile(os.path.join(folder, name)))
 
 

@@ -458,6 +458,16 @@ def test_uploaded_file_is_served(app, client):
     assert client.get("/uploads/fehlt.webp").status_code == 404
 
 
+def test_uploaded_file_in_subfolder_is_served(app, client):
+    import os
+    os.makedirs(os.path.join(app.config["UPLOAD_FOLDER"], "articles"))
+    with open(os.path.join(app.config["UPLOAD_FOLDER"], "articles", "titel-12345678.webp"), "wb") as f:
+        f.write(b"RIFF-test")
+    response = client.get("/uploads/articles/titel-12345678.webp")
+    assert response.status_code == 200
+    response.close()
+
+
 def test_uploads_cannot_leave_upload_folder(client):
     assert client.get("/uploads/../conftest.py").status_code == 404
 

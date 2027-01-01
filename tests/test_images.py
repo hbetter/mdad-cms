@@ -3,6 +3,7 @@ in views.py (Sektionsbilder)."""
 
 import io
 import os
+import re
 
 import pytest
 from PIL import Image
@@ -60,10 +61,30 @@ def test_trim_background_on_transparency():
 
 
 def test_save_article_image(tmp_path):
-    name, fit = images.save_article_image(photo_bytes(3200, 1600), "foto.jpg", str(tmp_path / "neu"))
-    assert fit == "cover" and name.endswith(".webp")
+    name, fit = images.save_article_image(photo_bytes(3200, 1600), "foto.jpg", str(tmp_path / "neu"), "Ein Titel")
+    assert fit == "cover" and re.fullmatch(r"articles/ein-titel-[0-9a-f]{8}\.webp", name)
     with Image.open(tmp_path / "neu" / name) as img:
         assert img.size == (1600, 800)
+
+
+def test_new_image_name(tmp_path):
+    folder = str(tmp_path)
+    name = images.new_image_name(folder, "sections", "Größe & <br>Übermut!", "png")
+    assert re.fullmatch(r"sections/groesse-uebermut-[0-9a-f]{8}\.png", name)
+    assert (tmp_path / "sections").is_dir()
+    assert name != images.new_image_name(folder, "sections", "Größe & <br>Übermut!", "png")
+    for title in (None, "", "???"):
+        assert images.new_image_name(folder, "articles", title).startswith("articles/bild-")
+    long_name = images.new_image_name(folder, "articles", "wort " * 40)
+    assert len(long_name) <= len("articles/") + 60 + len("-12345678.webp") and "--" not in long_name
+
+
+def test_new_image_name_never_reuses_existing(tmp_path, monkeypatch):
+    values = iter(["a" * 32, "b" * 32])
+    monkeypatch.setattr(images, "uuid4", lambda: type("U", (), {"hex": next(values)}))
+    (tmp_path / "articles").mkdir()
+    (tmp_path / "articles" / "t-aaaaaaaa.webp").write_bytes(b"x")
+    assert images.new_image_name(str(tmp_path), "articles", "T") == "articles/t-bbbbbbbb.webp"
 
 
 def test_save_article_image_keeps_transparency(tmp_path):
@@ -72,7 +93,7 @@ def test_save_article_image_keeps_transparency(tmp_path):
     img.paste((0, 0, 255, 255), (50, 50, 250, 250))
     img.save(buffer, "PNG")
     buffer.seek(0)
-    name, fit = images.save_article_image(buffer, "logo.png", str(tmp_path))
+    name, fit = images.save_article_image(buffer, "logo.png", str(tmp_path), "Logo")
     assert fit == "contain"
     with Image.open(tmp_path / name) as saved:
         assert saved.mode == "RGBA"
@@ -80,7 +101,7 @@ def test_save_article_image_keeps_transparency(tmp_path):
 
 def test_save_article_image_rejects_non_images(tmp_path):
     with pytest.raises(ValueError):
-        images.save_article_image(io.BytesIO(b"kein bild"), "x.png", str(tmp_path))
+        images.save_article_image(io.BytesIO(b"kein bild"), "x.png", str(tmp_path), "T")
 
 
 def test_fit_for_stored_image(tmp_path):
@@ -99,12 +120,12 @@ def test_crop_to_aspect_ratio(size, target):
 def test_resize_and_save_image_edge_cases(app, tmp_path):
     from werkzeug.datastructures import FileStorage
     with app.app_context():
-        assert views.resize_and_save_image(None, str(tmp_path)) is None
-        assert views.resize_and_save_image(FileStorage(filename=""), str(tmp_path)) is None
+        assert views.resize_and_save_image(None, str(tmp_path), "T") is None
+        assert views.resize_and_save_image(FileStorage(filename=""), str(tmp_path), "T") is None
         bad = FileStorage(stream=image_bytes(), filename="bild.bmp")
-        assert views.resize_and_save_image(bad, str(tmp_path)) is None
+        assert views.resize_and_save_image(bad, str(tmp_path), "T") is None
         good = FileStorage(stream=image_bytes(), filename="bild.png")
-        name = views.resize_and_save_image(good, str(tmp_path))
+        name = views.resize_and_save_image(good, str(tmp_path), "T")
         assert os.path.isfile(tmp_path / name)
 
 

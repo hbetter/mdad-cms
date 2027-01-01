@@ -88,6 +88,7 @@ def test_add_section_with_landscape_and_portrait_image(app, admin_client):
     for item, size in zip(sections(app), [(1280, 715), (900, 1200)]):
         with Image.open(os.path.join(app.config["UPLOAD_FOLDER"], item.image_filename)) as img:
             assert img.size == size
+        assert item.image_filename.startswith(f"sections/{item.title}-")
 
 
 def test_add_section_rejects_bad_image(app, admin_client):

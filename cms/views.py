@@ -1,6 +1,5 @@
 import os
 import re
-from uuid import uuid4
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -129,13 +128,16 @@ app.config["WTF_CSRF_TIME_LIMIT"] = None
 # Hochgeladene Bilder liegen ausserhalb von static/ in data/uploads (wie die
 # Datenbank in data/postgres nicht im Repository und im Produktionsbetrieb
 # per Volume eingebunden, siehe docker-compose.prod.yml). Ausgeliefert ueber
-# die Route /uploads/<dateiname> bzw. in Produktion direkt von Nginx.
+# die Route /uploads/<pfad> bzw. in Produktion direkt von Nginx.
 # Vollstaendiger Pfad, unabhaengig vom Verzeichnis, aus dem gestartet wird.
 app.config["UPLOAD_FOLDER"] = os.path.join(PROJECT_ROOT, "data", "uploads")
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB
 app.config["ALLOWED_EXTENSIONS"] = {"png", "jpg", "jpeg", "gif", "webp"}
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+# Bilder der Beitraege und Sektionen, benannt nach dem Titel (images.py)
+for _subfolder in (images.ARTICLE_SUBFOLDER, images.SECTION_SUBFOLDER):
+    os.makedirs(os.path.join(app.config["UPLOAD_FOLDER"], _subfolder), exist_ok=True)
 # Profilfotos der Mitglieder (members.py), ausgeliefert wie alle Uploads
 # ueber /uploads/avatars/<dateiname>.
 os.makedirs(os.path.join(app.config["UPLOAD_FOLDER"], "avatars"), exist_ok=True)
@@ -196,7 +198,9 @@ def crop_to_aspect_ratio(img, target_width, target_height):
     return img.crop((left, top, right, bottom))
 
 
-def resize_and_save_image(file_storage, upload_folder, target_width=RESIZED_IMAGE_WIDTH, target_height=RESIZED_IMAGE_HEIGHT):
+def resize_and_save_image(file_storage, upload_folder, title, target_width=RESIZED_IMAGE_WIDTH, target_height=RESIZED_IMAGE_HEIGHT):
+    """Sektionsbild zuschneiden und unter upload_folder/sections speichern.
+    Liefert den Namen samt Unterordner oder None, wenn es kein Bild ist."""
     if not file_storage or not file_storage.filename:
         return None
 
@@ -209,7 +213,7 @@ def resize_and_save_image(file_storage, upload_folder, target_width=RESIZED_IMAG
         img = crop_to_aspect_ratio(img, target_width, target_height)
         img = img.resize((target_width, target_height), Image.LANCZOS)
 
-        filename = f"{uuid4().hex}.webp"
+        filename = images.new_image_name(upload_folder, images.SECTION_SUBFOLDER, title)
         filepath = os.path.join(upload_folder, filename)
 
         img.save(filepath, "WEBP", quality=85, method=6)
@@ -785,7 +789,7 @@ def add_article():
                 return redirect(url_for("add_article"))
             try:
                 image_filename, image_fit = images.save_article_image(
-                    file.stream, file.filename, app.config["UPLOAD_FOLDER"],
+                    file.stream, file.filename, app.config["UPLOAD_FOLDER"], request.form.get("title"),
                     fit=request.form.get("image_fit", "auto"),
                 )
             except ValueError:
@@ -972,6 +976,7 @@ def add_section():
                 image_filename = resize_and_save_image(
                     file,
                     app.config["UPLOAD_FOLDER"],
+                    request.form.get("title"),
                     target_width=PORTRAIT_WIDTH,
                     target_height=PORTRAIT_HEIGHT,
                 )
@@ -979,6 +984,7 @@ def add_section():
                 image_filename = resize_and_save_image(
                     file,
                     app.config["UPLOAD_FOLDER"],
+                    request.form.get("title"),
                     target_width=LANDSCAPE_WIDTH,
                     target_height=LANDSCAPE_HEIGHT,
                 )
@@ -1107,6 +1113,7 @@ def edit_section(section_id):
                 image_filename = resize_and_save_image(
                     file,
                     app.config["UPLOAD_FOLDER"],
+                    item.title,
                     target_width=PORTRAIT_WIDTH,
                     target_height=PORTRAIT_HEIGHT,
                 )
@@ -1114,6 +1121,7 @@ def edit_section(section_id):
                 image_filename = resize_and_save_image(
                     file,
                     app.config["UPLOAD_FOLDER"],
+                    item.title,
                     target_width=LANDSCAPE_WIDTH,
                     target_height=LANDSCAPE_HEIGHT,
                 )
@@ -1221,7 +1229,7 @@ def edit_article(article_id):
                 return redirect(url_for("edit_article", article_id=item.id))
             try:
                 image_filename, image_fit = images.save_article_image(
-                    file.stream, file.filename, app.config["UPLOAD_FOLDER"],
+                    file.stream, file.filename, app.config["UPLOAD_FOLDER"], item.title,
                     fit=fit_choice or "auto",
                 )
             except ValueError:
@@ -1284,7 +1292,7 @@ def export_data():
                 f.write("\n".join(warnings) + "\n")
         buffer = io.BytesIO()
         with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zf:
-            # Oberste Ebene und der Unterordner files/ (Bereich "Dateien")
+            # CSV-Dateien oben, Bilder und Dateien in Unterordnern wie in data/uploads
             for root, _dirs, names in os.walk(tmp):
                 for name in sorted(names):
                     full = os.path.join(root, name)
@@ -1310,12 +1318,14 @@ def _safe_basename(name):
 
 
 def _import_target(tmp, name, base):
-    # Dateien aus einem Unterordner "files/" (Bereich "Dateien") behalten
-    # diesen Unterordner; alles andere liegt flach im Importordner.
+    # Dateien aus den Unterordnern des Exports (files/, articles/, sections/,
+    # avatars/) behalten diesen Unterordner; alles andere, auch jede
+    # CSV-Datei, liegt direkt im Importordner.
     parts = (name or "").replace("\\", "/").split("/")
-    if len(parts) > 1 and parts[-2] == csv_transfer.FILES_DIR:
-        os.makedirs(os.path.join(tmp, csv_transfer.FILES_DIR), exist_ok=True)
-        return os.path.join(tmp, csv_transfer.FILES_DIR, base)
+    subfolders = (csv_transfer.FILES_DIR, *csv_transfer.IMAGE_DIRS)
+    if len(parts) > 1 and parts[-2] in subfolders and not base.lower().endswith(".csv"):
+        os.makedirs(os.path.join(tmp, parts[-2]), exist_ok=True)
+        return os.path.join(tmp, parts[-2], base)
     return os.path.join(tmp, base)
 
 

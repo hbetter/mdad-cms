@@ -194,7 +194,7 @@ Gut zu wissen:
 | **Vollständig – für Logos und Grafiken** | Für Logos, Urkunden, Grafiken. Nichts wird abgeschnitten. |
 | **Vollständig vor unscharfem Hintergrund** | Für Hochkant- oder quadratische Fotos. Das Foto ist ganz zu sehen, der Rest der Kachel wird mit einer unscharfen Fassung des Fotos gefüllt. |
 
-Die Bilder werden beim Hochladen automatisch verkleinert. Du musst sie vorher nicht bearbeiten. Wenn dir das Ergebnis nicht gefällt, kannst du die Bilddarstellung jederzeit beim Bearbeiten ändern, ohne das Bild neu hochzuladen.
+Die Bilder werden beim Hochladen automatisch verkleinert und nach dem Titel des Beitrags benannt. Du musst sie vorher nicht bearbeiten oder umbenennen. Wenn dir das Ergebnis nicht gefällt, kannst du die Bilddarstellung jederzeit beim Bearbeiten ändern, ohne das Bild neu hochzuladen.
 
 ### Beitrag bearbeiten
 
@@ -536,7 +536,7 @@ Diese Funktionen sind vor allem für technische Arbeiten gedacht. **Bitte nur na
 
 - **Export** lädt eine ZIP-Datei mit allen Beiträgen, Terminen, Sektionen, Nutzern und Bildern herunter. Artikel aus der Community sind in jedem Zustand enthalten (auch Entwürfe und Einreichungen), samt Verfasserin und Datum der Einreichung und Veröffentlichung. Nicht enthalten ist die Korrespondenz zu den Artikeln.
   **Achtung:** Die Datei enthält persönliche Daten aller Mitglieder. Sie darf nicht per E-Mail verschickt oder in gemeinsamen Ordnern abgelegt werden.
-- Der Export enthält auch alle Dateien aus dem Bereich **„Dateien“**.
+- Der Export enthält auch alle Dateien aus dem Bereich **„Dateien“**. In der ZIP-Datei liegen die Bilder nach Beiträgen, Sektionen und Profilfotos getrennt in eigenen Ordnern. Bitte dort nichts umbenennen oder verschieben, sonst klappt der Import nicht.
 - **Import** spielt eine solche Sicherung wieder ein. Jeder Import legt Beiträge, Termine und Sektionen **neu** an. Termine und Sektionen sind nach zweimaligem Import doppelt. Bei Beiträgen lehnt die Website einen zweiten Import ab, solange es die Beiträge noch gibt, weil jede Beitrags-Adresse nur einmal vorkommen darf.
 
 ---

@@ -2,10 +2,12 @@
 Sektionen (Section) sowie Nutzer mit Profil (User + Profile).
 
 Ein Export-/Import-Ordner enthaelt bis zu vier CSV-Dateien (articles.csv,
-sections.csv, events.csv, users.csv) sowie die darin per Dateiname
-referenzierten Bilder und Profilfotos im selben Ordner. Der Unterordner
-files/ enthaelt den Bereich "Dateien" (PDFs und Bilder fuer Beitragstexte,
-siehe files.py). Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8
+sections.csv, events.csv, users.csv) und dieselben Unterordner wie
+data/uploads: articles/ und sections/ (Bilder), avatars/ (Profilfotos) und
+files/ (Bereich "Dateien": PDFs und Bilder fuer Beitragstexte, siehe files.py).
+In den CSV-Dateien steht der Bildname mit Unterordner. Beim Import duerfen
+Bilder auch direkt neben den CSV-Dateien liegen (aeltere Exporte, von Hand
+zusammengestellte Ordner); dann steht dort nur der Dateiname. Format wie in flask-crm: Semikolon als Trennzeichen, UTF-8
 mit BOM (damit Excel Umlaute korrekt anzeigt). Datum/Uhrzeit in lokaler Zeit
 (Europe/Berlin) als "JJJJ-MM-TT HH:MM"; gespeichert wird wie in der Administration in UTC.
 
@@ -52,6 +54,8 @@ EVENT_FILE = "events.csv"
 USER_FILE = "users.csv"
 FILES = (ARTICLE_FILE, SECTION_FILE, EVENT_FILE, USER_FILE)
 FILES_DIR = file_area.SUBFOLDER  # Unterordner "files/" (Bereich "Dateien")
+# Unterordner fuer Bilder, die in den CSV-Dateien vor dem Namen stehen duerfen
+IMAGE_DIRS = (image_tools.ARTICLE_SUBFOLDER, image_tools.SECTION_SUBFOLDER, "avatars")
 
 # Spaltenreihenfolge der CSV-Dateien. "id" wird nur zur Orientierung
 # exportiert und beim Import ignoriert (es werden immer neue Datensaetze
@@ -62,6 +66,8 @@ FILES_DIR = file_area.SUBFOLDER  # Unterordner "files/" (Bereich "Dateien")
 # Modell; "author" = Nutzername der Verfasserin (leer = die importierende
 # Person). Die Korrespondenz (ArticleMessage) wird nicht uebertragen.
 # "slug" = Adresse /stories/<slug>; leer = aus dem Titel erzeugen.
+# "image_filename" = Bild im Ordner, mit Unterordner (articles/, sections/)
+# oder ohne; der Import benennt es nach dem Titel neu (images.new_image_name).
 # Sektionen: "image_orientation" ist wie im Upload-Formular kein Modellfeld:
 # leer = Bild unveraendert uebernehmen, "landscape"/"portrait" = wie beim
 # Upload in der Administration zuschneiden und als WebP speichern.
@@ -90,7 +96,8 @@ EVENT_COLUMNS = [
 # password_hash ist der bcrypt-Hash: damit bleiben Passwoerter nach einem
 # Neuaufbau der Datenbank gueltig. Leer = Konto ohne bekanntes Passwort
 # (Person setzt es ueber "Passwort vergessen"). functions = Schluessel durch
-# Komma getrennt (coach, smeo_staff). photo_filename = Bilddatei im Ordner.
+# Komma getrennt (coach, smeo_staff). photo_filename = Bilddatei im Ordner,
+# mit Unterordner avatars/ oder ohne.
 USER_COLUMNS = [
     "id", "username", "email", "role", "is_active", "password_hash",
     "created_at", "last_login_at",
@@ -378,44 +385,40 @@ def export_to_dir(target_dir):
         for e in events
     ])
 
-    # Nutzer mit Profil; Profilfotos liegen in data/uploads/avatars/ und
-    # werden flach (nur Dateiname) in den Exportordner kopiert.
+    # Nutzer mit Profil; Profilfotos liegen in avatars/
     users = User.query.order_by(User.id.asc()).all()
     user_rows = []
-    photos = {}
+    photos = set()
     for u in users:
         row = [u.id, u.username, u.email or "", u.role, _format_bool(u.is_active),
                u.password_hash or "", _format_datetime(u.created_at), _format_datetime(u.last_login_at)]
         p = u.profile
         if p:
-            photo = os.path.basename(p.photo_filename) if p.photo_filename else ""
-            if photo:
-                photos[photo] = p.photo_filename
+            if p.photo_filename:
+                photos.add(p.photo_filename)
             row += [p.first_name, p.last_name, p.display_name or "", p.organization or "",
                     p.job_title or "", ",".join(p.functions or []), p.city, p.phone or "",
-                    p.bio or "", p.website or "", photo, p.email_visibility,
+                    p.bio or "", p.website or "", p.photo_filename or "", p.email_visibility,
                     p.phone_visibility, p.bio_visibility, _format_datetime(p.updated_at)]
         else:
             row += [""] * len(PROFILE_COLUMNS)
         user_rows.append(row)
     _write_csv(os.path.join(target_dir, USER_FILE), USER_COLUMNS, user_rows)
 
-    copied = 0
-    for name in sorted(images):
-        src = os.path.join(upload_folder, name)
-        if os.path.isfile(src):
-            shutil.copy2(src, os.path.join(target_dir, name))
-            copied += 1
-        else:
-            warnings.append(f"Bild „{name}“ fehlt in data/uploads und wurde nicht exportiert.")
-    copied_photos = 0
-    for name, stored in sorted(photos.items()):
-        src = os.path.join(upload_folder, stored)
-        if os.path.isfile(src):
-            shutil.copy2(src, os.path.join(target_dir, name))
-            copied_photos += 1
-        else:
-            warnings.append(f"Profilfoto „{stored}“ fehlt in data/uploads und wurde nicht exportiert.")
+    def copy_all(names, label):
+        copied = 0
+        for name in sorted(names):
+            src, target = os.path.join(upload_folder, name), os.path.join(target_dir, name)
+            if os.path.isfile(src):
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.copy2(src, target)
+                copied += 1
+            else:
+                warnings.append(f"{label} „{name}“ fehlt in data/uploads und wurde nicht exportiert.")
+        return copied
+
+    copied = copy_all(images, "Bild")
+    copied_photos = copy_all(photos, "Profilfoto")
 
     # Bereich "Dateien": unveraendert in den Unterordner files/
     copied_files = 0
@@ -447,9 +450,12 @@ class _ImageImporter:
         self.cache = {}
 
     def check(self, name):
-        # Nur reine Dateinamen im Importordner, keine Pfade.
-        if os.path.basename(name) != name or name in (".", ".."):
-            raise ValueError(f"Bildname „{name}“ darf keinen Pfad enthalten")
+        # Nur Dateinamen im Importordner, davor hoechstens einer der bekannten
+        # Unterordner; keine anderen Pfade.
+        *folders, base = name.split("/")
+        if base in ("", ".", "..") or folders not in ([], *([d] for d in IMAGE_DIRS)):
+            raise ValueError(f"Bildname „{name}“ darf keinen Pfad enthalten "
+                             f"(erlaubt: {', '.join(d + '/' for d in IMAGE_DIRS)})")
         ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
         if ext not in current_app.config["ALLOWED_EXTENSIONS"]:
             raise ValueError(f"Bild „{name}“ hat keinen erlaubten Dateityp")
@@ -462,38 +468,41 @@ class _ImageImporter:
         except Exception:
             raise ValueError(f"„{name}“ ist keine lesbare Bilddatei")
 
-    def store(self, name, orientation):
+    def store(self, name, orientation, title):
+        # Sektionsbilder
         key = (name, orientation)
         if key in self.cache:
             return self.cache[key]
         from cms.views import (crop_to_aspect_ratio, LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT,
                            PORTRAIT_WIDTH, PORTRAIT_HEIGHT)
-        os.makedirs(self.upload_folder, exist_ok=True)
         src = os.path.join(self.source_dir, name)
         if orientation:
             width, height = ((PORTRAIT_WIDTH, PORTRAIT_HEIGHT) if orientation == "portrait"
                              else (LANDSCAPE_WIDTH, LANDSCAPE_HEIGHT))
-            new_name = f"{uuid4().hex}.webp"
+            new_name = image_tools.new_image_name(
+                self.upload_folder, image_tools.SECTION_SUBFOLDER, title)
             with Image.open(src) as img:
                 img = crop_to_aspect_ratio(img.convert("RGB"), width, height)
                 img = img.resize((width, height), Image.LANCZOS)
                 img.save(os.path.join(self.upload_folder, new_name), "WEBP",
                          quality=85, method=6)
         else:
-            new_name = f"{uuid4().hex}.{name.rsplit('.', 1)[-1].lower()}"
+            new_name = image_tools.new_image_name(
+                self.upload_folder, image_tools.SECTION_SUBFOLDER, title,
+                name.rsplit(".", 1)[-1].lower())
             shutil.copyfile(src, os.path.join(self.upload_folder, new_name))
         self.created.append(new_name)
         self.cache[key] = new_name
         return new_name
 
-    def store_article(self, name, fit):
+    def store_article(self, name, fit, title):
         # Beitragsbilder: nicht zuschneiden, nur verkleinern; Darstellung
         # (image_fit) bei "auto" anhand des Bildes waehlen (images.py).
         key = ("article", name, fit)
         if key in self.cache:
             return self.cache[key]
         new_name, final_fit = image_tools.save_article_image(
-            os.path.join(self.source_dir, name), name, self.upload_folder, fit=fit
+            os.path.join(self.source_dir, name), name, self.upload_folder, title, fit=fit
         )
         self.created.append(new_name)
         self.cache[key] = (new_name, final_fit)
@@ -822,7 +831,7 @@ def import_from_dir(source_dir, user):
 
         for c in articles:
             image_filename, image_fit = (
-                images.store_article(c["image"], c["fit"]) if c["image"] else (None, "cover")
+                images.store_article(c["image"], c["fit"], c["title"]) if c["image"] else (None, "cover")
             )
             db.session.add(Article(
                 title=c["title"], body=c["body"], description=c["description"],
@@ -844,7 +853,7 @@ def import_from_dir(source_dir, user):
             section = Section(
                 title=s["title"], body=s["body"], kicker=s["kicker"],
                 description=s["description"], image_position=s["image_position"],
-                image_filename=images.store(s["image"], s["orientation"]) if s["image"] else None,
+                image_filename=images.store(s["image"], s["orientation"], s["title"]) if s["image"] else None,
                 on_index=s["pages"]["index"][0],
                 on_consulting=s["pages"]["consulting"][0],
                 on_academy=s["pages"]["academy"][0],

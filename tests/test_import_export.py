@@ -75,6 +75,16 @@ def test_export_zip(app, admin_client, content):
     assert "Beitrag mit Bild" in articles
 
 
+def test_export_has_same_subfolders_as_uploads(app, admin_client, content):
+    stored = uploaded_files(app) + [f"avatars/{name}" for name in uploaded_files(app, "avatars")]
+    assert [name.split("/")[0] for name in stored] == ["articles", "sections", "avatars"]
+    with zipfile.ZipFile(io.BytesIO(admin_client.get("/export").data)) as zf:
+        names = zf.namelist()
+        for name, csv_name in zip(stored, ("articles.csv", "sections.csv", "users.csv")):
+            assert name in names and os.path.basename(name) not in names
+            assert f";{name};" in zf.read(csv_name).decode("utf-8")
+
+
 def test_export_question_counts_all_articles(admin_client, content):
     html = admin_client.get("/dashboard").get_data(as_text=True)
     assert "<li>2 Beiträge</li>" in html  # veroeffentlichter Beitrag und Entwurf
@@ -103,7 +113,7 @@ def test_roundtrip_via_zip(app, admin_client, content, tmp_path):
             model.query.delete()
         User.query.filter(User.username != "admin").delete()
         db.session.commit()
-    for sub in ("", "avatars"):
+    for sub in ("", "articles", "sections", "avatars"):
         for name in uploaded_files(app, sub):
             os.remove(os.path.join(app.config["UPLOAD_FOLDER"], sub, name))
 
@@ -117,12 +127,14 @@ def test_roundtrip_via_zip(app, admin_client, content, tmp_path):
     with app.app_context():
         article = Article.query.filter_by(title="Beitrag mit Bild").one()
         assert (article.title, article.is_banner, article.order_number) == ("Beitrag mit Bild", True, 10)
+        assert article.image_filename.startswith("articles/beitrag-mit-bild-")
         assert article.status == "published" and article.author.username == "admin"
         draft = Article.query.filter_by(title="Entwurf eines Mitglieds").one()
         assert (draft.status, draft.submitted_at, draft.order_number) == (
             "submitted", datetime(2030, 2, 3, 4, 5), 20)
         assert draft.author.email == "m@example.org"
         section = Section.query.one()
+        assert section.image_filename.startswith("sections/")
         assert (section.slot_index_index, section.slot_position_index) == (2, 1)
         event = Event.query.one()
         assert event.starts_at == datetime(2030, 1, 1, 9)
@@ -195,6 +207,52 @@ def test_import_folder_upload(app, admin_client, admin_id):
         assert article.body == "Absatz eins\n\nAbsatz <strong>zwei</strong>"
         assert article.image_fit == "contain"
         assert article.col_size == "col-12 col-md-6 col-lg-4"
+
+
+def test_import_exported_folder_upload(app, admin_client, content):
+    """Entpacktes Export-ZIP als Ordner hochladen: Unterordner bleiben erhalten."""
+    with zipfile.ZipFile(io.BytesIO(admin_client.get("/export").data)) as zf:
+        files = [(io.BytesIO(zf.read(name)), f"mdad-export/{name}") for name in zf.namelist()]
+    with app.app_context():
+        for model in (Article, Section, Event):
+            model.query.delete()
+        db.session.commit()
+    admin_client.post("/import", content_type="multipart/form-data", data={"files": files})
+    with app.app_context():
+        assert Article.query.filter(Article.image_filename.startswith("articles/")).count() == 1
+        assert Section.query.one().image_filename.startswith("sections/")
+    assert uploaded_files(app, "") == []
+
+
+def test_import_target_keeps_csv_on_top(tmp_path):
+    from cms.views import _import_target
+    tmp = str(tmp_path)
+    # Ordner heisst zufaellig wie ein Unterordner des Exports
+    assert _import_target(tmp, "articles/articles.csv", "articles.csv") == os.path.join(tmp, "articles.csv")
+    assert _import_target(tmp, "x/sections/a.png", "a.png") == os.path.join(tmp, "sections", "a.png")
+    assert _import_target(tmp, "x/andere/a.png", "a.png") == os.path.join(tmp, "a.png")
+
+
+@pytest.mark.parametrize("name", [
+    "../x.png", "/x.png", "articles/../x.png", "articles/", "files/x.png", "a/articles/x.png",
+    "articles/a/x.png", ".."])
+def test_image_path_must_be_known_subfolder(app, tmp_path, name):
+    with app.app_context():
+        with pytest.raises(ValueError, match="darf keinen Pfad enthalten"):
+            csv_transfer._ImageImporter(str(tmp_path)).check(name)
+
+
+def test_import_images_with_and_without_subfolder(app, admin_id, tmp_path):
+    # Mit Unterordner wie im Export, ohne wie in aelteren Exporten
+    (tmp_path / "articles").mkdir()
+    write_image(tmp_path, "articles/neu.png")
+    write_image(tmp_path, "beitrag-1.png")
+    write_csv(tmp_path, "articles.csv", ["title", "body", "image_filename"],
+              [["Neu", "B", "articles/neu.png"], ["Alt", "B", "beitrag-1.png"]])
+    assert run_import(app, tmp_path, admin_id)["images"] == 2
+    with app.app_context():
+        names = sorted(a.image_filename for a in Article.query)
+    assert names[0].startswith("articles/alt-") and names[1].startswith("articles/neu-")
 
 
 def test_import_without_files(app, admin_client):

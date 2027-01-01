@@ -185,7 +185,8 @@ def apply_image(article, form, files, fit=None):
             return "Nur Bilddateien sind erlaubt: png, jpg, jpeg, gif, webp"
         try:
             filename, image_fit = images.save_article_image(
-                file.stream, file.filename, current_app.config["UPLOAD_FOLDER"], fit=fit or "auto",
+                file.stream, file.filename, current_app.config["UPLOAD_FOLDER"], article.title,
+                fit=fit or "auto",
             )
         except ValueError:
             return "Die Datei ist keine lesbare Bilddatei."
