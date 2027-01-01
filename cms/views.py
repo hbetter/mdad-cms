@@ -1168,6 +1168,35 @@ def delete_section(section_id):
     return redirect(url_for("dashboard"))
 
 
+def local_path(value):
+    """Ruecksprungziel aus ?next=: nur Pfade dieser Website, sonst None (kein
+    Weiterleiten auf fremde Adressen, auch nicht ueber "//", "/\\" oder
+    Steuerzeichen, die Browser ueberlesen)."""
+    if not value or not value.startswith("/") or value.startswith("//"):
+        return None
+    if "\\" in value or any(ord(char) <= 32 or ord(char) == 127 for char in value):
+        return None
+    return value
+
+
+@app.context_processor
+def inject_article_edit_url():
+    def article_edit_url(article, anchor=""):
+        """Ziel des Bearbeiten-Stifts auf oeffentlichen Seiten, None ohne
+        Recht dazu. Eigene Beitraege fuehren zum Formular (und danach zurueck
+        zur aktuellen Seite), Community-Artikel zur Pruefseite. Beitraege
+        anderer Admins darf edit_article nicht aendern, daher kein Stift."""
+        if not current_user.is_authenticated or not current_user.is_admin:
+            return None
+        if article.is_community:
+            return url_for("submissions.review", article_id=article.id)
+        if article.author != current_user:
+            return None
+        return url_for("edit_article", article_id=article.id, next=request.path + anchor)
+
+    return {"article_edit_url": article_edit_url}
+
+
 @app.route("/edit-article/<int:article_id>", methods=["GET", "POST"])
 @admin_required
 def edit_article(article_id):
@@ -1175,6 +1204,10 @@ def edit_article(article_id):
 
     if item.author != current_user:
         return redirect(url_for("dashboard"))
+
+    # Kam der Aufruf ueber den Stift auf einer oeffentlichen Seite, geht es
+    # nach dem Speichern oder Abbrechen dorthin zurueck.
+    return_to = local_path(request.args.get("next"))
 
     if request.method == "POST":
         new_is_banner = request.form.get("is_banner") == "1"
@@ -1226,7 +1259,7 @@ def edit_article(article_id):
         if file and file.filename:
             if not allowed_file(file.filename):
                 flash("Nur Bilddateien sind erlaubt: png, jpg, jpeg, gif, webp", "warning")
-                return redirect(url_for("edit_article", article_id=item.id))
+                return redirect(url_for("edit_article", article_id=item.id, next=return_to))
             try:
                 image_filename, image_fit = images.save_article_image(
                     file.stream, file.filename, app.config["UPLOAD_FOLDER"], item.title,
@@ -1234,7 +1267,7 @@ def edit_article(article_id):
                 )
             except ValueError:
                 flash("Die Datei ist keine lesbare Bilddatei.", "warning")
-                return redirect(url_for("edit_article", article_id=item.id))
+                return redirect(url_for("edit_article", article_id=item.id, next=return_to))
 
             delete_uploaded_image(item.image_filename)
             item.image_filename = image_filename
@@ -1248,6 +1281,10 @@ def edit_article(article_id):
             )
 
         db.session.commit()
+        if return_to:
+            # Ohne Meldung: Oeffentliche Seiten zeigen keine Flash-Meldungen,
+            # sie erschiene sonst erst spaeter in der Administration.
+            return redirect(return_to)
         flash("Beitrag aktualisiert.", "success")
         return redirect(url_for("dashboard"))
 
@@ -1257,6 +1294,7 @@ def edit_article(article_id):
         article_flags=ARTICLE_FLAGS,
         image_fit_choices=images.FIT_CHOICES,
         banner=get_banner_text(),
+        cancel_url=return_to or url_for("dashboard"),
     )
 
 

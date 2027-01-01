@@ -1,11 +1,12 @@
 """Detailseiten der Beitraege (/stories/<slug>), Slugs und Umleitungen alter
 WordPress-Adressen."""
 
+import io
 from datetime import datetime
 
 import pytest
 
-from conftest import create_article, get
+from conftest import create_article, create_user, flashes, get
 from cms.models import Article, STATUS_DRAFT, db, slugify
 
 
@@ -154,3 +155,72 @@ def test_journal_redirects_to_stories(client, path):
     response = client.get(path)
     assert response.status_code == 301
     assert response.headers["Location"] == "/stories"
+
+
+# ---------------------------------------------------------------------------
+# Bearbeiten-Stift fuer Admins auf Kacheln und Seite des Beitrags
+# ---------------------------------------------------------------------------
+
+FLAGS = {"on_index": True, "on_consulting": True, "on_academy": True, "on_stories": True}
+LIST_PAGES = ("/", "/consulting", "/academy", "/stories")
+
+
+def test_edit_link_for_own_article(app, admin_client, admin_id):
+    article_id = create_article(app, admin_id, title="Eigener", slug="eigener", **FLAGS)
+    for path in LIST_PAGES:
+        html = admin_client.get(path).get_data(as_text=True)
+        assert f'href="/edit-article/{article_id}?next={path}%23article-{article_id}"' in html
+        assert f'id="article-{article_id}"' in html  # Sprungziel der Rueckkehr
+    html = admin_client.get("/stories/eigener").get_data(as_text=True)
+    assert f'href="/edit-article/{article_id}?next=/stories/eigener"' in html
+
+
+def test_no_edit_link_for_guests_and_members(app, client, member_client, admin_id):
+    create_article(app, admin_id, title="Eigener", slug="eigener", **FLAGS)
+    for path in LIST_PAGES + ("/stories/eigener",):
+        for visitor in (client, member_client):
+            assert "Beitrag bearbeiten" not in visitor.get(path).get_data(as_text=True)
+
+
+def test_no_edit_link_in_member_view(app, admin_client, admin_id, member_id):
+    create_article(app, admin_id, title="Eigener", slug="eigener", **FLAGS)
+    admin_client.post(f"/admin/users/{member_id}/view-as")
+    assert "Beitrag bearbeiten" not in admin_client.get("/stories").get_data(as_text=True)
+
+
+def test_no_edit_link_for_article_of_other_admin(app, admin_client):
+    other = create_user(app, username="admin2")
+    create_article(app, other, title="Fremd", slug="fremd", **FLAGS)
+    for path in ("/stories", "/stories/fremd"):
+        assert "Beitrag bearbeiten" not in admin_client.get(path).get_data(as_text=True)
+
+
+def test_edit_link_of_community_article_leads_to_review(app, admin_client, member_id):
+    article_id = create_article(app, member_id, title="Community", slug="community-artikel", **FLAGS)
+    for path in ("/stories", "/stories/community-artikel"):
+        assert f'href="/admin/submissions/{article_id}"' in admin_client.get(path).get_data(as_text=True)
+    assert admin_client.get(f"/admin/submissions/{article_id}").status_code == 200
+
+
+def test_edit_returns_to_public_page(app, admin_client, admin_id):
+    article_id = create_article(app, admin_id, title="Eigener")
+    address = f"/edit-article/{article_id}?next=/consulting%23article-{article_id}"
+    target = f"/consulting#article-{article_id}"
+    assert f'href="{target}"' in admin_client.get(address).get_data(as_text=True)  # Abbrechen
+    data = {"title": "Neu", "body": "Text", "order_number": "0", "col_size": "col-12"}
+    assert admin_client.post(address, data=data).headers["Location"] == target
+    assert get(app, Article, article_id).title == "Neu"
+    assert flashes(admin_client) == []
+    # Nach einem abgelehnten Bild bleibt das Ziel erhalten
+    data["image"] = (io.BytesIO(b"x"), "text.txt")
+    location = admin_client.post(address, data=data).headers["Location"]
+    assert location.startswith(f"/edit-article/{article_id}?next=/consulting")
+
+
+@pytest.mark.parametrize("target", [
+    "https://example.org", "//example.org", "/\\example.org", "/\t/example.org", "stories", ""])
+def test_edit_ignores_foreign_return_address(app, admin_client, admin_id, target):
+    article_id = create_article(app, admin_id, title="Eigener")
+    response = admin_client.post(f"/edit-article/{article_id}", query_string={"next": target}, data={
+        "title": "Neu", "body": "Text", "order_number": "0", "col_size": "col-12"})
+    assert response.headers["Location"] == "/dashboard"

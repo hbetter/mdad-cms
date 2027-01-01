@@ -200,6 +200,7 @@ Die Bilder werden beim Hochladen automatisch verkleinert und nach dem Titel des 
 
 - **Nur die Platzierung ändern** (Seiten, Reihenfolge, Breite, Banner): auf die **Kachel** klicken. Im Fenster siehst du unter **„Vergebene Reihenfolgen“** auch, welche Zahlen schon vergeben sind. Mit **„Speichern“** übernehmen.
 - **Alles ändern** (Text, Bild …): unten an der Kachel auf **„Bearbeiten“** klicken, oder im Fenster auf **„Beitrag vollständig bearbeiten“**.
+- **Direkt auf der Website:** Wenn du angemeldet bist, siehst du auf deinen Beiträgen einen kleinen **Stift**: auf der Kachel neben „Weiterlesen“ und auf der eigenen Seite des Beitrags oben rechts. Ein Klick öffnet das Formular. Nach **„Speichern“** oder **„Abbrechen“** bist du wieder dort, wo du warst. Besucher und Mitglieder sehen den Stift nicht. Auf Beiträgen deiner Kolleginnen fehlt er, weil jede nur ihre eigenen bearbeitet.
 - Ein vorhandenes Bild ersetzt du über **„Neues Bild hochladen“**, entfernen kannst du es mit **„Aktuelles Bild löschen“**.
 
 ### Beitrag löschen
@@ -441,6 +442,8 @@ Community-Mitglieder können Artikel schreiben und dir zur Veröffentlichung sch
 Wenn ein Mitglied einen Artikel einreicht oder zurückzieht, bekommst du außerdem eine **E-Mail** mit Link (sofern in deinem Konto eine E-Mail-Adresse eingetragen ist).
 
 ### Einen Artikel prüfen
+
+Bei einem schon veröffentlichten Artikel kommst du auch direkt von der Website hierher: auf der Kachel oder der Seite des Artikels auf den **Stift** klicken.
 
 Die Seite eines Artikels zeigt:
 

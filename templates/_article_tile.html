@@ -2,12 +2,14 @@
    (Start, Beratung, Akademie, Stories) und der Administration, damit die Kacheln
    ueberall exakt gleich aussehen.
 
-   article_tile(item, heading, click_target, top, bottom, href)
+   article_tile(item, heading, click_target, top, bottom, href, edit_url)
      heading       Ueberschriftenebene des Kacheltitels ("h2"/"h3")
      click_target  Modal, das ein Klick auf die Kachel oeffnet
                    (Standard: das Lese-Modal des Beitrags)
      href          Adresse, zu der Kachel und "Weiterlesen" fuehren (oeffentliche
                    Listen: die Detailseite /stories/<slug>); dann kein Modal
+     edit_url      Ziel des Bearbeiten-Stifts neben "Weiterlesen" (nur mit href;
+                   article_edit_url() in views.py, None = kein Stift)
      top/bottom    zusaetzliches Markup ueber dem Titel bzw. unter dem Text
                    (in der Administration: Infos/Badges und Bearbeiten/Loeschen) #}
 {% from "_macros.html" import article_image %}
@@ -25,7 +27,16 @@
 {%- endif -%}
 {%- endmacro %}
 
-{% macro _article_text(item, heading, href=None) -%}
+{# Stift zum Bearbeiten (Kachel und Seite des Beitrags); edit_url ist nur fuer
+   Admins gesetzt. #}
+{% macro article_edit_link(item, edit_url) -%}
+{%- if edit_url -%}
+<a href="{{ edit_url }}" class="edit-link" title="Beitrag bearbeiten"
+   aria-label="Beitrag bearbeiten: {{ item.title }}"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro _article_text(item, heading, href=None, edit_url=None) -%}
     <{{ heading }} class="card-title h5">{{ item.title }}</{{ heading }}>
     {% if item.description %}
     <p class="card-subtitle mb-2 text-secondary h6">
@@ -38,8 +49,9 @@
         {{ parts[0]|article_teaser|safe }}
     </div>
     {% if href %}
-    <div class="mt-2">
-        <a href="{{ href }}" class="btn btn-sm btn-outline-blue px-3 border-1 mt-2">Weiterlesen</a>
+    <div class="mt-3 d-flex align-items-center justify-content-between">
+        <a href="{{ href }}" class="btn btn-sm btn-outline-blue px-3 border-1">Weiterlesen</a>
+        {{ article_edit_link(item, edit_url) }}
     </div>
     {% elif parts|length > 1 %}
     <div class="mt-2">
@@ -54,9 +66,9 @@
     {% endif %}
 {%- endmacro %}
 
-{% macro article_tile(item, heading="h3", click_target=None, top="", bottom="", href=None) -%}
+{% macro article_tile(item, heading="h3", click_target=None, top="", bottom="", href=None, edit_url=None) -%}
 {%- set wide = "col-lg-8" in item.col_size or item.col_size == "col-12" -%}
-<div class="{{ item.col_size or 'col-12 col-md-6 col-lg-4' }}">
+<div class="{{ item.col_size or 'col-12 col-md-6 col-lg-4' }}"{% if href %} id="article-{{ item.id }}"{% endif %}>
     <div
         class="card h-100 shadow-sm cursor-pointer"
         {% if href %}data-article-href="{{ href }}"{% else %}data-article-modal="{{ click_target or '#articleModal' ~ item.id }}"{% endif %}>
@@ -65,7 +77,7 @@
                 <div class="{% if item.image_filename %}col-md-6 order-2 order-md-1{% else %}col-12{% endif %} d-flex flex-column">
                     {{ top }}
                     <div class="card-body d-flex flex-column flex-grow-1">
-                        {{ _article_text(item, heading, href) }}
+                        {{ _article_text(item, heading, href, edit_url) }}
                     </div>
                     {{ bottom }}
                 </div>
@@ -88,7 +100,7 @@
             {% endif %}
             {{ top }}
             <div class="card-body d-flex flex-column">
-                {{ _article_text(item, heading, href) }}
+                {{ _article_text(item, heading, href, edit_url) }}
             </div>
             {{ bottom }}
         {% endif %}

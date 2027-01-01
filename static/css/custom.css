@@ -1194,8 +1194,8 @@ footer.site-footer .sustainability-badge-link:hover {
     max-width: 28rem;
 }
 
-/* Stift zum Bearbeiten eines Profils (nur Admins, Modal und Detailseite) */
-.profile-edit-link {
+/* Stift zum Bearbeiten (nur Admins): Profile, Beitragskacheln, Seite eines Beitrags */
+.edit-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1206,8 +1206,8 @@ footer.site-footer .sustainability-badge-link:hover {
     color: var(--sm-dark);
     text-decoration: none;
 }
-.profile-edit-link:hover,
-.profile-edit-link:focus-visible {
+.edit-link:hover,
+.edit-link:focus-visible {
     color: var(--sm-maroon);
     border-color: var(--sm-maroon);
 }
@@ -1310,7 +1310,8 @@ footer.site-footer .sustainability-badge-link:hover {
 }
 
 /* Sprungziele nicht unter der festen Navigationsleiste */
-.page-main section[id] {
+.page-main section[id],
+#main [id^="article-"] {
     scroll-margin-top: 110px;
 }
 

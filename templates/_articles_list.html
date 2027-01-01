@@ -1,8 +1,10 @@
 {% from "_article_tile.html" import article_tile %}
 {# Ueberschriftenebene der Kacheltitel: h3 unter einer h2-Sektion (Start,
    Beratung, Akademie); Seiten ohne h2 (Stories) setzen articles_heading = "h2".
-   Kachel und "Weiterlesen" fuehren zur Detailseite des Beitrags. #}
+   Kachel und "Weiterlesen" fuehren zur Detailseite des Beitrags; Admins sehen
+   daneben den Bearbeiten-Stift. #}
 {% set heading = articles_heading|default("h3") %}
 {% for item in articles %}
-    {{ article_tile(item, heading, href=url_for('story_detail', slug=item.slug)) }}
+    {{ article_tile(item, heading, href=url_for('story_detail', slug=item.slug),
+                    edit_url=article_edit_url(item, "#article-" ~ item.id)) }}
 {% endfor %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_article_tile.html" import article_byline %}
+{% from "_article_tile.html" import article_byline, article_edit_link %}
 {# Detailseite eines veroeffentlichten Beitrags (/stories/<slug>): ganzer Text
    ohne "##", Bildzeilen [[bild: ...]] als Bild (files.py). #}
 {% set teaser = article.body.split('##', 1)[0]|article_teaser|striptags %}
@@ -9,7 +9,10 @@
 <div class="container py-4">
 <div class="row justify-content-center">
 <article class="col-lg-8">
-    <p class="mb-3"><a href="{{ url_for('stories') }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Alle Beiträge</a></p>
+    <div class="mb-3 d-flex align-items-center justify-content-between">
+        <a href="{{ url_for('stories') }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Alle Beiträge</a>
+        {{ article_edit_link(article, article_edit_url(article)) }}
+    </div>
     <h1 class="display-6 mb-2">{{ article.title }}</h1>
     {% if article.published_at %}
     <p class="small text-secondary mb-1">{{ article.published_at|datetimeformat("%d.%m.%Y") }}</p>
