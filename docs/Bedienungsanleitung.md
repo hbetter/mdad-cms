@@ -4,7 +4,7 @@ Diese Anleitung erklärt Schritt für Schritt, wie du Inhalte auf playfulfuture.
 
 Du findest diese Anleitung jederzeit auch in der Administration unter **„Bedienungsanleitung“** (in der Leiste oben, ganz rechts).
 
-Stand: 31.12.2026
+Stand: 01.01.2027
 
 ---
 
@@ -173,17 +173,17 @@ Mehr Gestaltung ist nicht vorgesehen. Bitte nichts anderes in spitzen Klammern e
 Ein Beitrag hat ein Bild für die Kachel. Für **weitere Bilder** im Text und für **PDF-Dateien** gibt es den Bereich **„Dateien“** in der Leiste oben.
 
 1. **Administration → Dateien**: Dateien auswählen und auf **„Hochladen“** klicken. Mehrere auf einmal sind möglich. PDFs behalten ihren Namen; Bilder werden automatisch verkleinert.
-2. In der Liste steht neben jeder Datei, was du in den Text schreibst. Ein Klick in das Feld markiert es, dann kopieren.
-3. **PDF verlinken:** im Text einen Link mit dieser Adresse setzen, zum Beispiel
-   `<a href="/files/Artikel.pdf">Artikel als PDF</a>`
-4. **Bild zeigen:** eine **eigene Zeile** in den Text schreiben, zum Beispiel
+2. **PDF verlinken:** in der Liste neben der Datei auf **„PDF-Link kopieren“** klicken und im Text des Beitrags einfügen. Eingefügt wird der fertige Link, zum Beispiel
+   `<a href="/files/Artikel.pdf" target="_blank">PDF herunterladen</a>`
+   Auf der Website steht dort **„PDF herunterladen“**. Diese Worte darfst du im Text ändern.
+3. **Bild zeigen:** auf **„Bildzeile kopieren“** klicken und als **eigene Zeile** in den Text einfügen, zum Beispiel
    `[[bild: foto.webp | Bildunterschrift]]`
    Die Bildunterschrift nach dem senkrechten Strich ist freiwillig. Das Bild erscheint nur auf der eigenen Seite des Beitrags, nicht auf der Kachel.
 
 Gut zu wissen:
 
 - Eine Datei mit einem Namen, den es schon gibt, wird nicht überschrieben. Lösche zuerst die alte Datei.
-- In der Spalte **„Verwendet“** siehst du, in wie vielen Beiträgen eine Datei vorkommt. Löschst du eine verwendete Datei, funktioniert der Link dort nicht mehr; das Bild verschwindet einfach.
+- In der Spalte **„Verwendet“** siehst du, in welchen Beiträgen eine Datei vorkommt. Ein Klick auf den Titel öffnet den Beitrag in einem neuen Tab. Sind es mehr als drei, klicke zuerst auf die Anzahl, dann klappt die Liste auf. Bei Beiträgen, die noch nicht veröffentlicht sind, steht der Zustand dahinter. Löschst du eine verwendete Datei, funktioniert der Link dort nicht mehr; das Bild verschwindet einfach.
 
 ### Bilddarstellung
 

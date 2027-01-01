@@ -18,12 +18,13 @@ from datetime import datetime, timezone
 from html import escape, unescape
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, send_from_directory, url_for
+from flask_login import current_user
 from markupsafe import Markup
 from PIL import Image, ImageOps
 
 from cms.auth import admin_required
 from cms.images import MAX_SIDE
-from cms.models import Article
+from cms.models import Article, STATUS_DRAFT
 
 bp = Blueprint("files", __name__)
 
@@ -72,9 +73,41 @@ def exists(name):
     return valid_name(name) and os.path.isfile(path(name))
 
 
+def articles_using(name):
+    """Beitraege, in deren Text die Datei vorkommt, nach Titel sortiert. Die
+    Datenbank sucht nur grob; das Muster verlangt den ganzen Dateinamen
+    ("plan.pdf" steckt sonst auch in "lageplan.pdf")."""
+    pattern = re.compile(rf"(?<![A-Za-z0-9._-]){re.escape(name)}(?![A-Za-z0-9_-]|\.[A-Za-z0-9])")
+    found = Article.query.filter(Article.body.contains(name, autoescape=True)).all()
+    return sorted((a for a in found if pattern.search(a.body)), key=lambda a: (a.title.lower(), a.id))
+
+
 def usage_count(name):
     """In wie vielen Beitragstexten die Datei vorkommt."""
-    return Article.query.filter(Article.body.contains(name)).count()
+    return len(articles_using(name))
+
+
+def usage_entry(article):
+    """Zeile fuer die Spalte "Verwendet": Titel, Ziel des Links und Zustand
+    (nur wenn nicht veroeffentlicht). Veroeffentlichte Beitraege fuehren zu
+    ihrer Seite, andere dorthin, wo die Admin sie bearbeiten kann. Entwuerfe
+    von Mitgliedern sieht die Redaktion nicht, deshalb ohne Titel und Link."""
+    if article.is_published:
+        return {"title": article.title, "url": url_for("story_detail", slug=article.slug), "status": None}
+    if article.is_community:
+        if article.status == STATUS_DRAFT:
+            return {"title": "Entwurf eines Mitglieds", "url": None, "status": None}
+        url = url_for("submissions.review", article_id=article.id)
+    else:
+        url = url_for("edit_article", article_id=article.id) if article.author == current_user else None
+    return {"title": article.title, "url": url, "status": article.status_label}
+
+
+def snippet(name):
+    """Was zum Einfuegen in den Beitragstext kopiert wird."""
+    if is_image(name):
+        return f"[[bild: {name} | Bildunterschrift]]"
+    return f'<a href="{url_for("files.public_file", filename=name)}" target="_blank">PDF herunterladen</a>'
 
 
 def list_files():
@@ -91,7 +124,8 @@ def list_files():
             "size": stat.st_size,
             "modified": datetime.fromtimestamp(stat.st_mtime, timezone.utc),
             "is_image": is_image(name),
-            "usage": usage_count(name),
+            "snippet": snippet(name),
+            "usage": [usage_entry(article) for article in articles_using(name)],
         })
     return items
 

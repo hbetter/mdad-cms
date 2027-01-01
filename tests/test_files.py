@@ -4,11 +4,12 @@ Bildzeilen [[bild: ...]] im Beitragstext."""
 import io
 import os
 
+from markupsafe import escape
 from PIL import Image
 
-from conftest import create_article, image_bytes, login, photo_bytes
+from conftest import create_article, create_user, image_bytes, login, photo_bytes
 from cms import files
-from cms.models import STATUS_DRAFT
+from cms.models import STATUS_DRAFT, STATUS_SUBMITTED
 
 PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
 
@@ -88,6 +89,42 @@ def test_list_shows_usage(app, admin_client, admin_id):
     html = admin_client.get("/admin/files").get_data(as_text=True)
     row = html[html.index("genutzt.pdf"):]
     assert "1 Beitrag" in row[:1500]
+
+
+def test_copy_complete_pdf_link(app, admin_client):
+    put(app, "artikel.pdf")
+    html = admin_client.get("/admin/files").get_data(as_text=True)
+    link = '<a href="/files/artikel.pdf" target="_blank">PDF herunterladen</a>'
+    assert f'data-copy="{escape(link)}"' in html
+    assert "PDF-Link kopieren" in html
+
+
+def test_usage_links_to_articles(app, admin_client, admin_id, member_id):
+    put(app, "genutzt.pdf")
+    body = '<a href="/files/genutzt.pdf">PDF</a>'
+    other_admin = create_user(app, username="zweite")
+    create_article(app, admin_id, title="Öffentlich & gut", slug="oeffentlich", body=body)
+    own = create_article(app, admin_id, title="Eigener Entwurf", status=STATUS_DRAFT, body=body)
+    create_article(app, other_admin, title="Fremder Entwurf", status=STATUS_DRAFT, body=body)
+    submitted = create_article(app, member_id, title="Eingereichtes", status=STATUS_SUBMITTED, body=body)
+    create_article(app, member_id, title="Geheimer Titel", status=STATUS_DRAFT, body=body)
+    html = admin_client.get("/admin/files").get_data(as_text=True)
+    assert "5 Beiträge" in html
+    assert '<a href="/stories/oeffentlich" target="_blank" rel="noopener">Öffentlich &amp; gut</a></li>' in html
+    assert f'<a href="/edit-article/{own}" target="_blank" rel="noopener">Eigener Entwurf</a> (Entwurf)' in html
+    assert "<li>Fremder Entwurf (Entwurf)</li>" in html
+    assert f'<a href="/admin/submissions/{submitted}" target="_blank" rel="noopener">Eingereichtes</a> (Eingereicht)' in html
+    # Entwuerfe von Mitgliedern bleiben fuer die Redaktion unsichtbar
+    assert "Geheimer Titel" not in html and "<li>Entwurf eines Mitglieds</li>" in html
+
+
+def test_usage_needs_whole_file_name(app, admin_id):
+    create_article(app, admin_id, body='<a href="/files/lageplan.pdf">A</a> <a href="/files/a-b.pdf">B</a>')
+    create_article(app, admin_id, body="Siehe /files/plan.pdf.")
+    with app.app_context():
+        assert files.usage_count("lageplan.pdf") == 1
+        assert files.usage_count("plan.pdf") == 1
+        assert files.usage_count("a_b.pdf") == 0  # "_" ist kein Platzhalter
 
 
 def test_delete_file(app, admin_client, admin_id):

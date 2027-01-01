@@ -30,8 +30,8 @@
         <div class="card-body p-4">
             <h2 class="h5 mb-3">Vorhandene Dateien</h2>
             {% if files %}
-            <p class="small text-secondary">In einem Beitrag einfügen: einen PDF-Link mit der Adresse aus der Spalte „Im Text“;
-                ein Bild als eigene Zeile wie angegeben, auf Wunsch mit Bildunterschrift nach dem senkrechten Strich.</p>
+            <p class="small text-secondary">In der Spalte „Im Text“ kopieren und im Beitrag einfügen: bei PDFs den fertigen Link „PDF herunterladen“
+                (der Linktext lässt sich im Beitrag ändern), bei Bildern eine eigene Zeile, auf Wunsch mit Bildunterschrift nach dem senkrechten Strich.</p>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
                     <thead>
@@ -48,12 +48,23 @@
                         <tr>
                             <td><a href="{{ url_for('files.public_file', filename=f.name) }}" target="_blank" rel="noopener">{{ f.name }}</a></td>
                             <td>
-                                {% set snippet = ("[[bild: " ~ f.name ~ " | Bildunterschrift]]") if f.is_image else url_for('files.public_file', filename=f.name) %}
-                                <input type="text" class="form-control form-control-sm font-monospace" value="{{ snippet }}" readonly
-                                       aria-label="Zum Einfügen in den Text: {{ f.name }}" onfocus="this.select()">
+                                <button type="button" class="btn btn-link btn-sm p-0 text-nowrap" data-copy="{{ f.snippet }}" title="{{ f.snippet }}"
+                                        aria-live="polite">{{ "Bildzeile kopieren" if f.is_image else "PDF-Link kopieren" }}</button>
                             </td>
                             <td class="small text-nowrap">{{ f.size|filesizeformat }}</td>
-                            <td class="small">{% if f.usage %}{{ f.usage }} Beitrag{% if f.usage != 1 %}e{% endif %}{% else %}–{% endif %}</td>
+                            <td class="small">
+                                {% if f.usage %}
+                                {# Titel verlinkt; ab vier Beitraegen eingeklappt #}
+                                <details{% if f.usage|length <= 3 %} open{% endif %}>
+                                    <summary>{{ f.usage|length }} {{ "Beitrag" if f.usage|length == 1 else "Beiträge" }}</summary>
+                                    <ul class="list-unstyled mb-0">
+                                    {% for a in f.usage %}
+                                        <li>{% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}{% if a.status %} ({{ a.status }}){% endif %}</li>
+                                    {% endfor %}
+                                    </ul>
+                                </details>
+                                {% else %}–{% endif %}
+                            </td>
                             <td class="text-end">
                                 <form method="POST" action="{{ url_for('files.delete') }}" class="d-inline"
                                       onsubmit="return confirm('Datei „{{ f.name }}“ endgültig löschen?{% if f.usage %} Sie wird noch in Beiträgen verwendet.{% endif %}');">
@@ -73,4 +84,20 @@
         </div>
     </div>
 </div>
+<script>
+// Spalte "Im Text": Link bzw. Bildzeile in die Zwischenablage kopieren
+document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var label = button.textContent;
+    button.addEventListener("click", function () {
+        var text = button.dataset.copy;
+        function manual() { window.prompt("Bitte von Hand kopieren:", text); }
+        // Ohne HTTPS (ausser auf localhost) gibt es navigator.clipboard nicht
+        if (!navigator.clipboard) { manual(); return; }
+        navigator.clipboard.writeText(text).then(function () {
+            button.textContent = "Kopiert ✓";
+            setTimeout(function () { button.textContent = label; }, 2000);
+        }, manual);
+    });
+});
+</script>
 {% endblock %}
