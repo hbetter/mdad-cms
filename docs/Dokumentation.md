@@ -425,7 +425,6 @@ Der Code, den die Website im Betrieb braucht, liegt seit 27.12.2026 im Python-Pa
 | `cms/lexicon_data.py` | liest `content/lexicon.md` ein (neu bei jeder Änderungszeit der Datei) |
 | `cms/manual.py` | wandelt `docs/Bedienungsanleitung.md` (Admins) und `docs/Anleitung-Community.md` (Mitglieder, `MEMBER_MANUAL_FILE`) in HTML um (neu bei jeder Änderungszeit der Datei). Eigener kleiner Umwandler ohne Markdown-Bibliothek; unterstützt Überschriften mit GitHub-kompatiblen Ankern, Trennlinien, Absätze, verschachtelte Listen, Tabellen, Hinweise (`>`), Codeblöcke, fett, kursiv, Code und Links (nur `#…`, `/…`, `http(s)://…`). HTML in der Datei wird maskiert, nicht ausgeführt. Prüfen: `python -m cms.manual` |
 | `init_db.py` / `change_pw.py` | Tabellen und Nutzer `admin`/`pw` anlegen bzw. Passwort zurücksetzen |
-| `add_article_slug.py` | einmaliges Migrationsskript für die Spalte `article.slug` (siehe B2) |
 | `tests/` | automatisierte Tests (pytest), siehe B5 „Tests“ |
 | `CLAUDE.md`, `.claude/settings.json` | Anweisungen und Einstellungen für Claude Code, siehe B5 „Arbeiten mit Claude“ |
 
@@ -492,7 +491,7 @@ Acht Tabellen: `User` steht im Zentrum; jedes `Article`, `Section` und `Event` g
 
 ### Schemaänderungen
 
-Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Dasselbe gilt für Datenbanken aus der Zeit vor den Community-Artikeln (Spalten `status`, `submitted_at`, `published_at` in `article`). Einmalige Migrationsskripte werden gelöscht, sobald alle Datenbanken aktuell sind. Derzeit gibt es eins: `add_article_slug.py` trägt die Spalte `article.slug` nach, erzeugt Slugs für vorhandene Beiträge und legt den eindeutigen Index an (`docker compose exec web python add_article_slug.py`, mehrfach ausführbar). Alternativ eine echte Migration:
+Flask-Migrate ist eingebunden, ein Ordner `migrations/` existiert aber noch nicht. `db.create_all()` legt nur fehlende Tabellen an und verändert keine bestehenden. Die neuen Tabellen `Profile` und `Invitation` entstehen so automatisch; die **neuen Spalten in `User`** (`email`, `role`, `is_active`, `created_at`, `last_login_at`) und in **`PortalSettings`** (Passwort-Richtlinie) aber nicht. Laut Commits muss die Datenbank deshalb neu aufgebaut werden: Backup und CSV-Export ziehen, DB löschen, `init_db.py`, CSV-Import (der jetzt auch Nutzer und Profile zurückholt). Dasselbe gilt für Datenbanken aus der Zeit vor den Community-Artikeln (Spalten `status`, `submitted_at`, `published_at` in `article`). Einmalige Migrationsskripte werden gelöscht, sobald alle Datenbanken aktuell sind; derzeit gibt es keins. Alternativ eine echte Migration:
 
 ```bash
 docker compose exec web flask db init
@@ -678,7 +677,6 @@ Die automatisierten Tests (pytest) liegen in `tests/`:
 | `test_import_export.py` | Export als ZIP, Rundlauf Export → Import, Ordner-Upload, Prüfungen der CSV-Zeilen, Slugs, Ordner `files/`, HTML-Bereinigung, Kommandozeile |
 | `test_stories.py` | Slugs (Erzeugung, Eindeutigkeit, bleibt bei neuem Titel), Seite eines Beitrags, Kacheln verlinken dorthin, Sitemap, Umleitung alter Adressen, `/journal` |
 | `test_files.py` | Bereich „Dateien“: Zugriff, Hochladen (PDF, Bild → WebP), Fehler, Liste mit Verwendung, Löschen, Auslieferung, Bildzeilen auf Seite, Kachel und im Fenster, Maskieren |
-| `test_add_article_slug.py` | Migrationsskript `add_article_slug.py`: alte Tabelle ohne Slug, zweiter Lauf, aktuelle Datenbank |
 | `test_lexicon.py` | Einlesen von `content/lexicon.md`, Warnungen, Sortierung; die echte Datei muss warnungsfrei sein |
 | `test_view_as.py` | Ansicht als Mitglied: Mitglieder-Seiten sichtbar, Administration gesperrt, Speichern/Einreichen/Löschen abgewiesen, Beenden, Abmelden, nur Admins, nicht für Admins/gesperrte/fehlende Konten, Ende bei Sperre, Knopf nur bei aktiven Mitgliedern |
 | `test_submissions.py` | Artikel aus der Community: `richtext.clean`, Zugriff (nur eigene, keine Entwürfe für Admins), Entwurf, Einreichen, Zurückziehen, Ablehnen, erneut Einreichen, Veröffentlichen (nur mit Seite), Inhaltssperre veröffentlichter Artikel, Zurücknehmen, Korrespondenz, „bearbeitet“-Vermerk, E-Mails, Autorenzeile, öffentliche Seiten nur `published`, Konto löschen, Export, Mitglieder-Anleitung |
