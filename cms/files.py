@@ -168,7 +168,8 @@ def save_upload(file_storage):
 
 def strip_markers(text):
     """Fuer Kacheln und Anreisser: Markierungszeilen entfernen."""
-    text = MARKER.sub("", text or "")
+    # Browser schicken Zeilenumbrueche aus Formularen als \r\n
+    text = MARKER.sub("", (text or "").replace("\r\n", "\n"))
     return re.sub(r"\n{3,}", "\n\n", text).strip("\n")
 
 
@@ -185,7 +186,8 @@ def render_markers(text):
         img = f'<img src="{escape(src)}" class="figure-img img-fluid rounded" alt="{escape(caption)}" loading="lazy">'
         cap = f'<figcaption class="figure-caption">{escape(caption)}</figcaption>' if caption else ""
         return f'<figure class="figure d-block my-3">{img}{cap}</figure>'
-    html = MARKER.sub(figure, text or "")
+    # Browser schicken Zeilenumbrueche aus Formularen als \r\n
+    html = MARKER.sub(figure, (text or "").replace("\r\n", "\n"))
     # Zeilenumbrueche direkt um ein Bild entfernen: Der Text steht mit
     # "white-space: pre-line", das Bild hat schon eigenen Abstand.
     html = re.sub(r"\n+(<figure )", r"\1", html)

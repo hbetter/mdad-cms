@@ -225,3 +225,14 @@ def test_draft_with_marker_not_public(app, client, admin_id):
     create_article(app, admin_id, title="Entwurf", slug="entwurf", status=STATUS_DRAFT,
                    body="[[bild: foto.webp]]")
     assert client.get("/stories/entwurf").status_code == 404
+
+
+def test_marker_from_browser_form(app, admin_client, client):
+    """Browser schicken Zeilenumbrueche als \\r\\n."""
+    put(app, "foto.webp", image_bytes(fmt="WEBP").read())
+    admin_client.post("/add-article", data={
+        "title": "Formular", "on_stories": "1",
+        "body": "[[bild: foto.webp]]\r\nAnreißer\r\n##\r\n[[bild: foto.webp | Text]]\r\nDanach"})
+    html = client.get("/stories/formular").get_data(as_text=True)
+    assert "[[bild:" not in html and html.count('<img src="/files/foto.webp"') == 2
+    assert "[[bild:" not in client.get("/stories").get_data(as_text=True)
