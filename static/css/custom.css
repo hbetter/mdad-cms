@@ -162,7 +162,7 @@ h1, h2, h3 {
     }
 }
 
-/* .btn-toggle-group im Selektor, um .btn.text-nowrap zu ueberstimmen */
+/* Kleinerer Button, damit er neben Logo und Menue passt */
 @media (max-width: 576px) {
     .navbar .btn-toggle-group {
         gap: .35rem !important;
@@ -223,10 +223,6 @@ h1, h2, h3 {
     --bs-btn-active-border-color: #0a58ca;
 }
 
-.btn.text-nowrap {
-    font-size: 0.95rem;
-}
-
 /* Farben ueber Bootstraps Variablen, sonst wird der Button bei Fokus transparent */
 .btn-maroon {
     --bs-btn-color: #fff;
@@ -280,12 +276,6 @@ h1, h2, h3 {
 .btn-add-section:hover {
     box-shadow: 0 4px 12px var(--btn-shadow, rgba(156, 14, 23, .3));
     transform: translateY(-2px);
-}
-
-.btn-maroon.btn-lg,
-.btn-outline-dark-sm.btn-lg {
-    padding: .45rem 1.15rem;
-    font-size: 1.05rem;
 }
 
 .modal-title {
@@ -376,7 +366,7 @@ h1, h2, h3 {
 }
 
 .card-subtitle {
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -435,7 +425,7 @@ h1, h2, h3 {
 .badge {
     padding: 0.5rem 0.75rem;
     font-weight: 600;
-    font-size: 0.85rem;
+    font-size: .875rem;
     border-radius: 8px;
 }
 
@@ -492,7 +482,7 @@ footer.site-footer .sustainability-badge-link:hover {
 }
 
 .sustainability-badge-text {
-    font-size: .78rem;
+    font-size: .875rem;
     color: var(--sm-muted);
 }
 
@@ -531,14 +521,14 @@ footer.site-footer .sustainability-badge-link:hover {
 
 .sustainability-tooltip h4,
 .sustainability-tooltip p.sustainability-tooltip-title {
-    font-size: .95rem;
+    font-size: .875rem;
     color: var(--sm-dark);
     font-weight: 800;
     margin-bottom: .55rem;
 }
 
 .sustainability-tooltip p {
-    font-size: .8rem;
+    font-size: .875rem;
     line-height: 1.55;
     color: var(--sm-ink);
     margin-bottom: .6rem;
@@ -653,9 +643,9 @@ footer.site-footer .sustainability-badge-link:hover {
     --bs-popover-border-color: var(--sm-line);
     --bs-popover-header-bg: #fff;
     --bs-popover-header-color: var(--sm-maroon);
-    --bs-popover-header-font-size: .85rem;
+    --bs-popover-header-font-size: .875rem;
     --bs-popover-body-color: var(--sm-ink);
-    --bs-popover-font-size: .85rem;
+    --bs-popover-font-size: .875rem;
     --bs-popover-border-radius: .6rem;
     box-shadow: 0 8px 24px rgba(40, 19, 81, .15);
     font-weight: 400;
@@ -695,7 +685,7 @@ footer.site-footer .sustainability-badge-link:hover {
 .schmerz-table th,
 .schmerz-table .painpoint,
 .schmerz-table td::before {
-    font-size: .78rem;
+    font-size: .8rem;
     text-transform: uppercase;
     letter-spacing: .03em;
     font-weight: 700;
@@ -770,7 +760,7 @@ footer.site-footer .sustainability-badge-link:hover {
     .schmerz-table td[data-label]::before {
         content: attr(data-label);
         display: block;
-        font-size: .72rem;
+        font-size: .8rem;
         color: var(--sm-muted);
         margin-bottom: .35rem;
     }
@@ -965,7 +955,7 @@ footer.site-footer .sustainability-badge-link:hover {
 
 .lexicon-modal .lexicon-short {
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1rem;
     color: var(--sm-dark);
 }
 
@@ -1004,7 +994,7 @@ footer.site-footer .sustainability-badge-link:hover {
     --bs-dropdown-link-active-bg: var(--sm-maroon);
     --bs-dropdown-border-color: var(--sm-line);
     --bs-dropdown-border-radius: .6rem;
-    font-size: .95rem;
+    font-size: 1rem;
     font-weight: 600;
     box-shadow: 0 8px 24px rgba(40, 19, 81, .12);
 }
@@ -1233,7 +1223,7 @@ footer.site-footer .sustainability-badge-link:hover {
 }
 
 .content-figure figcaption {
-    font-size: .85rem;
+    font-size: .875rem;
     color: var(--sm-muted);
     margin-top: .6rem;
 }

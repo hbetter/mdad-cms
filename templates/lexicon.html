@@ -17,7 +17,7 @@
 
   <!-- KOPFBEREICH mit Suche und Themenfilter -->
   {% call m.section_card("Begriffe verständlich erklärt", "Gesundheit, Resilienz und Wandel in der Arbeitswelt", heading_tag='h1', heading_class='display-5 mb-3') %}
-          <p class="fs-5 mb-4 lexicon-intro">
+          <p class="mb-4 lexicon-intro">
             Von Resilienz über betriebliches Gesundheitsmanagement bis Playfulness:
             Hier finden Sie zentrale Begriffe rund um Gesundheit, Psychologie, Führung,
             Wandel und spielbasiertes Lernen in der Arbeitswelt – kompakt und praxisnah erklärt.
@@ -102,15 +102,15 @@
   {% call m.section_card("Spielerisch ausprobieren", "Begriffe erleben statt nur nachschlagen") %}
           <div class="row gy-4 align-items-center">
             <div class="col-lg-8">
-              <p class="fs-5 mb-0">
+              <p class="mb-0">
                 Resilienz, psychologische Sicherheit und Veränderungskompetenz entstehen im
                 Miteinander. Mit MENSCH DENK AN DICH® werden sie im Team erfahrbar – und mit der
                 play2change©-Methode in den Arbeitsalltag übertragen.
               </p>
             </div>
             <div class="col-lg-4 d-flex flex-wrap gap-3 justify-content-lg-end">
-              <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
-              <a href="{{ url_for('academy') }}" class="btn btn-outline-dark-sm btn-lg">Spiele-Coach werden</a>
+              <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
+              <a href="{{ url_for('academy') }}" class="btn btn-outline-dark-sm">Spiele-Coach werden</a>
             </div>
           </div>
   {% endcall %}

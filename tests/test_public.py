@@ -624,16 +624,43 @@ def test_references_on_consulting_page(app, client, admin_id):
     assert "Das erzählen unsere Kunden" not in client.get("/").get_data(as_text=True)
 
 
+def test_font_sizes_follow_rules(app, client):
+    # Regeln in CLAUDE.md, "Schriftgrößen": Fliesstext ohne Groessenklasse, im
+    # CSS unter 16 px nur .875rem und .8rem
+    for path in ("/", "/consulting", "/academy", "/stories", "/contact", "/lexicon"):
+        html = client.get(path).get_data(as_text=True)
+        main = html[html.index("<main"):html.index("</main>")]
+        assert not re.search(r'class="[^"]*\bfs-[356]\b', main), path
+        assert len(re.findall(r'class="[^"]*\bfs-4\b', main)) <= 1, path
+    exceptions = {
+        ".navbar .btn-toggle-group .btn-maroon",  # Kopfzeile auf dem Smartphone
+        ".badge-page-tag", ".manual table",  # Administration
+    }
+    for name in ("custom.css", "lexicon.css", "ac-formulare.css"):
+        with open(os.path.join(app.static_folder, "css", name), encoding="utf-8") as f:
+            css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            for size in re.findall(r"font-size:\s*(0?\.\d+)rem", body):
+                if selector.strip() not in exceptions:
+                    assert float(size) in (.8, .875), (name, selector.strip(), size)
+
+
+def test_no_large_buttons_on_public_pages(client):
+    # Alle Buttons haben die normale Groesse (16 px), btn-lg gibt es nicht
+    for path in ("/", "/consulting", "/academy", "/stories", "/contact", "/lexicon"):
+        assert "btn-lg" not in client.get(path).get_data(as_text=True), path
+
+
 def test_offer_buttons_lead_to_contact_sections(client):
     def main_of(path):
         html = client.get(path).get_data(as_text=True)
         return html[html.index("<main"):html.index("</main>")]
 
-    spielraum = 'href="/contact#spielraum" class="btn btn-maroon{}">Spielraum anfragen</a>'
+    spielraum = 'href="/contact#spielraum" class="btn btn-maroon">Spielraum anfragen</a>'
     index, consulting, contact = main_of("/"), main_of("/consulting"), main_of("/contact")
     # Je zweimal: Angebotskachel und unter den Videos der "Einblicke"
-    assert index.count(spielraum.format("")) == 2
-    assert consulting.count(spielraum.format(" btn-lg")) == 2
+    assert index.count(spielraum) == 2
+    assert consulting.count(spielraum) == 2
     # Spiele Coach: Angebotskachel "Zertifizierung", "Einblicke" "Qualifizierung"
     offers, insights = index.split("Spielend vorankommen")
     coach = 'href="/contact#qualifizierung" class="btn btn-maroon">{} anfragen</a>'

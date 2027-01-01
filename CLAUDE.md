@@ -43,6 +43,25 @@ Nur in Docker, nichts auf dem Host installieren. Website: http://127.0.0.1:5001
   schreiben (mehrfaches Ausführen schadet nicht) und es löschen, sobald alle
   Datenbanken aktuell sind.
 
+## Schriftgrößen
+
+Gilt für alle öffentlichen Seiten. Keine Zwischengrößen einführen.
+
+- **Einleitungssatz** direkt unter der h1: `fs-4` (24 px), höchstens einmal je Seite.
+- **Fließtext:** 16 px, ohne Größenklasse. Kein `fs-5` und kein `small`, auch nicht
+  in Kacheln, Listen und Untertiteln.
+- **Buttons:** `btn` (16 px). Kleine Nebenaktionen wie „Weiterlesen“: `btn-sm`
+  (14 px). Kein `btn-lg`.
+- **Kleintext** (Nebeninformation: Funktion unter Zitaten, Bildnachweis, Datum,
+  Filter, Schildchen, Infofenster, Formularbeschriftung, Fußzeile): `small` bzw.
+  `.875rem` (14 px).
+- **Kicker, Tabellentitel, Themen-Schildchen im Lexikon:** `.8rem` (12,8 px).
+- **Ausnahmen:** Button in der Kopfzeile auf dem Smartphone (12 px); Zahlen im
+  „Faktencheck“; die hervorgehobenen Sätze „Zukunftsgestaltung ist keine Frage des
+  Glücks, …“ (Startseite) und „Wir spielen nicht, …“ (Beratung), beide `h4`;
+  Untertitel auf der Seite eines Beitrags (`lead`); Name in der Fußzeile (`h5`);
+  Twiggy-Animation, deren Schrift mit der Breite wächst.
+
 ## Dokumentation
 
 Bei jeder Code-Änderung ohne Nachfrage anpassen:

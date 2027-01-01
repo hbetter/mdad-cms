@@ -13,7 +13,7 @@
             {% if section.kicker %}<p class="kicker mb-2">{{ section.kicker }}</p>{% endif %}
             <h2 class="display-5 mb-3">{{ section.title }}</h2>
             {% if section.description %}
-            <p class="fs-5 mb-4">{{ section.description }}</p>
+            <p class="mb-4">{{ section.description }}</p>
             {% endif %}
             <div class="card-text preserve-lines">{{ section.body|safe }}</div>
           </div>
@@ -22,7 +22,7 @@
 {% else %}
 {% call m.section_card(section.kicker, section.title) %}
         {% if section.description %}
-        <p class="fs-5 mb-4">{{ section.description }}</p>
+        <p class="mb-4">{{ section.description }}</p>
         {% endif %}
         <div class="card-text preserve-lines">{{ section.body|safe }}</div>
 {% endcall %}

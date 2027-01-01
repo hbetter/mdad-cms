@@ -17,32 +17,32 @@
 
   <!-- BERATUNGSGESPRAECH: Terminbuchung (Microsoft Bookings) -->
   {% call m.section_card("Persönliches Beratungsgespräch", id="beratungsgespraech") %}
-          <p class="fs-5 mb-4">Du willst Menschen für Veränderungen gewinnen? Erfahre, wie unsere {{ m.lexicon_link("evidenzbasiert", "evidenzbasierte") }} Methode <span class="text-nowrap">{{ m.lexicon_link("play2change", "play2change©") }}</span> dein Vorhaben spielerisch voranbringt.</p>
-          <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon btn-lg">Beratungsgespräch vereinbaren</a>
+          <p class="mb-4">Du willst Menschen für Veränderungen gewinnen? Erfahre, wie unsere {{ m.lexicon_link("evidenzbasiert", "evidenzbasierte") }} Methode <span class="text-nowrap">{{ m.lexicon_link("play2change", "play2change©") }}</span> dein Vorhaben spielerisch voranbringt.</p>
+          <a href="{{ BOOKING_URL }}" target="_blank" rel="noopener" data-bs-toggle="modal" data-bs-target="#bookingModal" class="btn btn-maroon">Beratungsgespräch vereinbaren</a>
   {% endcall %}
 
   <!-- SPIELE COACH: AC-Formular 8 -->
   {% call m.section_card("Spiele Coach Qualifizierung", id="qualifizierung") %}
-          <p class="fs-5 mb-4">Erweitere dein professionelles Repertoire. Mit der preisgekrönten Methode <span class="text-nowrap">play2change©</span> aktivierst du Führungskräfte und Teams mit mehr Leichtigkeit.</p>
-          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleCoachModal">Qualifizierungstermin wählen</button>
+          <p class="mb-4">Erweitere dein professionelles Repertoire. Mit der preisgekrönten Methode <span class="text-nowrap">play2change©</span> aktivierst du Führungskräfte und Teams mit mehr Leichtigkeit.</p>
+          <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spieleCoachModal">Qualifizierungstermin wählen</button>
   {% endcall %}
 
   <!-- SPIELRAUM: AC-Formular 16 -->
   {% call m.section_card("Dein Anliegen. Dein Spielraum.", id="spielraum") %}
-          <p class="fs-5 mb-4">Bring deine konkrete Herausforderung mit. Erlebe, wie Führungskräfte und Teams mit <span class="text-nowrap">play2change©</span> neue Perspektiven gewinnen und gemeinsam tragfähige Lösungen entwickeln.</p>
-          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spielraumModal">Individuellen Spielraum anfragen</button>
+          <p class="mb-4">Bring deine konkrete Herausforderung mit. Erlebe, wie Führungskräfte und Teams mit <span class="text-nowrap">play2change©</span> neue Perspektiven gewinnen und gemeinsam tragfähige Lösungen entwickeln.</p>
+          <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spielraumModal">Individuellen Spielraum anfragen</button>
   {% endcall %}
 
   <!-- INHOUSE: AC-Formular 24 -->
   {% call m.section_card("Inhouse Qualifizierung", id="inhouse-qualifizierung") %}
-          <p class="fs-5 mb-4">Verankere {{ m.lexicon_link("veraenderungskompetenz", "Veränderungskompetenz") }} in deinem Unternehmen. Ab fünf Personen zertifizieren wir deine Mitarbeitenden individuell vor Ort als {{ m.lexicon_link("spiele-coach", "Spiele Coaches") }}.</p>
-          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#inhouseModal">Inhouse Qualifizierung anfragen</button>
+          <p class="mb-4">Verankere {{ m.lexicon_link("veraenderungskompetenz", "Veränderungskompetenz") }} in deinem Unternehmen. Ab fünf Personen zertifizieren wir deine Mitarbeitenden individuell vor Ort als {{ m.lexicon_link("spiele-coach", "Spiele Coaches") }}.</p>
+          <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#inhouseModal">Inhouse Qualifizierung anfragen</button>
   {% endcall %}
 
   <!-- SPIELE EVENT: AC-Formular 11 -->
   {% call m.section_card("Wirkung durch Spielen", id="mitspielen") %}
-          <p class="fs-5 mb-4">Erlebe, wie Spielfreude, {{ m.lexicon_link("soziale-verbundenheit", "soziale Verbundenheit") }} und Offenheit für Neues entstehen – mit unserem evidenzbasierten Playful Game <span class="text-nowrap">{{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }}</span>.</p>
-          <button type="button" class="btn btn-maroon btn-lg" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
+          <p class="mb-4">Erlebe, wie Spielfreude, {{ m.lexicon_link("soziale-verbundenheit", "soziale Verbundenheit") }} und Offenheit für Neues entstehen – mit unserem evidenzbasierten Playful Game <span class="text-nowrap">{{ m.lexicon_link("mdad", "MENSCH DENK AN DICH®") }}</span>.</p>
+          <button type="button" class="btn btn-maroon" data-bs-toggle="modal" data-bs-target="#spieleEventModal">Kostenlos mitspielen</button>
   {% endcall %}
 
   <!-- PLAYLETTER: AC-Formular 14 direkt auf der Seite. Titel und Einleitung des
@@ -50,7 +50,7 @@
        Text der Sektion stehen. base.html laesst auf dieser Seite das
        Newsletter-Fenster weg, damit das Formular nur einmal vorkommt. -->
   {% call m.section_card("Playletter", id="playletter") %}
-          <p class="fs-5 mb-4">Rund um {{ m.lexicon_link("playful-future", "Playful Future") }}: Forschung, Praxiserfahrungen und Impulse für spielerische {{ m.lexicon_link("transformation", "Transformation") }} – direkt in dein Postfach.</p>
+          <p class="mb-4">Rund um {{ m.lexicon_link("playful-future", "Playful Future") }}: Forschung, Praxiserfahrungen und Impulse für spielerische {{ m.lexicon_link("transformation", "Transformation") }} – direkt in dein Postfach.</p>
           <div class="ac-inline">
             <div class="_form_14"></div>
             <script src="https://smeo.activehosted.com/f/embed.php?id=14" type="text/javascript" charset="utf-8"></script>
